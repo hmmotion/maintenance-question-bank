@@ -800,6 +800,44 @@
     box-shadow: var(--shadow-sm);
   }
 
+  /* Review collection (wrong answers / starred lists) */
+  .stat-link {
+    text-align: right;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .stat-link:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .stat-link:active { background: var(--surface-3); }
+  .stat-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stat-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; text-align: right; }
+  .stat-cta { font-size: 11px; font-weight: 700; color: var(--accent); line-height: 1.45; }
+
+  .review-card { cursor: pointer; }
+  .review-card.is-open { cursor: default; }
+  .review-card .q-prompt { margin-bottom: 8px; }
+  .review-opt { cursor: default; }
+  .review-opt:hover { border-color: var(--border); background: var(--surface-2); }
+  .review-opt.correct, .review-opt.correct:hover { border-color: var(--ok); background: var(--ok-bg); }
+  .review-opt.wrong, .review-opt.wrong:hover { border-color: var(--bad); background: var(--bad-bg); }
+  .review-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 5px 0;
+    border-radius: 6px;
+  }
+  .review-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .review-caret { font-size: 15px; line-height: 1; display: inline-block; transition: transform .15s ease; }
+  .review-caret.up { transform: rotate(180deg); }
+  .review-body { margin-top: 12px; display: grid; gap: 12px; }
+  .review-answer-line { font-size: 13.5px; font-weight: 800; line-height: 1.7; }
+  .review-answer-line .yours { color: var(--bad); }
+  .review-answer-line .right { color: var(--ok); }
+  .review-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
   @media (max-width: 780px) {
     .stats-strip { grid-template-columns: repeat(2, 1fr); }
     .opts-grid.cols-2 { grid-template-columns: 1fr; }
@@ -868,18 +906,24 @@
           <span class="label">إجابات صحيحة</span>
           <span class="val c-ok" id="kpiCorrect">0</span>
         </div>
-        <div class="stat-cell">
-          <span class="label">أخطاء للمراجعة</span>
+        <button class="stat-cell stat-link" type="button" id="btnWrongTile" aria-label="اعرض كل الأسئلة اللي جاوبتها غلط">
+          <span class="stat-text">
+            <span class="label">أخطاء للمراجعة</span>
+            <span class="stat-cta">اعرض القائمة ←</span>
+          </span>
           <span class="val c-bad" id="kpiWrong">0</span>
-        </div>
+        </button>
         <div class="stat-cell">
           <span class="label">مقالي مُقيَّم</span>
           <span class="val c-acc" id="kpiEssay">0</span>
         </div>
-        <div class="stat-cell">
-          <span class="label">محفوظة بنجمة</span>
+        <button class="stat-cell stat-link" type="button" id="btnStarredTile" aria-label="اعرض كل الأسئلة المعلّم عليها بنجمة">
+          <span class="stat-text">
+            <span class="label">محفوظة بنجمة</span>
+            <span class="stat-cta">اعرض القائمة ←</span>
+          </span>
           <span class="val c-warn" id="kpiStarred">0</span>
-        </div>
+        </button>
       </div>
     </div>
 
@@ -956,6 +1000,29 @@
       <div class="q-list" id="questionsList"></div>
     </div>
   </section>
+
+  <!-- REVIEW COLLECTION (wrong answers / starred questions) -->
+  <section id="collectionView" class="hidden">
+    <div class="reading-col">
+      <div class="ch-workspace-head">
+        <div class="ch-nav-bar">
+          <div class="ch-nav-group">
+            <button class="btn" id="btnBackHomeCollection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              كل الفصول
+            </button>
+          </div>
+        </div>
+        <div class="ch-workspace-title">
+          <span class="tag" id="collectionKindBadge"></span>
+          <span class="tag" id="collectionCountBadge"></span>
+        </div>
+        <h2 id="collectionTitle"></h2>
+        <p id="collectionSubtitle"></p>
+      </div>
+      <div class="q-list" id="collectionList"></div>
+    </div>
+  </section>
 </main>
 
 <!-- DOCTOR MINDSET MODAL -->
@@ -1023,6 +1090,8 @@ const defaultState = () => ({
 
 let state = defaultState();
 let currentChapterId = null;
+let activeCollection = null;          // 'wrong' | 'starred' | null
+let collectionExpanded = new Set();   // question ids currently opened in a review list
 let currentTab = 'all';
 let examMode = false;
 let examSubmitted = false;
@@ -1031,6 +1100,21 @@ let optionOrderMap = {}; // qid -> [origIdx0, origIdx1, origIdx2, origIdx3]
 let timerSeconds = 0;
 let timerInterval = null;
 let toastTimer = null;
+
+const COLLECTIONS = {
+  wrong: {
+    badge: 'أخطاء للمراجعة',
+    title: 'أخطاء للمراجعة',
+    subtitle: 'كل الأسئلة اللي جاوبتها غلط من الفصول السبعة، في مكان واحد. دوس على أي سؤال عشان يفتح وتشوف إجابتك والصواب والشرح.',
+    empty: 'مفيش أخطاء محفوظة لحد دلوقتي. أول ما تجاوب سؤال غلط، هيتجمع هنا لوحده.',
+  },
+  starred: {
+    badge: 'محفوظة بنجمة',
+    title: 'محفوظة بنجمة',
+    subtitle: 'كل الأسئلة اللي علّمت عليها بنجمة من الفصول السبعة. تقدر تشيل النجمة من هنا على طول، والسؤال يخرج من القائمة.',
+    empty: 'مفيش أسئلة معلّم عليها بنجمة لحد دلوقتي. دوس «☆ تمييز» على أي سؤال وهو هيظهر هنا.',
+  },
+};
 
 function formatMixed(text) {
   return String(text).replace(/\(([^)]*[A-Za-z][^)]*)\)/g, '<bdi dir="ltr">($1)</bdi>');
@@ -1167,12 +1251,14 @@ function populateQuickSelect() {
 
 function openChapter(chId) {
   currentChapterId = chId;
+  activeCollection = null;
   currentTab = 'all';
   examMode = false;
   examSubmitted = false;
   stopTimer(true);
 
   document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('collectionView').classList.add('hidden');
   document.getElementById('chapterView').classList.remove('hidden');
   document.getElementById('btnBackHomeTop').classList.remove('hidden');
   document.getElementById('quickChapterSelect').value = String(chId);
@@ -1193,10 +1279,207 @@ function openChapter(chId) {
 function goHome() {
   stopTimer(false);
   currentChapterId = null;
+  activeCollection = null;
+  collectionExpanded.clear();
   document.getElementById('chapterView').classList.add('hidden');
+  document.getElementById('collectionView').classList.add('hidden');
   document.getElementById('homeView').classList.remove('hidden');
   document.getElementById('btnBackHomeTop').classList.add('hidden');
   renderHome();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- Review collections: wrong answers / starred questions ---------- */
+
+function collectQuestions(mode) {
+  const out = [];
+  CHAPTERS.forEach(ch => {
+    ch.questions.forEach(q => {
+      if (mode === 'wrong') {
+        if (q.type !== 'essay' && isObjectiveCorrect(q) === false) out.push({ q: q, ch: ch });
+      } else if (mode === 'starred') {
+        if (state.starred[q.id]) out.push({ q: q, ch: ch });
+      }
+    });
+  });
+  return out;
+}
+
+function buildReviewBody(q) {
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  const answered = q.id in state.answers;
+  const userVal = answered ? state.answers[q.id] : null;
+  let html = '';
+
+  if (q.type === 'essay') {
+    const text = (state.essayText[q.id] || '').trim();
+    const rate = state.essayRate[q.id] || '';
+    const rateLabel = rate === 'great' ? 'إجابتي ممتازة' : rate === 'partial' ? 'ناقصة' : rate === 'review' ? 'أحتاج مراجعتها' : 'لم تُقيَّم بعد';
+    return `
+      <div class="fb">
+        <div class="fb-head">عناصر الدرجة الأساسية:</div>
+        <ul class="essay-list">${(q.points || []).map(p => `<li>${formatMixed(p)}</li>`).join('')}</ul>
+        <div style="font-size:13px; color:var(--text-muted);">${formatMixed(q.exp)}</div>
+        ${q.trap ? `<div class="trap-note"><strong>تنبيه:</strong> ${formatMixed(q.trap)}</div>` : ''}
+        <div class="review-answer-line">تقييمك: ${rateLabel}</div>
+      </div>
+      <div class="fb">
+        <div class="fb-head">إجابتك المكتوبة:</div>
+        <div style="white-space:pre-wrap;">${text ? escapeHtml(text) : 'مكتبتش إجابة لهذا السؤال لحد دلوقتي.'}</div>
+      </div>`;
+  }
+
+  const isTf = q.type === 'tf';
+  const label = (v) => isTf ? (v ? 'صح' : 'خطأ') : `(${letters[v]}) ${formatMixed(q.options[v])}`;
+
+  if (isTf) {
+    html += `<div class="opts-grid cols-2">
+      ${[{ v: true, label: 'صواب (صح)', key: '✓' }, { v: false, label: 'خطأ', key: '✕' }].map(c => {
+        let cls = '';
+        if (c.v === q.ans) cls = 'correct';
+        else if (answered && c.v === userVal) cls = 'wrong';
+        return `<div class="opt review-opt ${cls}"><span class="opt-key">${c.key}</span><span>${c.label}</span></div>`;
+      }).join('')}
+    </div>`;
+  } else {
+    html += `<div class="opts-grid cols-2">
+      ${q.options.map((opt, i) => {
+        let cls = '';
+        if (i === q.ans) cls = 'correct';
+        else if (answered && i === userVal) cls = 'wrong';
+        return `<div class="opt review-opt ${cls}"><span class="opt-key">${letters[i]}</span><span>${formatMixed(opt)}</span></div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  const yours = answered ? label(userVal) : 'لم تُجب';
+  const right = label(q.ans);
+  const isRight = answered && userVal === q.ans;
+  html += `
+    <div class="fb ${isRight ? 'ok' : 'bad'}">
+      <div class="fb-head review-answer-line">
+        ${isRight
+          ? `إجابتك صحيحة: <span class="right">${yours}</span>`
+          : `إجابتك: <span class="yours">${yours}</span> — الصواب: <span class="right">${right}</span>`}
+      </div>
+      <div>${formatMixed(q.exp)}</div>
+      ${q.trap ? `<div class="trap-note"><strong>مصيدة الدكتور:</strong> ${formatMixed(q.trap)}</div>` : ''}
+    </div>`;
+  return html;
+}
+
+function buildReviewCard(item, idx) {
+  const q = item.q, ch = item.ch;
+  const open = collectionExpanded.has(q.id);
+  const isStar = !!state.starred[q.id];
+  const kindLabel = q.type === 'mcq' ? 'اختيار من متعدد' : q.type === 'tf' ? 'صح أم خطأ' : 'مقالي';
+  const card = document.createElement('article');
+  card.className = `q-card review-card${open ? ' is-open' : ''}`;
+  card.dataset.qid = q.id;
+  card.innerHTML = `
+    <div class="q-top">
+      <div class="q-meta">
+        <span class="q-num">سؤال ${idx + 1}</span>
+        <span class="q-kind">${kindLabel}</span>
+        <span class="tag">${ch.num}</span>
+        ${getTagHtml(q.tag)}
+      </div>
+      <button class="star-btn ${isStar ? 'active' : ''}" data-star="${q.id}" aria-label="تمييز السؤال بنجمة">
+        ${isStar ? '★ محفوظ للمراجعة' : '☆ تمييز'}
+      </button>
+    </div>
+    <div class="q-prompt">${formatMixed(q.q)}</div>
+    <div class="review-toggle" role="button" tabindex="0" aria-expanded="${open}">
+      <span>${open ? 'إخفاء الإجابة والشرح' : 'اعرض إجابتي والصواب والشرح'}</span>
+      <span class="review-caret${open ? ' up' : ''}" aria-hidden="true">⌄</span>
+    </div>
+    ${open ? `<div class="review-body">
+      ${buildReviewBody(q)}
+      <div class="review-actions">
+        <button class="btn btn-subtle" data-open-ch="${ch.id}">افتح ${ch.num} كامل</button>
+      </div>
+    </div>` : ''}
+  `;
+  return card;
+}
+
+function bindCollectionEvents() {
+  const listEl = document.getElementById('collectionList');
+
+  listEl.querySelectorAll('.q-card').forEach(card => {
+    const qid = card.dataset.qid;
+    const toggle = () => {
+      if (collectionExpanded.has(qid)) collectionExpanded.delete(qid);
+      else collectionExpanded.add(qid);
+      renderCollection();
+    };
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-star]') || e.target.closest('[data-open-ch]')) return;
+      toggle();
+    });
+    const handle = card.querySelector('.review-toggle');
+    if (handle) {
+      handle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); }
+      });
+    }
+  });
+
+  listEl.querySelectorAll('[data-star]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const qid = btn.dataset.star;
+      const was = !!state.starred[qid];
+      state.starred[qid] = !was;
+      saveState();
+      if (activeCollection === 'starred' && was) {
+        collectionExpanded.delete(qid);
+        showToast('تم إزالة النجمة — السؤال خرج من القائمة');
+      } else {
+        showToast(was ? 'تم إزالة النجمة' : 'تم تمييز السؤال بنجمة');
+      }
+      renderCollection();
+    });
+  });
+
+  listEl.querySelectorAll('[data-open-ch]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openChapter(Number(btn.dataset.openCh));
+    });
+  });
+}
+
+function renderCollection() {
+  const cfg = COLLECTIONS[activeCollection];
+  if (!cfg) return;
+  const items = collectQuestions(activeCollection);
+  document.getElementById('collectionKindBadge').textContent = cfg.badge;
+  document.getElementById('collectionCountBadge').textContent = `${items.length} سؤال`;
+  document.getElementById('collectionTitle').textContent = cfg.title;
+  document.getElementById('collectionSubtitle').textContent = cfg.subtitle;
+
+  const listEl = document.getElementById('collectionList');
+  listEl.innerHTML = '';
+  if (!items.length) {
+    listEl.innerHTML = `<div class="empty">${cfg.empty}</div>`;
+    return;
+  }
+  items.forEach((item, idx) => listEl.appendChild(buildReviewCard(item, idx)));
+  bindCollectionEvents();
+}
+
+function openCollection(mode) {
+  activeCollection = mode;
+  collectionExpanded.clear();
+  stopTimer(true);
+  examMode = false;
+  examSubmitted = false;
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('chapterView').classList.add('hidden');
+  document.getElementById('collectionView').classList.remove('hidden');
+  document.getElementById('btnBackHomeTop').classList.remove('hidden');
+  renderCollection();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1552,6 +1835,9 @@ function init() {
   document.getElementById('btnHomeBrand').addEventListener('click', goHome);
   document.getElementById('btnBackHome').addEventListener('click', goHome);
   document.getElementById('btnBackHomeTop').addEventListener('click', goHome);
+  document.getElementById('btnBackHomeCollection').addEventListener('click', goHome);
+  document.getElementById('btnWrongTile').addEventListener('click', () => openCollection('wrong'));
+  document.getElementById('btnStarredTile').addEventListener('click', () => openCollection('starred'));
 
   document.getElementById('quickChapterSelect').addEventListener('change', (e) => {
     openChapter(Number(e.target.value));
