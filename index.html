@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك أسئلة صيانة الحاسب — 350 سؤالًا</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #faf9f6;
+    --surface-3: #efece4;
+    --text: #1c1917;
+    --text-muted: #57534e;
+    --text-soft: #78716c;
+    --border: #e5e1d8;
+    --border-strong: #d4cfc3;
+
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --accent-soft: #f0fdfa;
+    --accent-border: #99f6e4;
+
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-border: #bbf7d0;
+
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --bad-border: #fecaca;
+
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+
+    --book-bg: #fdf2f8;
+    --book-text: #9d174d;
+    --book-border: #fbcfe8;
+
+    --lec-bg: #f0f9ff;
+    --lec-text: #075985;
+    --lec-border: #bae6fd;
+
+    --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+    --shadow-sm: 0 4px 12px rgba(28, 25, 23, 0.05);
+    --shadow-lg: 0 24px 60px rgba(28, 25, 23, 0.16);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121210;
+    --surface: #1b1b18;
+    --surface-2: #22221e;
+    --surface-3: #2c2b26;
+    --text: #f3f0ea;
+    --text-muted: #c9c4bb;
+    --text-soft: #969086;
+    --border: #302f2a;
+    --border-strong: #424038;
+
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: rgba(45, 212, 191, 0.10);
+    --accent-border: rgba(45, 212, 191, 0.32);
+
+    --ok: #4ade80;
+    --ok-bg: rgba(74, 222, 128, 0.10);
+    --ok-border: rgba(74, 222, 128, 0.32);
+
+    --bad: #f87171;
+    --bad-bg: rgba(248, 113, 113, 0.10);
+    --bad-border: rgba(248, 113, 113, 0.32);
+
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.09);
+    --warn-border: rgba(251, 191, 36, 0.30);
+
+    --book-bg: rgba(244, 114, 182, 0.12);
+    --book-text: #f9a8d4;
+    --book-border: rgba(244, 114, 182, 0.30);
+
+    --lec-bg: rgba(56, 189, 248, 0.12);
+    --lec-text: #7dd3fc;
+    --lec-border: rgba(56, 189, 248, 0.30);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", "Tahoma", "Arial", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    min-height: 100vh;
+    transition: background .2s ease, color .2s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  bdi { unicode-bidi: isolate; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+  .reading-col {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* Minimal Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--text);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    display: block;
+    line-height: 1.25;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-3); border-color: var(--border-strong); }
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  [data-theme="dark"] .btn-accent { color: #0b1918; font-weight: 700; }
+  .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-subtle {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-muted);
+  }
+  .btn-subtle:hover { background: var(--surface-3); color: var(--text); border-color: transparent; }
+  .btn-danger {
+    background: var(--bad-bg);
+    color: var(--bad);
+    border-color: var(--bad-border);
+  }
+  .btn-danger:hover { filter: brightness(0.97); }
+  .icon-btn { width: 36px; height: 36px; padding: 0; }
+  .btn svg, .icon-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Editorial Overview Header */
+  .overview {
+    padding: 34px 0 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .overview-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .overview-eyebrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .overview h2 {
+    font-size: clamp(24px, 3.2vw, 31px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .overview p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    max-width: 600px;
+  }
+
+  .progress-summary {
+    min-width: 260px;
+    flex: 1;
+    max-width: 340px;
+  }
+  .ps-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .ps-row strong {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .ps-row span { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width .35s ease;
+  }
+
+  .stats-strip {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stat-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-cell .label { font-size: 12.5px; color: var(--text-soft); }
+  .stat-cell .val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .c-ok { color: var(--ok); }
+  .c-bad { color: var(--bad); }
+  .c-warn { color: var(--warn); }
+  .c-acc { color: var(--accent); }
+
+  /* Section Bar */
+  .section-bar {
+    margin: 26px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-bar h3 { font-size: 16.5px; font-weight: 800; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .tag-book { background: var(--book-bg); color: var(--book-text); border-color: var(--book-border); }
+  .tag-lec { background: var(--lec-bg); color: var(--lec-text); border-color: var(--lec-border); }
+
+  /* Chapters Grid — Clean Textbook Modules */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  .ch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 16px;
+    box-shadow: var(--shadow-xs);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .ch-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+  .ch-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ch-index {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 3px;
+  }
+  .ch-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  .ch-pct {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .ch-pct.done { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+  .ch-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .ch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .ch-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .ch-foot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+  .ch-counts { display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
+  .ch-open { color: var(--accent); font-weight: 700; }
+
+  .home-footer {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+  }
+
+  /* Chapter Exam Workspace */
+  .hidden { display: none !important; }
+  .ch-workspace-head {
+    padding: 22px 0 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ch-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .ch-nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ch-select {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 210px;
+  }
+  .ch-workspace-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+  .ch-workspace-head h2 { font-size: 22px; font-weight: 800; line-height: 1.35; }
+  .ch-workspace-head p { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; }
+
+  .controls-row {
+    margin: 16px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    background: var(--surface-3);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+  }
+  .tab {
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all .15s ease;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-xs);
+  }
+  .live-counters {
+    display: flex;
+    gap: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+  }
+
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exam-banner {
+    margin-top: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+
+  .report-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .report-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .report-grade { font-size: 34px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .report-errors { margin-top: 12px; display: grid; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .report-err-row {
+    font-size: 12.5px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--bad-bg);
+    border: 1px solid var(--bad-border);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* Question Paper Cards */
+  .q-list {
+    margin-top: 18px;
+    display: grid;
+    gap: 14px;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-xs);
+    transition: border-color .15s ease;
+  }
+  .q-card.is-ok { border-color: var(--ok-border); }
+  .q-card.is-bad { border-color: var(--bad-border); }
+  .q-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    background: var(--surface-3);
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-kind { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+  .star-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .15s ease;
+  }
+  .star-btn:hover { background: var(--surface-3); color: var(--text); }
+  .star-btn.active {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: var(--warn-border);
+  }
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .opts-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .opts-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .opt {
+    width: 100%;
+    text-align: right;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: all .14s ease;
+    line-height: 1.5;
+  }
+  .opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.selected .opt-key { background: var(--accent); color: #fff; border-color: var(--accent); }
+  [data-theme="dark"] .opt.selected .opt-key { color: #0b1918; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.wrong .opt-key { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+  /* Calm Editorial Feedback */
+  .fb {
+    margin-top: 15px;
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--accent);
+    font-size: 13.5px;
+    display: grid;
+    gap: 8px;
+  }
+  .fb.ok { background: var(--ok-bg); border-color: var(--ok-border); border-right-color: var(--ok); }
+  .fb.bad { background: var(--bad-bg); border-color: var(--bad-border); border-right-color: var(--bad); }
+  .fb-head { font-weight: 800; font-size: 13.5px; }
+  .trap-note {
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .trap-note strong { color: var(--warn); }
+
+  /* Essay */
+  .essay-area {
+    width: 100%;
+    min-height: 92px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  .essay-area:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+  .essay-bar {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .essay-list {
+    margin: 4px 0;
+    padding-right: 18px;
+    display: grid;
+    gap: 5px;
+  }
+  .rate-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .rate-btn {
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .rate-btn:hover { background: var(--surface-3); }
+  .rate-btn.r-great { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .rate-btn.r-partial { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+  .rate-btn.r-review { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+
+  .empty {
+    margin-top: 18px;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-soft);
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+
+  /* Modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(20, 20, 18, 0.56);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-sm { max-width: 420px; }
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .pattern-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px;
+    display: grid;
+    gap: 6px;
+  }
+  .pattern-item h4 { font-size: 14px; font-weight: 800; }
+  .pattern-item p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .diff-table th, .diff-table td {
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    text-align: right;
+  }
+  .diff-table th { background: var(--surface-3); font-weight: 700; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--bg);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 80;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 780px) {
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .opts-grid.cols-2 { grid-template-columns: 1fr; }
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 540px) {
+    .container { padding: 0 14px 48px; }
+    .topbar-inner { padding: 11px 14px; }
+    .q-card { padding: 16px; }
+    .q-prompt { font-size: 15px; }
+    .hide-xs { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="btnHomeBrand" role="button" tabindex="0">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">بنك أسئلة صيانة الحاسب</div>
+        <span class="brand-sub">د. رزق علي أحمد • كلية التربية النوعية – جامعة المنيا</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnOpenMindset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span class="hide-xs">تحليل أسلوب الدكتور</span>
+      </button>
+      <button class="btn btn-subtle hidden" id="btnBackHomeTop">كل الفصول</button>
+      <button class="btn icon-btn" id="btnTheme" title="تبديل المظهر" aria-label="تبديل المظهر"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME -->
+  <section id="homeView">
+    <div class="overview">
+      <div class="overview-top">
+        <div>
+          <div class="overview-eyebrow">الكتاب الجامعي (تحديث 2023) + المحاضرات (1–12)</div>
+          <h2>مراجعة عملية لمادة صيانة الحاسب</h2>
+          <p>سبعة فصول مستقلة، في كل فصل 50 سؤالًا بصياغة امتحانية متوازنة بدون تلميحات في طول الاختيارات أو لغتها، مع تصحيح فوري ووضع امتحان كامل بمؤقت.</p>
+        </div>
+        <div class="progress-summary">
+          <div class="ps-row">
+            <strong id="overallPctNum">0%</strong>
+            <span id="overallCountText">0 من 350 سؤالًا</span>
+          </div>
+          <div class="track">
+            <div class="fill" id="overallProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-cell">
+          <span class="label">إجابات صحيحة</span>
+          <span class="val c-ok" id="kpiCorrect">0</span>
+        </div>
+        <div class="stat-cell">
+          <span class="label">أخطاء للمراجعة</span>
+          <span class="val c-bad" id="kpiWrong">0</span>
+        </div>
+        <div class="stat-cell">
+          <span class="label">مقالي مُقيَّم</span>
+          <span class="val c-acc" id="kpiEssay">0</span>
+        </div>
+        <div class="stat-cell">
+          <span class="label">محفوظة بنجمة</span>
+          <span class="val c-warn" id="kpiStarred">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-bar">
+      <h3>الفصول الدراسية (7)</h3>
+      <div class="legend">
+        <span class="tag tag-lec">[إضافة من المحاضرات]</span>
+        <span class="tag tag-book">[من الكتاب فقط]</span>
+      </div>
+    </div>
+
+    <div class="chapters-grid" id="chaptersGrid"></div>
+
+    <div class="home-footer">
+      <span>تُحفظ إجاباتك ومسودات المقالي تلقائيًا على جهازك.</span>
+      <button class="btn btn-subtle" id="btnResetAll">إعادة تعيين التقدّم</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER WORKSPACE -->
+  <section id="chapterView" class="hidden">
+    <div class="reading-col">
+      <div class="ch-workspace-head">
+        <div class="ch-nav-bar">
+          <div class="ch-nav-group">
+            <button class="btn" id="btnBackHome">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              كل الفصول
+            </button>
+            <select class="ch-select" id="quickChapterSelect" aria-label="الانتقال إلى فصل آخر"></select>
+          </div>
+          <div class="ch-nav-group">
+            <button class="btn" id="btnShuffleOpts" title="خلط ترتيب الاختيارات في أسئلة اختر">خلط الاختيارات</button>
+            <button class="btn" id="btnToggleExam">وضع الامتحان</button>
+            <button class="btn" id="btnTimerToggle">بدء المؤقت</button>
+            <span class="timer-pill" id="timerDisplay">00:00</span>
+          </div>
+        </div>
+
+        <div class="ch-workspace-title">
+          <span class="tag" id="chViewNumBadge"></span>
+          <span class="tag tag-book hidden" id="chViewBookOnly">[من الكتاب فقط]</span>
+          <span class="tag" id="chViewRange"></span>
+        </div>
+        <h2 id="chViewTitle"></h2>
+        <p id="chViewSubtitle"></p>
+
+        <div class="controls-row">
+          <div class="tabs" id="chapterTabs">
+            <button class="tab active" data-tab="all">الكل (50)</button>
+            <button class="tab" data-tab="mcq">اختياري (20)</button>
+            <button class="tab" data-tab="tf">صح/خطأ (20)</button>
+            <button class="tab" data-tab="essay">مقالي (10)</button>
+            <button class="tab" data-tab="flagged">الأخطاء والمميزة</button>
+          </div>
+          <div class="live-counters">
+            <span class="c-ok" id="chStatCorrect">صح: 0</span>
+            <span class="c-bad" id="chStatWrong">خطأ: 0</span>
+            <span style="color:var(--text-soft);" id="chStatLeft">متبقي: 50</span>
+            <span class="c-warn" id="chStatStar">مميز: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-banner hidden" id="examBar">
+        <span><strong>وضع الامتحان نشط:</strong> التصحيح والتفسيرات مخفية حتى التسليم.</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent" id="btnSubmitExam">تسليم وتصحيح الفصل</button>
+          <button class="btn" id="btnExitExam">إلغاء</button>
+        </div>
+      </div>
+
+      <div id="examReportWrap"></div>
+      <div class="q-list" id="questionsList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- DOCTOR MINDSET MODAL -->
+<div class="backdrop hidden" id="mindsetModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="mindsetTitle" style="font-size:19px; font-weight:800;"></h2>
+        <p id="mindsetIntro" style="font-size:13px; color:var(--text-soft); margin-top:4px;"></p>
+      </div>
+      <button class="btn icon-btn" id="btnCloseMindset" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="pattern-grid" id="mindsetPatterns"></div>
+    <h3 style="font-size:14.5px; font-weight:800; margin-bottom:8px;">الفروق الرقمية والمطبعية بين الكتاب والمحاضرات</h3>
+    <div style="overflow-x:auto;">
+      <table class="diff-table">
+        <thead>
+          <tr>
+            <th>الموضوع</th>
+            <th>الكتاب الجامعي (2023)</th>
+            <th>المحاضرات (1–12)</th>
+          </tr>
+        </thead>
+        <tbody id="mindsetDiffBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM RESET MODAL -->
+<div class="backdrop hidden" id="confirmModal">
+  <div class="modal modal-sm">
+    <div class="modal-head" style="margin-bottom:10px;">
+      <h3 style="font-size:16.5px; font-weight:800;">إعادة تعيين التقدّم</h3>
+      <button class="btn icon-btn" id="btnCancelConfirm" aria-label="إغلاق">✕</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px;">
+      سيتم مسح جميع إجاباتك ودرجاتك والعلامات المميزة ومسودات المقالي عبر الفصول السبعة. هل تريد المتابعة؟
+    </p>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn" id="btnConfirmNo">إلغاء</button>
+      <button class="btn btn-danger" id="btnConfirmYes">مسح الكل</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const CHAPTERS = [{"id": 1, "num": "الفصل الأول", "title": "صيانة الحاسب (Computer Maintenance)", "subtitle": "المفاهيم اللغوية والاصطلاحية، أنواع الصيانة، التنظيم، مهارات التعامل مع العميل، خطوات استكشاف الأعطال وأدوات الصيانة", "bookRange": "الكتاب ص 9–29 | المحاضرات 1–2", "tag": null, "color": "#0ea5e9", "questions": [{"id": "c1-m01", "type": "mcq", "q": "وفقًا للمعيار الفيدرالي Federal Standard 1037C، تُعرَّف الصيانة بأنها الإجراءات التي تشمل جميع ما يلي ما عدا:", "options": ["الاختبار والقياسات", "الإصلاحات واستعادة الحالة", "الاستبدال والضبط", "إعادة التصميم الجذري"], "ans": 3, "exp": "ينص معيار Federal Standard 1037C على أن الصيانة تشمل خمسة أنشطة رئيسية هي: الاختبار (Test)، والقياسات (Measurements)، والاستبدال (Replacement)، والضبط (Adjustment)، والإصلاحات (Repairs) لإعادة الوحدة الوظيفية لحالتها المطلوبة، ولا تشمل إعادة التصميم من الصفر.", "trap": "سؤال «جميع ما يلي ما عدا» من المفضلات عند الدكتور: يحشر نشاطًا غير موجود في التعريف الإنجليزي الرسمي.", "tag": "[من الكتاب فقط]"}, {"id": "c1-m02", "type": "mcq", "q": "الصيانة التي تقوم على الفحص النظامي الدوري واكتشاف وإصلاح الأخطاء أو المشكلات الأولية قبل أن تتطور إلى خلل كبير هي:", "options": ["الصيانة التنبئية (Predictive)", "الصيانة الطارئة (Emergency)", "الصيانة الوقائية (Preventive)", "الصيانة العلاجية (Corrective)"], "ans": 2, "exp": "الصيانة الوقائية تعتمد على الفحص الدوري المنظم لاكتشاف المشكلات البسيطة ومعالجتها قبل تفاقمها إلى أعطال جسيمة تؤدي لتوقف الجهاز.", "trap": "لا تخلط بينها وبين التنبئية التي تعتمد على مراقبة مؤشرات وحالة الجهاز للتنبؤ بالوقت المحتمل للعطل.", "tag": null}, {"id": "c1-m03", "type": "mcq", "q": "أيٌّ من أنواع الصيانة التالية يُعد الأكثر توفيرًا للتكلفة على المدى الطويل لأنه يمنع التدخل غير الضروري؟", "options": ["الصيانة الوقائية", "الصيانة التنبئية", "الصيانة الطارئة", "الصيانة التصحيحية"], "ans": 1, "exp": "الصيانة التنبئية (PdM) تُعد الأكثر توفيرًا للتكلفة لأنها تحلل حالة الجهاز ومؤشرات الأداء لتحديد موعد التدخل بدقة قبل حدوث العطل دون إيقاف غير مبرر أو استبدال مبكر للقطع.", "trap": "قد يظن الطالب أن الوقائية هي الأكثر توفيرًا، لكن النص يحدد التنبئية (PdM) كالأكثر توفيرًا للتكلفة.", "tag": null}, {"id": "c1-m04", "type": "mcq", "q": "الإجراء الذي يهدف إلى معالجة الأعطال الفعلية وإعادة الجهاز إلى حالته الأصلية عبر اللحام والضبط والمعايرة هو:", "options": ["الصيانة الدورية", "الصيانة التنبئية", "الصيانة الوقائية", "الصيانة العلاجية"], "ans": 3, "exp": "الصيانة التصحيحية/العلاجية (تُعرف في الكتاب أيضًا بالإصلاح) تهدف لإعادة استعمال المكون التالف عن طريق اللحام أو الضبط أو المعايرة بعد وقوع العطل الفعلي.", "trap": "انتبه لتعدد المسميات في الكتاب والمحاضرة: العلاجية = التصحيحية = المخططة/الإصلاح.", "tag": null}, {"id": "c1-m05", "type": "mcq", "q": "عادةً ما تحدث الصيانة الطارئة أو الإسعافية بسبب:", "options": ["ارتفاع كفاءة نظام المراقبة الإلكترونية", "تطبيق التنظيم المركزي للصيانة", "عدم اتباع تعليمات المصنع أو إهمال الصيانة", "تنفيذ جداول الفحص الدوري بانتظام"], "ans": 2, "exp": "تحدث الأعطال الطارئة فجأة نتيجة عدم اتباع تعليمات الشركة المصنعة أو إهمال الفحص الدوري وظروف التشغيل السيئة.", "trap": "ركز على السبب الجذري للعطل المفاجئ كما ورد في المنهج.", "tag": null}, {"id": "c1-m06", "type": "mcq", "q": "وفقًا لمجموعة الاتحاد الأوروبي لجمعيات الصيانة الوطنية (EFNMS)، فإن تعريف الصيانة يجمع بين الأعمال التقنية الفنية و:", "options": ["الاختبارات البرمجية والشبكية", "الأعمال الهندسية والتصنيعية", "الإدارة المنظمة وأعمال الإشراف", "الأعمال التجارية والتسويقية"], "ans": 2, "exp": "عرفت EFNMS الصيانة بأنها خليط من الأعمال التقنية الفنية والإدارة المنظمة وأعمال الإشراف للحفاظ على العنصر أو إعادته لحالة تمكنه من أداء وظيفته المطلوبة.", "trap": "مصيدة نصية دقيقة من بين السطور: الجمع بين الجانب الفني والجانب الإداري الإشرافي.", "tag": "[من الكتاب فقط]"}, {"id": "c1-m07", "type": "mcq", "q": "في تنظيم إدارة الصيانة، يُوصَف التنظيم المركزي مقارنةً باللامركزي بأنه:", "options": ["الأفضل أداءً لوجود إدارة واحدة مسؤولة", "أقل كفاءة لتعدد جهات الإشراف", "أسهل تطبيقًا لوجود فريق لكل قسم", "أسرع محليًا لاعتماده على الملاحظين"], "ans": 0, "exp": "التنظيم المركزي يُعد الأفضل لأن إدارة صيانة واحدة تتولى المسؤولية الكاملة، بينما التنظيم اللامركزي أسهل تطبيقًا لكنه يوزع الصلاحيات على فرق متعددة لكل قسم.", "trap": "الدكتور يعشق التبديل بين كلمتي (الأفضل) و(الأسهل تطبيقًا) وبين (المركزي) و(اللامركزي).", "tag": null}, {"id": "c1-m08", "type": "mcq", "q": "أيٌّ من الأساليب التالية يُعد من طرق مراقبة الصيانة القديمة التي تعتمد على المشرفين والملاحظين؟", "options": ["الطريقة البدائية اليدوية", "غرف ولوحات التحكم الآلي", "معالجة البيانات إلكترونيًا", "الصيانة التنبئية الرقمية"], "ans": 0, "exp": "الطريقة البدائية اليدوية تعتمد على المراقبة البشرية المباشرة عبر المشرفين والملاحظين، على عكس طريقة معالجة البيانات إلكترونيًا التي تعتمد على غرف ولوحات القيادة والتحكم.", "trap": "مصطلحان متقابلان في الامتحانات السابقة: اليدوية vs معالجة البيانات إلكترونيًا.", "tag": null}, {"id": "c1-m09", "type": "mcq", "q": "المهارة التي تضمن وصول الرسالة إلى العميل حول سبب المشكلة دون اتهامه أو إحراجه تُسمى:", "options": ["إبداء الاحترام للعميل", "التأكد والجزم بالمشكلة", "الحصول على أجوبة مناسبة", "الالتزام الأخلاقي والكتمان"], "ans": 1, "exp": "تتضمن مهارة التأكد والجزم فيما يخص المشكلة توصيل السبب الحقيقي للعطل إلى العميل بثقة ووضوح دون توجيه اتهام شخصي له.", "trap": "تأتي كثيرًا في أسئلة الصح والغلط واختيار من متعدد بربطها بمفهوم (وصول الرسالة للعميل).", "tag": null}, {"id": "c1-m10", "type": "mcq", "q": "جميع ما يلي من مهارات التعامل مع العميل الأربع المذكورة في المنهج ما عدا:", "options": ["الالتزام الأخلاقي والكتمان", "الحصول على أجوبة مناسبة", "إبداء الاحترام للعميل", "تعديل إعدادات العميل سرًا"], "ans": 3, "exp": "المهارات الأربع هي: الحصول على أجوبة مناسبة، الالتزام الأخلاقي (الكتمان)، إبداء الاحترام للعميل، والتأكد والجزم فيما يخص المشكلة.", "trap": "استثناء منطقي من قائمة المهارات الأربع المعتمدة.", "tag": null}, {"id": "c1-m11", "type": "mcq", "q": "الاختصار FRU الذي يُعد من خصائص استكشاف الأعطال المنهجي يشير إلى:", "options": ["وحدة إعادة التشغيل السريع للنظام", "الوحدة القابلة للاستبدال ميدانيًا", "وحدة ضبط معدل التردد الداخلي", "وحدة فحص ملفات القرص الصلب"], "ans": 1, "exp": "يشير FRU إلى Field Replaceable Unit، أي الوحدة أو القطعة التي يمكن استبدالها بسهولة بقطعة أخرى سليمة في موقع الصيانة لتشخيص العطل أو إصلاحه.", "trap": "اختصار إنجليزي دقيق يركز الدكتور على معناه العلمي.", "tag": null}, {"id": "c1-m12", "type": "mcq", "q": "الترتيب الصحيح لمراحل استكشاف الأعطال وإصلاحها المنهجية هو:", "options": ["الفحص ← حل المشكلة ← تحديد المشكلة", "حل المشكلة ← التوثيق ← تحديد المشكلة", "الاستبدال العشوائي ← الفحص ← تحديد المشكلة", "تحديد المشكلة وتحليلها ← الفحص ← حل المشكلة"], "ans": 3, "exp": "تبدأ الخطوات بتحديد المشكلة وتحليلها، ثم مرحلة الفحص (البدء بالأبسط وإجراء واحد في كل مرة)، وتنتهي بحل المشكلة وتقييم النتائج والتوثيق.", "trap": "انتبه لترتيب المراحل الثلاث الأساسية ولا تبدأ بالفحص قبل تحديد المشكلة.", "tag": null}, {"id": "c1-m13", "type": "mcq", "q": "أثناء مرحلة الفحص المنهجي للعطل، يُنصَح الفني بتنفيذ جميع القواعد التالية ما عدا:", "options": ["استبعاد المكونات التي ثبتت سلامتها", "تنفيذ عدة تغييرات معًا في آنٍ واحد", "تدوين الملاحظات والأخطاء المكتشفة", "البدء بالأبسط ثم التدرج للأصعب"], "ans": 1, "exp": "من أهم قواعد الفحص تنفيذ إجراء واحد فقط في كل مرة، لأن تغيير عدة أشياء معًا يمنع الفني من معرفة أي تغيير هو الذي حل المشكلة أو سبب عطلًا جديدًا.", "trap": "مصيدة زمنية خادعة: عبارة (لتوفير الوقت) تبدو مقنعة لكنها تخالف القاعدة الذهبية للفحص.", "tag": null}, {"id": "c1-m14", "type": "mcq", "q": "المفك ذو الرأس السداسي على شكل نجمة ويُستخدم غالبًا في أجهزة Compaq والحواسيب المحمولة هو:", "options": ["Torx", "Phillips (+)", "Slotted (-)", "PLCC Extractor"], "ans": 0, "exp": "مفك Torx يتميز برأس سداسي نجمي (يُعرف بمفك كومباك)، بينما Phillips (+) ذو رأس متصالب.", "trap": "الفرق بين Phillips وTorx من أسئلة التمييز الكلاسيكية بين الأدوات.", "tag": null}, {"id": "c1-m15", "type": "mcq", "q": "عند ارتداء سوار تفريغ الشحنات الكهروستاتيكية (ESD Wrist Strap)، يجب توصيل المشبك المعدني بـ:", "options": ["سطح معدني غير مطلي أو مؤرض", "الغلاف البلاستيكي لمزود الطاقة", "الإطار الخارجي المطلي للصندوق", "اللوحة الزجاجية الأمامية للشاشة"], "ans": 0, "exp": "لتفريغ الشحنات الاستاتيكية بأمان وحماية اللوحة الأم والذاكرة، يجب توصيل سوار ESD بمصدر تأريض (Ground) أو جزء معدني غير مطلي من هيكل الجهاز.", "trap": "الطلاء أو البلاستيك يمنع التفريغ الكهربائي.", "tag": null}, {"id": "c1-m16", "type": "mcq", "q": "الأداة المخصصة لنزع شرائح الذاكرة أو الشرائح المربعة المثبتة في مقابس دون كسر أطرافها هي:", "options": ["Torx Driver", "Avometer", "PLCC Extractor", "ESD Strap"], "ans": 2, "exp": "يُستخدم مستخرج PLCC Extractor لانتزاع الشرائح المثبتة بإحكام في مقابسها بطريقة متوازنة تمنع انثناء أو كسر السنون المعدنية.", "trap": "مصطلح إنجليزي قد يُخلَط بينه وبين أدوات القياس أو الربط.", "tag": null}, {"id": "c1-m17", "type": "mcq", "q": "يُستخدم جهاز القياس الرقمي متعدد الأغراض (Digital Multimeter / Avometer) لقياس جميع ما يلي ما عدا:", "options": ["المقاومة الكهربائية (Ohm - Ω)", "الجهد الكهربائي (Volt - V)", "تردد المعالج الفعلي بوحدة (GHz)", "شدة التيار الكهربائي (Ampere - A)"], "ans": 2, "exp": "الأفوميتر (Avometer) يقيس الأمبير (A) والفولت (V) والأوم (Ω)، ولا يقيس تردد المعالج الداخلي بالجيجاهرتز.", "trap": "اختصار AVO نفسه مشتق من Ampere - Volt - Ohm.", "tag": null}, {"id": "c1-m18", "type": "mcq", "q": "أيٌّ من المحاليل التالية ورد في المنهج كبديل لتنظيف الأجزاء الحساسة بجانب المنظف المعتمد؟", "options": ["ماء صنبور مع صابون سائل", "خل أبيض مع ماء مقطر بنسبة 1:1", "كحول إيثيلي مخلوط بماء عادي", "مذيب عضوي مع منظف زجاج"], "ans": 1, "exp": "يذكر المنهج استخدام محلول مكون من خل أبيض وماء مقطر بنسبة 1:1، ويضيف الكتاب استخدام كحول التنظيف (الكحول الأحمر) لتنظيف الأجزاء دون ترك رواسب موصلة.", "trap": "انتبه للنسبة الدقيقة (1:1) وأن الماء يجب أن يكون مقطرًا وليس ماء صنبور.", "tag": null}, {"id": "c1-m19", "type": "mcq", "q": "أيٌّ من المواد التالية أضافها الكتاب ضمن أدوات التنظيف لتجفيف الأتربة وتنظيف المكونات الإلكترونية؟", "options": ["صابون سائل متعادل", "محلول ملحي مخفف", "ماء مقطر دافئ", "كحول تنظيف أحمر"], "ans": 3, "exp": "أضاف الكتاب في ص 28 كحول التنظيف (الكحول الأحمر) كأداة تنظيف سريعة التطاير لمكونات الحاسب.", "trap": "تفصيلة إضافية مذكورة في الكتاب فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c1-m20", "type": "mcq", "q": "في المعجم اللغوي «الغني»، ورد جذر كلمة (صيانة) من (ص وَ ن) بمعنى:", "options": ["إصلاح الأجهزة وإعادة ضبطها دوريًا", "حفظ الأموال وصون الممتلكات العامة", "فحص المكونات واختبار كفاءتها", "حفظ الكتب ووقايتها وصيانة الآلات"], "ans": 3, "exp": "المعجم الغني يشير لجذر (ص وَ ن) ويضرب أمثلة بصيانة الكتب أي حفظها ووقايتها وكذلك صيانة آلات المعمل، بينما المعجم الرائد يذكر (صان) بمعنى الحفظ والوقاية.", "trap": "تمييز دقيق بين تعريف المعجم الرائد وتعريف المعجم الغني.", "tag": null}, {"id": "c1-t01", "type": "tf", "q": "يمكن الاستفادة من المواقع المتخصصة مثل مواقع الشركات المنتجة في مرحلة حل المشكلة واستكشاف الأعطال.", "ans": true, "exp": "عبارة صحيحة؛ يُنصح الفني في مرحلة حل المشكلة بالاستعانة بمن هم أكثر خبرة أو الرجوع إلى المواقع المتخصصة للشركات المصنعة.", "trap": "سؤال مباشر من الميدتيرم السابق يؤكد أهمية المصادر الخارجية الموثوقة.", "tag": null}, {"id": "c1-t02", "type": "tf", "q": "طبقًا لمجموعة الاتحاد الأوروبي لجمعيات الصيانة الوطنية (EFNMS)، تشمل الصيانة الإدارة المنظمة وأعمال الإشراف إلى جانب الأعمال التقنية الفنية.", "ans": true, "exp": "عبارة صحيحة وفقًا لنص تعريف الاتحاد الأوروبي في الكتاب.", "trap": "التأكد من استيعاب الشمولية الإدارية والفنية معًا.", "tag": "[من الكتاب فقط]"}, {"id": "c1-t03", "type": "tf", "q": "يتضمن مبدأ «الجزم» في مهارات التعامل مع العميل أن تصل الرسالة إلى العميل بوضوح حول سبب المشكلة.", "ans": true, "exp": "عبارة صحيحة؛ فالجزم والتأكد يضمنان فهم العميل للسبب الحقيقي للعطل دون لبس أو اتهام.", "trap": "من أسئلة الميدتيرم السابقة نصًا.", "tag": null}, {"id": "c1-t04", "type": "tf", "q": "تُعد الصيانة العلاجية أقل في استهلاك قطع الغيار على المدى البعيد، لكنها تتطلب الاحتفاظ بمخزون أعلى من قطع الغيار مقارنةً بالصيانة الوقائية.", "ans": true, "exp": "عبارة صحيحة؛ لأن الصيانة العلاجية لا تستبدل القطعة إلا عند تلفها الفعلي فتستهلك قطعًا أقل، لكنها تتطلب مخزونًا جاهزًا أعلى لتجنب تعطل العمل وقت الطوارئ.", "trap": "مصيدة ميدتيرم شهيرة جدًا: يظن الطالب خطأً أن الاستهلاك الأقل يعني مخزونًا أقل، لكن العكس صحيح!", "tag": null}, {"id": "c1-t05", "type": "tf", "q": "يعتمد التنظيم اللامركزي للصيانة على وجود إدارة صيانة واحدة بالمؤسسة تكون مسؤولة بالكامل عن جميع الأقسام.", "ans": false, "exp": "عبارة خاطئة؛ وجود إدارة صيانة واحدة مسؤولة بالكامل هو تعريف التنظيم المركزي، أما اللامركزي فيخصص فريق صيانة مستقل لكل قسم.", "trap": "مصيدة عكس المصطلح بمقابله: تم استبدال (المركزي) بـ (اللامركزي).", "tag": null}, {"id": "c1-t06", "type": "tf", "q": "تكون الطريقة اليدوية البدائية في مراقبة الصيانة فعالة من خلال غرف ولوحات قيادة وتحكم يقودها عامل أو أكثر.", "ans": false, "exp": "عبارة خاطئة؛ غرف ولوحات التحكم تخص طريقة (معالجة البيانات إلكترونيًا)، أما الطريقة البدائية اليدوية فتعتمد على المشرفين والملاحظين.", "trap": "مصيدة ميدتيرم نصية: تم تبديل (معالجة البيانات إلكترونيًا) بـ (الطريقة اليدوية).", "tag": null}, {"id": "c1-t07", "type": "tf", "q": "من يقوم بالصيانة يعاني عادةً من القلق والضيق بسبب الحصول على معلومات دقيقة من العميل.", "ans": false, "exp": "عبارة خاطئة؛ العميل هو الذي يعاني من القلق والضيق بسبب تعطل جهازه أو خوفه من فقدان البيانات، وليس الفني!", "trap": "مصيدة عكس الفاعل (الفني/العميل) وردت نصًا في الميدتيرم السابق.", "tag": null}, {"id": "c1-t08", "type": "tf", "q": "يجب على فني الصيانة اتباع أسلوب منهجي صحيح في التعامل مع العميل.", "ans": true, "exp": "عبارة صحيحة؛ لأن التواصل المنهجي يسهل جمع المعلومات الصحيحة ويزيد من ثقة العميل.", "trap": null, "tag": null}, {"id": "c1-t09", "type": "tf", "q": "يُفضَّل عند استكشاف الأعطال إعطاء أحكام مسبقة على سبب العطل لتسريع عملية الفحص وتخطي الخطوات الأولية.", "ans": false, "exp": "عبارة خاطئة؛ عدم إعطاء أحكام مسبقة من أهم خصائص استكشاف الأعطال المنهجي حتى لا يضل الفني عن السبب الحقيقي.", "trap": "مصيدة نفي المبدأ: إضافة (لتسريع الفحص) تجعل الجملة تبدو منطقية لكنها خاطئة.", "tag": null}, {"id": "c1-t10", "type": "tf", "q": "يجب أخذ نسخة احتياطية (Backup) من بيانات المستخدم المهمة كجزء من خصائص وإجراءات الصيانة المنهجية قبل التدخل الجذري.", "ans": true, "exp": "عبارة صحيحة؛ حماية بيانات العميل عبر Backup أولوية قبل عمليات الإصلاح أو إعادة التهيئة.", "trap": null, "tag": null}, {"id": "c1-t11", "type": "tf", "q": "في مرحلة حل المشكلة، يُكتفى بإصلاح العطل شفهيًا ولا داعي لتوثيق الإجراءات في نموذج ورقي.", "ans": false, "exp": "عبارة خاطئة؛ التوثيق في نموذج ورقي (أو سجل صيانة) خطوة أساسية في مرحلة حل المشكلة للاستفادة منها عند تكرار العطل.", "trap": "مصيدة حذف خطوة أساسية وتقليل أهميتها.", "tag": null}, {"id": "c1-t12", "type": "tf", "q": "يُعد التنظيم اللامركزي للصيانة أسهل في التطبيق العملي من التنظيم المركزي داخل المؤسسات متعددة الأقسام.", "ans": true, "exp": "عبارة صحيحة؛ لأن اللامركزي أسهل تطبيقًا، بينما المركزي يُعد الأفضل من حيث الكفاءة والتحكم الموحد.", "trap": "انتبه: الأفضل = المركزي، الأسهل تطبيقًا = اللامركزي.", "tag": null}, {"id": "c1-t13", "type": "tf", "q": "تُعد الصيانة الوقائية خالية تمامًا من العيوب ولا يترتب عليها أي تكاليف إضافية أو احتمال لأخطاء بشرية أثناء الفحص.", "ans": false, "exp": "عبارة خاطئة؛ أورد الكتاب (ص 15) عيوبًا للصيانة الوقائية منها احتمال التسبب في أخطاء بشرية أثناء الفك والتركيب، واستبدال قطع لا تزال صالحة، وزيادة تكلفة العمالة.", "trap": "كلمة (تمامًا) المطلقة غالبًا ما تكون علامة على مصيدة في صح أم خطأ.", "tag": "[من الكتاب فقط]"}, {"id": "c1-t14", "type": "tf", "q": "مفك Phillips يُعرف بالمفك السداسي ويُستخدم بشكل رئيسي مع مسامير أجهزة Compaq.", "ans": false, "exp": "عبارة خاطئة؛ المفك السداسي الخاص بأجهزة Compaq هو Torx، أما Phillips فهو المفك المتصالب (+).", "trap": "مصيدة تبديل اسمي أداتين متجاورتين في الجدول.", "tag": null}, {"id": "c1-t15", "type": "tf", "q": "يُفضَّل استخدام أجهزة طرد الأتربة (النفخ القوي داخل الغرفة) بدلًا من أجهزة الشفط المعتدل لأنها أكثر أمانًا للوحات الأم.", "ans": false, "exp": "عبارة خاطئة؛ ينصح المنهج باستخدام جهاز شفط معتدل وتجنب طرد الأتربة داخل المكان أو على الدوائر الحساسة، كما يمكن استخدام الهواء المضغوط المخصص.", "trap": "عكس بين (الشفط المعتدل) و(الطرد).", "tag": null}, {"id": "c1-t16", "type": "tf", "q": "يُستخدم القماش القطني غير الوبري لتنظيف المكونات والشاشات لأنه لا يترك أليافًا أو شعيرات عالقة.", "ans": true, "exp": "عبارة صحيحة؛ القماش القطني غير الوبري يمنع التصاق الوبر أو توليد شحنات إضافية.", "trap": null, "tag": null}, {"id": "c1-t17", "type": "tf", "q": "من واجب الالتزام الأخلاقي لفني الصيانة الحفاظ على خصوصية وسرية ملفات وبيانات العميل وعدم الاطلاع عليها دون داعٍ.", "ans": true, "exp": "عبارة صحيحة؛ الكتمان والالتزام الأخلاقي من المهارات الأربع الأساسية في التعامل مع العميل.", "trap": null, "tag": null}, {"id": "c1-t18", "type": "tf", "q": "يُعد دليل المستخدم (User Manual) من الأدوات المهمة التي ينبغي للفني الرجوع إليها لمعرفة مواصفات اللوحة والأجهزة.", "ans": true, "exp": "عبارة صحيحة؛ يُذكر User Manual ضمن أدوات ومستلزمات الصيانة الأساسية.", "trap": null, "tag": null}, {"id": "c1-t19", "type": "tf", "q": "تُصنَّف الصيانة التنبئية (PdM) على أنها أكثر تكلفة وأقل كفاءة من الصيانة الطارئة.", "ans": false, "exp": "عبارة خاطئة؛ الصيانة التنبئية هي الأكثر توفيرًا للتكلفة لأنها تمنع التوقف المفاجئ وتقلل التدخلات غير الضرورية.", "trap": "عكس الصفة الاقتصادية للنوع التنبئي.", "tag": null}, {"id": "c1-t20", "type": "tf", "q": "يعني مصطلح Functional Unit في تعريف Federal Standard 1037C الوحدة الوظيفية التي يتم اختبارها أو استبدالها لإعادتها للحالة المحددة.", "ans": true, "exp": "عبارة صحيحة؛ المعيار الرسمي يركز على استعادة الوحدة الوظيفية (Functional Unit) لأدائها المحدد.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c1-e01", "type": "essay", "q": "عرّف صيانة الحاسب اصطلاحيًا وفقًا للمعيار الفيدرالي Federal Standard 1037C ولمجموعة الاتحاد الأوروبي EFNMS.", "points": ["وفقًا لـ Federal Standard 1037C: هي إجراءات الاختبار (Test)، والقياسات (Measurements)، والاستبدال (Replacement)، والضبط (Adjustment)، والإصلاحات (Repairs) اللازمة للاحتفاظ بوحدة وظيفية (Functional Unit) أو إعادتها لحالتها المحددة.", "وفقًا لـ EFNMS: خليط من الأعمال التقنية الفنية والإدارة المنظمة وأعمال الإشراف بهدف الحفاظ على الأصل أو إعادته إلى حالة تمكنه من أداء وظيفته المطلوبة.", "وجه المقارنة: يركز الأول على الإجراءات الفنية المباشرة، بينما يدمج الثاني الجانب الفني بالجانب الإداري والإشرافي."], "exp": "الربط بين التعريفين يبرز شمولية مفهوم الصيانة بين التنفيذ التقني والإدارة المنظمة.", "trap": "لا تكتفِ بتعريف واحد أو بالمعنى اللغوي فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c1-e02", "type": "essay", "q": "قارن بين الصيانة الوقائية، والصيانة التنبئية (PdM)، والصيانة العلاجية/التصحيحية، والصيانة الطارئة.", "points": ["الوقائية (Preventive): فحص دوري منتظم لاكتشاف وإصلاح الأخطاء الأولية قبل تطورها (مخزون قطع أقل، استهلاك أعلى).", "التنبئية (Predictive - PdM): مراقبة مؤشرات وحالة الجهاز للتنبؤ بموعد العطل قبل وقوعه (الأكثر توفيرًا للتكلفة).", "العلاجية/التصحيحية (Corrective): معالجة أعطال فعلية عبر اللحام والضبط والمعايرة لإعادة الاستخدام (استهلاك أقل لقطع الغيار لكن مخزون أعلى).", "الطارئة/الإسعافية: استجابة فورية لعطل مفاجئ سببه غالبًا عدم اتباع تعليمات المصنع أو إهمال الصيانة."], "exp": "التمييز بين هذه الأنواع الأربعة محور متكرر جدًا في أسئلة الامتحان.", "trap": "تأكد من ذكر فارق (مخزون قطع الغيار مقابل الاستهلاك) بين الوقائية والعلاجية.", "tag": null}, {"id": "c1-e03", "type": "essay", "q": "وضّح الفرق بين التنظيم المركزي والتنظيم اللامركزي لإدارة الصيانة مع بيان أيهما الأفضل وأيهما الأسهل تطبيقًا.", "points": ["التنظيم المركزي: وجود إدارة صيانة واحدة بالمؤسسة مسؤولة بالكامل عن جميع أعمال الصيانة — وهو الأفضل كفاءةً وتوحيدًا للموارد والخبرة.", "التنظيم اللامركزي: وجود فريق صيانة خاص ومستقل لكل قسم أو إدارة — وهو الأسهل تطبيقًا وسرعةً في الاستجابة المحلية."], "exp": "كثيرًا ما تُختبر المقارنة بربط الصفة (الأفضل/الأسهل) بالتنظيم الصحيح.", "trap": null, "tag": null}, {"id": "c1-e04", "type": "essay", "q": "قارن بين الطريقة البدائية اليدوية وطريقة معالجة البيانات إلكترونيًا في مراقبة أعمال الصيانة.", "points": ["الطريقة البدائية اليدوية: تعتمد على المراقبة البشرية المباشرة من خلال المشرفين والملاحظين.", "طريقة معالجة البيانات إلكترونيًا: تعتمد على غرف ولوحات القيادة والتحكم التي يقودها عامل أو أكثر لمتابعة حالة الأنظمة آليًا بدقة وسرعة أكبر."], "exp": "يمثل هذا الفرق تطور أدوات الرقابة والإشراف في أنظمة الصيانة الحديثة.", "trap": null, "tag": null}, {"id": "c1-e05", "type": "essay", "q": "اذكر المهارات الأربع الأساسية للتعامل مع العميل مع شرح موجز لكل مهارة.", "points": ["الحصول على أجوبة مناسبة: طرح أسئلة واضحة ومنظمة لفهم ظروف حدوث العطل.", "الالتزام الأخلاقي (الكتمان): الحفاظ على خصوصية وسرية بيانات وملفات العميل.", "إبداء الاحترام للعميل: تقدير قلقه وضيقِه وعدم التقليل من شأنه أو استخدام لغة متعالية.", "التأكد والجزم فيما يخص المشكلة: إيصال السبب الحقيقي للمشكلة للعميل بوضوح وثقة دون اتهامه."], "exp": "نجاح الصيانة يبدأ بجمع معلومات دقيقة من عميل يشعر بالطمأنينة والثقة.", "trap": "اذكر أن العميل هو من يعاني من القلق والضيق وليس الفني.", "tag": null}, {"id": "c1-e06", "type": "essay", "q": "اشرح خصائص استكشاف الأعطال المنهجي والمراحل الثلاث الرئيسية لتنفيذه.", "points": ["الخصائص: المرونة، مفهوم الوحدة القابلة للاستبدال ميدانيًا (FRU)، أخذ نسخة احتياطية (Backup)، وعدم إعطاء أحكام مسبقة.", "المرحلة 1 (تحديد المشكلة وتحليلها): جمع المعلومات والأعراض بدقة وفهم سياق العطل.", "المرحلة 2 (الفحص): البدء بالأبسط، إجراء واحد في كل مرة، استبعاد ما تم اختباره، استبدال التالف بسليم، وتدوين الملاحظات مثل (Bad Sector).", "المرحلة 3 (حل المشكلة): تقييم النتائج، طلب المساعدة من أكثر خبرة أو المواقع المتخصصة، والتوثيق في نموذج ورقي."], "exp": "تتابع الخطوات يمنع التخمين العشوائي ويقلل زمن وتكلفة الإصلاح.", "trap": null, "tag": null}, {"id": "c1-e07", "type": "essay", "q": "علّل: لماذا يُحظَر على الفني تنفيذ أكثر من إجراء تعديلي في وقت واحد أثناء مرحلة الفحص؟", "points": ["لأن تنفيذ عدة تغييرات معًا يُفقد الفني القدرة على تحديد السبب الحقيقي للحل إن اختفى العطل.", "كما يصعِّب تتبع أي تعديل تسبب في ظهور عطل جديد أو تفاقم المشكلة الأصلية.", "يتناقض مع مبدأ الاستبعاد التدريجي المنهجي والتوثيق الدقيق للخطوات."], "exp": "مبدأ العزل (إجراء واحد في كل مرة) هو حجر الزاوية في التشخيص الهندسي السليم.", "trap": null, "tag": null}, {"id": "c1-e08", "type": "essay", "q": "عدّد ستة من أدوات ومستلزمات الصيانة الأساسية مع ذكر وظيفة كل منها.", "points": ["سوار ESD: تفريغ الشحنات الكهروستاتيكية عبر التأريض لحماية الدوائر الحساسة.", "مفك Phillips (+) وTorx (سداسي/كومباك): فك وربط المسامير المختلفة.", "مستخرج PLCC Extractor: نزع الشرائح من مقابسها دون إتلاف الأطراف.", "جهاز Avometer / Digital Multimeter: قياس الجهد (V) والتيار (A) والمقاومة (Ω).", "فرشاة ناعمة وجهاز شفط معتدل / هواء مضغوط: إزالة الأتربة بأمان.", "محلول التنظيف (خل أبيض + ماء مقطر 1:1 أو كحول تنظيف) وقماش قطني غير وبري + دليل المستخدم (User Manual)."], "exp": "التعرف على الأدوات ووظيفة كل أداة يقي المكونات من التلف الميكانيكي والكهربائي.", "trap": "أشر إلى توصيل سوار ESD بمعدن غير مطلي أو أرضي (Ground).", "tag": null}, {"id": "c1-e09", "type": "essay", "q": "ما أبرز عيوب الصيانة الوقائية كما وردت في الكتاب الجامعي؟", "points": ["احتمال وقوع أخطاء بشرية أثناء عمليات الفك والتركيب الدوري لأجهزة كانت تعمل بكفاءة.", "استبدال بعض القطع أو المستهلكات قبل نهاية عمرها الافتراضي الفعلي مما يرفع استهلاك قطع الغيار.", "زيادة تكلفة العمالة ووقت التوقف المجدول لإجراء الفحوصات الدورية."], "exp": "رغم أهمية الصيانة الوقائية، فإن الإفراط في التدخل قد يولد أعطالًا جانبية وتكاليف إضافية.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c1-e10", "type": "essay", "q": "علّل: يُفضَّل استخدام محلول الخل الأبيض مع الماء المقطر (1:1) أو كحول التنظيف، وتجنب طرد الأتربة العنيف داخل بيئة العمل.", "points": ["الماء المقطر خالٍ من الأملاح والمعادن الموصلة التي قد تسبب قصرًا كهربائيًا أو تآكلًا بعد التبخر.", "الكحول سريع التطاير ولا يترك رواسب سائلة على الدوائر الإلكترونية.", "تجنب طرد الأتربة العنيف يمنع انتقال الغبار إلى داخل المكونات الدقيقة أو استقراره في المراوح والمقابس، لذا يُفضَّل الشفط المعتدل أو الهواء المضغوط الموجه بحذر."], "exp": "إجراءات السلامة في التنظيف تحمي المكونات الحساسة وصحة الفني معًا.", "trap": "تذكّر أن الكتاب يضيف الكحول الأحمر/كحول التنظيف.", "tag": "[من الكتاب فقط]"}]}, {"id": 2, "num": "الفصل الثاني", "title": "المكونات المادية واللوحة الرئيسية (Hardware & Main Board)", "subtitle": "وحدات الإدخال والإخراج والنظام، مكونات اللوحة الأم، النواقل، جدول السرعات، معايير الاختيار وعامل الشكل Form Factor", "bookRange": "الكتاب ص 30–63 | المحاضرات 3–5", "tag": null, "color": "#6366f1", "questions": [{"id": "c2-m01", "type": "mcq", "q": "تُسمى حاوية النظام في الأجهزة المحمولة بـ:", "options": ["Housing", "System Box", "System Case", "Container"], "ans": 0, "exp": "تُعرف حاوية النظام في الحواسيب المكتبية بـ System Case، بينما يُطلق عليها في الأجهزة المحمولة اسم Housing.", "trap": "سؤال ميدتيرم شهير مأخوذ من بين السطور داخل جدول المكونات.", "tag": "[من الكتاب فقط]"}, {"id": "c2-m02", "type": "mcq", "q": "جميع ما يلي من منافذ التوسعة التي استُخدمت خلال السنوات السابقة لتركيب بطاقات العرض، ما عدا:", "options": ["USB", "PCIe", "AGP", "PCI"], "ans": 0, "exp": "منافذ التوسعة الداخلية لبطاقات العرض شملت PCI ثم AGP ثم PCIe (وISA قديمًا)، أما USB فهو منفذ توصيل طرفي خارجي.", "trap": "سؤال «ما عدا» مباشر من أسئلة الميدتيرم السابقة.", "tag": null}, {"id": "c2-m03", "type": "mcq", "q": "جميع ما يلي من واجهات توصيل الأقراص الصلبة (HDD) وأقراص (CDD) باللوحة الأم في سياق المحاضرة، ما عدا:", "options": ["M.2", "SATA", "IDE", "SCSI"], "ans": 0, "exp": "في المحاضرة الثالثة (ص 12) اقتصر ذكر واجهات HDD/CDD على IDE وSCSI وSATA دون ذكر M.2؛ بينما أضاف الكتاب (ص 37) واجهة M.2 لـ SSD الحديثة.", "trap": "مصيدة ميدتيرم دقيقة جدًا قائمة على الفارق بين المحاضرة (التي لم تذكر M.2) والكتاب (الذي ذكر M.2).", "tag": "[إضافة من المحاضرات]"}, {"id": "c2-m04", "type": "mcq", "q": "عند التحقق من توافقية تثبيت مكوِّن جديد على اللوحة الرئيسية، تُراعى جميع الشروط التالية ما عدا:", "options": ["توافق الدعم البرمجي والتعريفات", "تشغيل المكون واللوحة بنفس السرعة", "توافق الواجهة المادية والمقبس", "توافق متطلبات الطاقة الكهربائية"], "ans": 1, "exp": "لا يُشترط أن يعمل المكون واللوحة الأم بنفس السرعة تمامًا في جميع الحالات، حيث يتم التكيّف عبر النواقل والعمل بالسرعة المشتركة الأقل المدعومة.", "trap": "سؤال ميدتيرم سابق بصيغة «ما عدا» يختبر الفهم العملي للتوافقية.", "tag": null}, {"id": "c2-m05", "type": "mcq", "q": "الناقل الذي يربط بين وحدة المعالجة المركزية والذاكرة الرئيسية وطقم الشرائح الرئيسية يُسمى:", "options": ["Expansion I/O Bus", "Back Side Bus", "System Local Bus", "Front Side Bus"], "ans": 3, "exp": "الناقل الأمامي FSB يربط المعالج CPU بالذاكرة RAM والجسر الشمالي (Northbridge)، بينما يربط BSB المعالج بذاكرة الكاش L2.", "trap": "سؤال ميدتيرم نصي: فرِّق دائمًا بين FSB وBSB في معمارية DIB.", "tag": null}, {"id": "c2-m06", "type": "mcq", "q": "في طقم الشرائح (Main Chipset) التقليدي، ما هي الشريحة التي تحمل مبردًا معدنيًا وتنسق العمل بين المعالج وRAM وبطاقة العرض؟", "options": ["CMOS Battery", "Northbridge", "BIOS Chipset", "Southbridge (ICH)"], "ans": 1, "exp": "الجسر الشمالي (Northbridge) هو أهم شريحة في الطقم، يتعامل مع أسرع المكونات (CPU, RAM, AGP/PCIe) ويحتاج مبردًا معدنيًا.", "trap": "الجسر الجنوبي (Southbridge/ICH) أبطأ ولا يتطلب مبردًا عادةً.", "tag": null}, {"id": "c2-m07", "type": "mcq", "q": "في أي عام استبدلت شركة إنتل شريحتي Northbridge وSouthbridge بشريحة واحدة تُعرف بـ PCH؟", "options": ["2015", "2018", "2009", "2004"], "ans": 2, "exp": "عام 2009 استبدلت إنتل تصميم الجسرين التقليديين بشريحة Platform Controller Hub (PCH) بعد دمج وظائف متحكم الذاكرة داخل المعالج.", "trap": "سنة تاريخية دقيقة مذكورة في الكتاب فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c2-m08", "type": "mcq", "q": "يبلغ عدد عناوين الذاكرة القصوى التي يستطيع ناقل عناوين (Address Bus) بعرض 32 بت في معالج 80486 عنونتها:", "options": ["1 GB", "4 GB", "16 GB", "2 GB"], "ans": 1, "exp": "مع ناقل عناوين بعرض 32 بت، فإن عدد المواقع = 2³² بايت = 4 جيجابايت (4 GB) كحد أقصى للذاكرة RAM.", "trap": "احفظ المعادلة: 2 أس عرض ناقل العناوين.", "tag": null}, {"id": "c2-m09", "type": "mcq", "q": "أيٌّ من النواقل التالية يُستخدم لربط المعالج (CPU) بذاكرة الكاش من المستوى الثاني (L2 Cache)؟", "options": ["Back Side Bus", "Memory Address Bus", "System Control Bus", "Front Side Bus"], "ans": 0, "exp": "في بنية الناقل المزدوج المستقل (DIB) التي ظهرت مع Pentium II، يربط BSB المعالج مباشرة بذاكرة L2 Cache.", "trap": "مصيدة التبديل بين FSB (للمعالج والرام) وBSB (للمعالج وكاش L2).", "tag": null}, {"id": "c2-m10", "type": "mcq", "q": "ما أقصى عدد أجهزة يمكن توصيلها على منفذ FireWire (IEEE 1394) ومنفذ USB على الترتيب؟", "options": ["127 و 63", "32 و 64", "16 و 127", "63 و 127"], "ans": 3, "exp": "يدعم معيار IEEE 1394 (FireWire) الذي طورته Apple عام 1995 حتى 63 جهازًا، بينما يدعم USB حتى 127 جهازًا.", "trap": "انتبه لترتيب السؤال: (FireWire أولًا ثم USB).", "tag": null}, {"id": "c2-m11", "type": "mcq", "q": "نوع بطارية حفظ إعدادات BIOS وتاريخ النظام الشائعة على اللوحة الأم هي:", "options": ["CR1220 / 5V", "CR2032 / 3V", "CR2016 / 9V", "LR44 / 1.5V"], "ans": 1, "exp": "بطارية CMOS القياسية على اللوحة الأم هي بطارية ليثيوم دائرية برقم CR2032 وجهد 3 فولت.", "trap": "تفصيلة رقمية دقيقة في مواصفات اللوحة الأم.", "tag": null}, {"id": "c2-m12", "type": "mcq", "q": "تبلغ سرعة نقل البيانات القصوى لناقل AGP 8x وفقًا لجدول عرض نطاق النواقل في الكتاب:", "options": ["264 MB/s", "2112 MB/s", "1056 MB/s", "528 MB/s"], "ans": 1, "exp": "تتضاعف سرعة AGP كالتالي: 1x=264، 2x=528، 4x=1056، و8x=2112 MB/s.", "trap": "من جدول السرعات الرقمي الدقيق في الكتاب ص 54.", "tag": "[من الكتاب فقط]"}, {"id": "c2-m13", "type": "mcq", "q": "أيٌّ من ألوان منافذ PS/2 التالية مخصَّص للوحة المفاتيح (Keyboard)؟", "options": ["الرمادي", "الأزرق", "الأرجواني", "الأخضر"], "ans": 2, "exp": "وفق جدول منافذ I/O، المنفذ الأرجواني (Purple) للوحة المفاتيح، والمنفذ الأخضر (Green) للفأرة (Mouse).", "trap": "من أسئلة التمييز البصري السريعة.", "tag": "[من الكتاب فقط]"}, {"id": "c2-m14", "type": "mcq", "q": "ظهر ناقل VESA المحلي (VL-Bus) عام:", "options": ["2003", "1992", "1985", "1995"], "ans": 1, "exp": "أوردت المحاضرات ظهور ناقل VESA المحلي (VL-Bus) عام 1992 بسرعة 33 MHz وعرض 32-bit بمعدل نقل 133 MB/s.", "trap": "تاريخ أضيف بوضوح في المحاضرات.", "tag": "[إضافة من المحاضرات]"}, {"id": "c2-m15", "type": "mcq", "q": "تبلغ سرعة معيار USB 3.1 وفق جدول النواقل بالكتاب:", "options": ["1.5 GB/s", "10 GB/s", "5 GB/s", "480 MB/s"], "ans": 1, "exp": "جدول النواقل في الكتاب يوضح: USB 2.0 = 480 MB/s، USB 3.0 = 5 GB/s، وUSB 3.1 = 10 GB/s.", "trap": "احفظ التدرج الرقمي لإصدارات USB.", "tag": "[من الكتاب فقط]"}, {"id": "c2-m16", "type": "mcq", "q": "موصل الطاقة الرئيسي الذي يغذي اللوحات الأم الحديثة من مزود الطاقة (Power Supply) يحتوي عادةً على:", "options": ["20 أو 24 دبوسًا", "4 أو 8 دبابيس", "34 أو 40 دبوسًا", "9 أو 15 دبوسًا"], "ans": 0, "exp": "تُزود اللوحة الأم بالطاقة عبر موصل ATX الرئيسي المكون من 20 أو 24 سنًا (pin).", "trap": "لا تخلطه مع موصل الشاشة DB-15 أو المنفذ التسلسلي DB-9.", "tag": null}, {"id": "c2-m17", "type": "mcq", "q": "المنفذ التسلسلي القديم (Serial Port) ومنفذ الشبكة (Ethernet) يحملان الرمزين القياسيين على الترتيب:", "options": ["DB-9 و RJ-45", "DB-15 و RJ-45", "DB-25 و RJ-11", "RJ-45 و DB-9"], "ans": 0, "exp": "المنفذ التسلسلي يُرمز له بـ DB-9 (أو DB-25 قديمًا للمتوازي)، ومنفذ الشبكة RJ-45 (Cat5)، بينما RJ-11 لخط الهاتف/المودم.", "trap": "تأكد من عدم عكس RJ-45 (الشبكة) مع RJ-11 (المودم/الهاتف).", "tag": "[من الكتاب فقط]"}, {"id": "c2-m18", "type": "mcq", "q": "الشريحة التي تقوم بتوليد ترددات الساعة وتنظيم التوقيت في أجهزة AT القديمة هي:", "options": ["شريحة ICH10", "شريحة CR2032", "شريحة PCH", "شريحة 82284"], "ans": 3, "exp": "شريحة مولد الساعة 82284 استُخدمت في حواسيب AT لتنظيم تردد النظام.", "trap": "رقم شريحة دقيق من بين السطور في درس النواقل.", "tag": null}, {"id": "c2-m19", "type": "mcq", "q": "تُحسب سرعة الناقل (Bus Bandwidth) نظريًا من خلال حاصل ضرب:", "options": ["سعة الذاكرة × عدد البنوك", "التردد × عرض الناقل بالبت", "عدد الأجهزة × زمن الاستجابة", "عدد الشقوق × حجم الكاش"], "ans": 1, "exp": "سرعة الناقل = التردد (Hz / MHz / GHz) × عرض الناقل (Bit).", "trap": "معادلة أساسية تفسر اختلاف سرعات PCI وAGP وISA.", "tag": null}, {"id": "c2-m20", "type": "mcq", "q": "أيٌّ مما يلي يُعد مثالًا على لوحة أم مزدوجة تدعم نوعي ذاكرة قديم وحديث كما ورد في الكتاب؟", "options": ["Core i3-4100U", "AMIBIOS-v3", "GA-790XT-USB3", "GA-G41M-Combo"], "ans": 3, "exp": "أورد المنهج اللوحة GIGABYTE GA-G41M-Combo كمثال على معيار العلامة التجارية (Brand Name) ودعم التوافق، بينما GA-790XT-USB3 وردت كمثال تفصيلي في الكتاب والملحق.", "trap": "أسماء موديلات اللوحات المذكورة نصًا في الكتاب.", "tag": "[من الكتاب فقط]"}, {"id": "c2-t01", "type": "tf", "q": "يتحكم عامل الشكل (Form Factor) في مواصفات الشرائح الرئيسية ونوع المعالج والذاكرة المدعومة على اللوحة الأم.", "ans": false, "exp": "عبارة خاطئة؛ يتحكم Form Factor في الأبعاد والتصميم المادي وتوزيع المنافذ والتبريد فقط، أما طقم الشرائح الرئيسية (Main Chipset) هو الذي يتحكم في نوع المعالج والذاكرة ومواصفات الأداء.", "trap": "مصيدة ميدتيرم شهيرة جدًا: تبديل وظيفة Main Chipset بوظيفة Form Factor.", "tag": null}, {"id": "c2-t02", "type": "tf", "q": "يقوم مزود الطاقة (Power Supply) بتحويل التيار المتردد (AC) إلى تيار مستمر (DC) مناسب لمكونات الحاسب.", "ans": true, "exp": "عبارة صحيحة؛ وحدة التغذية تحول جهد الشبكة المتردد AC إلى جهود مستمرة DC منخفضة.", "trap": null, "tag": null}, {"id": "c2-t03", "type": "tf", "q": "تحتاج شريحة الجسر الجنوبي (Southbridge / ICH) عادةً إلى مبرد معدني ضخم ومروحة لأنها تتعامل مباشرة مع المعالج والذاكرة.", "ans": false, "exp": "عبارة خاطئة؛ شريحة الجسر الشمالي (Northbridge) هي التي تحتاج مبردًا معدنيًا لأنها تتعامل مع المعالج وRAM وبطاقة العرض، أما الجنوبي فأبطأ ولا يتطلب تبريدًا عادةً.", "trap": "مصيدة عكس الشريحتين (الشمالي ↔ الجنوبي).", "tag": null}, {"id": "c2-t04", "type": "tf", "q": "يتصل الجسر الجنوبي (Southbridge) بالمعالج المركزي عبر الجسر الشمالي (Northbridge).", "ans": true, "exp": "عبارة صحيحة في المعمارية التقليدية لطقم الشرائح.", "trap": null, "tag": null}, {"id": "c2-t05", "type": "tf", "q": "تُستخدم اللوحات الرئيسية متعددة المعالجات (Multiprocessor Motherboard) عادةً في الخوادم ومحطات العمل عالية الأداء.", "ans": true, "exp": "عبارة صحيحة؛ تحتوي على أكثر من مقبس معالج لزيادة القدرة الحسابية.", "trap": null, "tag": null}, {"id": "c2-t06", "type": "tf", "q": "من أمثلة برامج الـ BIOS الشهيرة على اللوحات الأم AMIBIOS وPhoenixBIOS.", "ans": true, "exp": "عبارة صحيحة؛ يحتوي BIOS على إجراءات منخفضة المستوى (Low-Level Routines) وفحص POST.", "trap": null, "tag": null}, {"id": "c2-t07", "type": "tf", "q": "ينقل ناقل البيانات (Data Bus) أوامر القراءة والكتابة فقط ولا ينقل البيانات الفعلية بين المكونات.", "ans": false, "exp": "عبارة خاطئة؛ نقل أوامر القراءة والكتابة هو وظيفة ناقل التحكم (Control Bus)، أما Data Bus فينقل البيانات الفعلية.", "trap": "مصيدة تبديل وظيفة Data Bus وControl Bus.", "tag": null}, {"id": "c2-t08", "type": "tf", "q": "تصل سرعة ناقل PCI 1.0 إلى 133 MB/s عند عرض 32 بت وتردد 33 MHz.", "ans": true, "exp": "عبارة صحيحة وفق جدول عرض نطاق النواقل في الكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c2-t09", "type": "tf", "q": "تصل سرعة ناقل PCI 2.0 إلى 528 MB/s عند عرض 64 بت وتردد 66 MHz.", "ans": true, "exp": "عبارة صحيحة؛ تتضاعف السعة والتردد معًا فتصبح السرعة 4 أضعاف PCI 1.0 تقريبًا.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c2-t10", "type": "tf", "q": "تم توصيل لوحة المفاتيح قديمًا عبر منفذ DIN بينما تُوصل حديثًا عبر PS/2 أو USB.", "ans": true, "exp": "عبارة صحيحة كما ورد في جدول وحدات الإدخال.", "trap": null, "tag": null}, {"id": "c2-t11", "type": "tf", "q": "كان الماسح الضوئي (Scanner) يُوصل قديمًا عبر المنفذ المتوازي (Parallel) ثم انتقل إلى SCSI وUSB.", "ans": true, "exp": "عبارة صحيحة وفق جدول منافذ وحدات الإدخال.", "trap": null, "tag": null}, {"id": "c2-t12", "type": "tf", "q": "يدعم معيار IEEE 1394 (FireWire) سرعات نقل تصل إلى 400 MB/s في الإصدار (a) و800 MB/s في الإصدار (b).", "ans": true, "exp": "عبارة صحيحة كما يرد في جدول النواقل بالكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c2-t13", "type": "tf", "q": "يُعد المنفذ RJ-11 مخصصًا لتوصيل كابلات شبكة الإيثرنت المحلية Cat5.", "ans": false, "exp": "عبارة خاطئة؛ منفذ الشبكة المحلية هو RJ-45، أما RJ-11 فهو منفذ المودم وخط الهاتف.", "trap": "مصيدة تبديل أرقام المنافذ المتشابهة (RJ-11 / RJ-45).", "tag": "[من الكتاب فقط]"}, {"id": "c2-t14", "type": "tf", "q": "تُعرف تقنية الناقل المزدوج المستقل (DIB) التي ظهرت في معالج Pentium II بأنها تفصل بين FSB وBSB.", "ans": true, "exp": "عبارة صحيحة؛ تضم Dual Independent Bus ناقلًا أماميًا FSB وناقلًا خلفيًا BSB مستقلين.", "trap": null, "tag": null}, {"id": "c2-t15", "type": "tf", "q": "يربط الناقل الخارجي (External / Expansion Bus) المكونات الداخلية عالية السرعة مباشرة دون الحاجة إلى جسر (Bridge).", "ans": false, "exp": "عبارة خاطئة؛ الناقل الخارجي أو ناقل التوسعة يربط أجهزة الإدخال والإخراج عبر جسر (Bridge) مع الناقل الداخلي.", "trap": "عكس العلاقة الخاصة بالحاجة إلى Bridge.", "tag": null}, {"id": "c2-t16", "type": "tf", "q": "من أمثلة معايير Form Factor للوحات الأم: AT وATX وmicroATX وBTX/BLX وWTX.", "ans": true, "exp": "عبارة صحيحة؛ تغطي هذه المعايير الأحجام المختلفة من الحواسيب المكتبية حتى محطات العمل.", "trap": null, "tag": null}, {"id": "c2-t17", "type": "tf", "q": "يُعد منفذ Display أو Monitor من وحدات الإخراج الثانوية التي يمكن الاستغناء عنها عند التعامل مع المستخدم.", "ans": false, "exp": "عبارة خاطئة؛ الشاشة (Monitor) هي وحدة الإخراج الأساسية للحاسب.", "trap": "استبدال (أساسية) بـ (ثانوية).", "tag": null}, {"id": "c2-t18", "type": "tf", "q": "تبلغ سرعة SATA I نحو 150 MB/s، بينما تصل SATA II إلى 300 MB/s وSATA III إلى 600 MB/s.", "ans": true, "exp": "عبارة صحيحة؛ تتضاعف السرعة بين كل جيل والجيل الذي يليه.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c2-t19", "type": "tf", "q": "تُسمى ثقوب أو شقوق تثبيت الذاكرة العشوائية RAM على اللوحة الأم باسم Banks أو DIMM Slots.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c2-t20", "type": "tf", "q": "تُنتج شركة Intel وحدها أطقم الشرائح الرئيسية (Main Chipset) ولا توجد شركات أخرى مثل AMD أو VIA.", "ans": false, "exp": "عبارة خاطئة؛ هناك عدة شركات تصنع أطقم الشرائح منها Intel وAMD وVIA.", "trap": "أسلوب الحصر غير الصحيح (وحدها).", "tag": null}, {"id": "c2-e01", "type": "essay", "q": "اشرح وظيفة كلٍّ من شريحة الجسر الشمالي (Northbridge) وشريحة الجسر الجنوبي (Southbridge)، وما التغيير الذي أحدثته إنتل عام 2009؟", "points": ["الجسر الشمالي (Northbridge): أهم شريحة، تحمل مبردًا معدنيًا، وتنسق الاتصال السريع بين المعالج والذاكرة RAM وبطاقة العرض (AGP/PCIe) والجسر الجنوبي.", "الجسر الجنوبي (Southbridge / ICH في إنتل): أبطأ ولا تحتاج تبريدًا عادةً، تدير المنافذ البطيئة ووحدات الإدخال/الإخراج والأقراص وتُوصَل بالمعالج عبر الجسر الشمالي.", "في عام 2009 استبدلت إنتل الشريحتين بشريحة واحدة تُسمى PCH (Platform Controller Hub)."], "exp": "فهم بنية طقم الشرائح يفسر اختناقات الأداء ومكان كل مكون على اللوحة الأم.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c2-e02", "type": "essay", "q": "ما المقصود بعامل الشكل (Form Factor)؟ وما الخطأ الشائع حول علاقته بأداء المعالج والذاكرة؟", "points": ["عامل الشكل (Form Factor): المعيار الذي يحدد الأبعاد الهندسية للوحة الأم، والتصميم المادي، وأماكن التثبيت داخل الصندوق، وتوزيع المنافذ، ومسارات التبريد (أمثلة: AT, ATX, microATX, BTX/BLX, WTX).", "الخطأ الشائع: الاعتقاد بأنه يتحكم في نوع المعالج أو الذاكرة أو الشرائح الرئيسية؛ والصحيح أن Main Chipset هي المسؤولة عن تلك المواصفات."], "exp": "هذا المفهوم كان محور سؤال خادع في الميدتيرم.", "trap": "اذكر أمثلة المعايير (ATX, microATX...) لتدعيم إجابتك.", "tag": null}, {"id": "c2-e03", "type": "essay", "q": "قارن بين النواقل الداخلية الثلاثة: ناقل البيانات (Data Bus)، وناقل العناوين (Address Bus)، وناقل التحكم (Control Bus).", "points": ["Data Bus: ينقل البيانات الفعلية بين المعالج والذاكرة والمكونات.", "Address Bus: يحدد عناوين مواقع الذاكرة التي يُقرأ منها أو يُكتب فيها (مثال: 32-bit في 80486 يعنون 2³² = 4 GB).", "Control Bus: ينقل إشارات التحكم والتنسيق مثل أوامر القراءة والكتابة."], "exp": "النواقل الثلاثة معًا تشكّل عصب الاتصال الداخلي في الحاسب.", "trap": null, "tag": null}, {"id": "c2-e04", "type": "essay", "q": "اشرح معمارية الناقل المزدوج المستقل (DIB) التي ظهرت في معالجات Pentium II.", "points": ["DIB تعني Dual Independent Bus وتفصل حركة البيانات على ناقلين مستقلين.", "الناقل الأمامي (FSB - Front Side Bus): يربط المعالج بالذاكرة الرئيسية RAM وطقم الشرائح.", "الناقل الخلفي (BSB - Back Side Bus): يربط المعالج مباشرة بذاكرة الكاش من المستوى الثاني L2 Cache."], "exp": "فصل الناقلين يقلل الازدحام ويرفع سرعة معالجة البيانات.", "trap": null, "tag": null}, {"id": "c2-e05", "type": "essay", "q": "عدّد أهم المعايير التي يجب مراعاتها عند اختيار لوحة أم جديدة (Motherboard Selection Criteria).", "points": ["عامل الشكل (Form Factor) ومناسبته لصندوق الحاسب.", "طقم الشرائح الرئيسية (Main Chipset) وأعلى تردد للـ FSB.", "نوع قاعدة المعالج (CPU Socket) وتوافق المعالج.", "نوع وسعة وتردد الذاكرة العشوائية RAM المدعومة.", "المحولات المدمجة مقابل المنفصلة والمنافذ والطرفيات المتاحة.", "تقنيات توصيل الأقراص (PATA, SATA, RAID) ومزود الطاقة والعلامة التجارية (Brand Name)."], "exp": "الاختيار المتوازن للوحة الأم يضمن التوافقية وقابلية التطوير مستقبلًا.", "trap": null, "tag": null}, {"id": "c2-e06", "type": "essay", "q": "اذكر المكونات الرئيسية الثمانية الموجودة على اللوحة الأم ووظيفة مختصرة لكل منها.", "points": ["مقبس المعالج (CPU Socket/Slot) وفتحات الذاكرة (RAM Banks/DIMM).", "طقم الشرائح الرئيسية (Main Chipset).", "شقوق التوسعة (Expansion Slots: PCI, PCIe).", "شريحة BIOS وبطارية CMOS (CR2032 3V).", "موصلات الأقراص (IDE/SATA/M.2) وموصل الطاقة الرئيسي (20/24-pin).", "منافذ الإدخال والإخراج الخلفية (I/O Ports / Back Panel)."], "exp": "التعرف على الخريطة الفيزيائية للوحة الأم أساس الصيانة العملية.", "trap": null, "tag": null}, {"id": "c2-e07", "type": "essay", "q": "ما الفرق بين الناقل الداخلي (Internal / System Bus) والناقل الخارجي (External / Expansion Bus)؟", "points": ["الناقل الداخلي (System/Memory/Local Bus): يربط المعالج مباشرة بالمكونات السريعة مثل الذاكرة وكروت العرض المحلية (أمثلة: PCI وVESA/VL-Bus 1992).", "الناقل الخارجي (Expansion/I/O Bus): يربط وحدات الإدخال والإخراج والأجهزة الطرفية ويتصل بالناقل الداخلي عبر جسر (Bridge)."], "exp": "فصل النواقل السريعة عن البطيئة يحافظ على كفاءة المعالج.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c2-e08", "type": "essay", "q": "قارن بين تطور توصيل أربع وحدات إدخال وإخراج بين الماضي والحاضر (لوحة المفاتيح، الفأرة، الماسح الضوئي، الطابعة).", "points": ["لوحة المفاتيح (Keyboard): من DIN قديمًا إلى PS/2 (بنفسجي) وUSB حديثًا.", "الفأرة (Mouse): من Serial قديمًا إلى PS/2 (أخضر) وUSB حديثًا.", "الماسح الضوئي (Scanner): من Parallel قديمًا إلى SCSI وUSB حديثًا.", "الطابعة (Printer): من Parallel قديمًا إلى USB حديثًا."], "exp": "الاتجاه العام هو الانتقال نحو واجهات USB التسلسلية السريعة متعددة الاستخدام.", "trap": null, "tag": null}, {"id": "c2-e09", "type": "essay", "q": "قارن بين USB وIEEE 1394 (FireWire) من حيث المطور وأقصى عدد أجهزة والسرعات.", "points": ["USB: يدعم حتى 127 جهازًا، وسرعاته: 1.0 (1.5–12 MB/s)، 2.0 (480 MB/s)، 3.0 (5 GB/s)، 3.1 (10 GB/s).", "IEEE 1394 (FireWire): طورته شركة Apple عام 1995، يدعم حتى 63 جهازًا، وسرعاته: 1394a (400 MB/s) و1394b (800 MB/s)."], "exp": "أرقام الجدول القياسي من أكثر الأسئلة القابلة للمقارنة الدقيقة.", "trap": "لا تعكس 63 و127 بين المعيارين.", "tag": "[من الكتاب فقط]"}, {"id": "c2-e10", "type": "essay", "q": "علّل: لماذا لا يمكن للمعالج أن يتصل مباشرة بوحدات الإدخال/الإخراج والأقراص بنفس طريقة اتصاله بذاكرة RAM؟", "points": ["بسبب الفجوة الكبيرة في السرعة بين المعالج (GHz) والوحدات الطرفية الأبطأ بكثير.", "للحاجة إلى توحيد وتنظيم تدفق البيانات عبر جسور (Bridges) وشريحة الجسر الجنوبي أو PCH دون تعطيل الناقل الأمامي.", "لتحقيق التوافقية الكهربائية والمنطقية مع بروتوكولات متعددة."], "exp": "تقسيم النواقل يحقق التوازن بين السرعة والتكلفة والتوافق.", "trap": null, "tag": null}]}, {"id": 3, "num": "الفصل الثالث", "title": "وحدة المعالجة المركزية (CPU)", "subtitle": "مكونات المعالج، تاريخ وتصنيف المعالجات، دورة التنفيذ، البنية الفيزيائية، واجهات التوصيل PGA/BGA/LGA والمقابس Sockets", "bookRange": "الكتاب ص 64–79 | المحاضرات 6–7", "tag": null, "color": "#8b5cf6", "questions": [{"id": "c3-m01", "type": "mcq", "q": "يُثبَّت المعالج إلى لوحة النظام في مكان خاص يُسمى:", "options": ["Slot DIMM", "Socket", "Bank", "Header"], "ans": 1, "exp": "يُثبت المعالج في مقبس مخصص على اللوحة الأم يُعرف بـ Socket (أو Slot في أجيال قديمة مثل Pentium II).", "trap": "سؤال مباشر من الميدتيرم السابق.", "tag": null}, {"id": "c3-m02", "type": "mcq", "q": "كم عدد الترانزستورات التي احتواها أول معالج دقيق Intel 4004 عام 1971؟", "options": ["4004 ترانزستور", "2300 ترانزستور", "60000 ترانزستور", "1000 ترانزستور"], "ans": 1, "exp": "احتوى معالج Intel 4004 (1971) على 2300 ترانزستور، ونفّذ 60,000 عملية في الثانية، وعنون 640 بايت فقط.", "trap": "انتبه لعدم الخلط بين 2300 (عدد الترانزستورات) و60,000 (العمليات/ثانية) و4004 (اسم المعالج).", "tag": "[من الكتاب فقط]"}, {"id": "c3-m03", "type": "mcq", "q": "تكوّن تحالف AIM الذي أنتج معالجات PowerPC من ثلاث شركات هي:", "options": ["Apple, IBM, Motorola", "Apple, AMD, Micron", "AMD, Intel, Microsoft", "Asus, Intel, MSI"], "ans": 0, "exp": "تحالف AIM يضم Apple وIBM وMotorola وأثمر عن سلسلة معالجات PowerPC.", "trap": "اختصار سهل التمييز إذا حفظت الشركات الثلاث الأصلية.", "tag": null}, {"id": "c3-m04", "type": "mcq", "q": "أيٌّ من عائلات معالجات AMD التالية أُضيف ذكرها في المحاضرات بجانب Athlon وRyzen وOpteron؟", "options": ["PowerPC و M1", "Xeon و Pentium", "Celeron و Atom", "Threadripper و EPYC"], "ans": 3, "exp": "أضافت المحاضرات سلسلتي AMD Threadripper لمحطات العمل وAMD EPYC للخوادم.", "trap": "تفصيلة مهمة وردت في المحاضرات.", "tag": "[إضافة من المحاضرات]"}, {"id": "c3-m05", "type": "mcq", "q": "الشرائح المذكورة في المحاضرات والمخصصة للخوادم ومحطات العمل من شركة Intel هي:", "options": ["H81 و B85", "Z690 و B660", "C600 و C200", "G41 و G31"], "ans": 2, "exp": "ذكرت المحاضرات شرائح Intel C600 وC200 كأطقم شرائح مخصصة لمعالجات الخوادم مثل Xeon ومحطات العمل.", "trap": "إضافة دقيقة من المحاضرات.", "tag": "[إضافة من المحاضرات]"}, {"id": "c3-m06", "type": "mcq", "q": "جميع ما يلي من المراحل الأربع لدورة تنفيذ التعليمات في المعالج، ما عدا:", "options": ["فك التشفير (Decode)", "التبريد الحراري (Cooling)", "الجلب (Fetch)", "التنفيذ والتخزين (Execute & Store)"], "ans": 1, "exp": "تتكون دورة تنفيذ التعليمات من 4 مراحل: Fetch ثم Decode ثم Execute ثم Store / Write back.", "trap": "مأخوذة مباشرة من شرح المحاضرة لدورة التعليمات.", "tag": "[إضافة من المحاضرات]"}, {"id": "c3-m07", "type": "mcq", "q": "المسجل الذي يحتفظ بعنوان التعليمة التالية المراد جلبها من الذاكرة في مرحلة Fetch هو:", "options": ["Control Register", "Instruction Opcode", "Arithmetic Flag", "Program Counter"], "ans": 3, "exp": "عداد البرنامج (Program Counter - PC) يتتبع عنوان التعليمة التالية لجلبها في مرحلة Fetch.", "trap": "لا تخلطه مع Opcode (رمز العملية) أو Operands (المعاملات).", "tag": "[إضافة من المحاضرات]"}, {"id": "c3-m08", "type": "mcq", "q": "خلال مرحلة التنفيذ (Execute)، يُستخدم مؤشر خاص لرصد تجاوز نتيجة الحساب السعة المتاحة يُسمى:", "options": ["Heat Spreader", "Overflow Flag", "Pipeline Stage", "Microprogram"], "ans": 1, "exp": "عند تنفيذ العمليات الحسابية أو المنطقية (Bitwise Operations)، يضبط المعالج Arithmetic Overflow Flag إن حدث تجاوز حسابي.", "trap": "مصطلح إنجليزي دقيق من المحاضرة.", "tag": "[إضافة من المحاضرات]"}, {"id": "c3-m09", "type": "mcq", "q": "الجزء الداخلي من الحزمة الفيزيائية للمعالج المصنوع من مادة شبه موصلة ويضم الأنوية وذاكرة الكاش هو:", "options": ["Substrate", "Pin Array", "Die", "Heat Spreader"], "ans": 2, "exp": "تتكون الحزمة الفيزيائية للمعالج من: Die (الشريحة شبه الموصلة التي تحتوي الأنوية والكاش)، وSubstrate (لوحة PCB الخضراء السفلية)، وHeat Spreader (الغطاء المعدني الفضي المشتت للحرارة).", "trap": "انتبه لأسماء الأجزاء الثلاثة بالإنجليزية ووظيفة كل منها.", "tag": null}, {"id": "c3-m10", "type": "mcq", "q": "الرمز المطبوع على غطاء المعالج Heat Spreader في المثال التوضيحي بالمحاضرات للمعالج Core i7-8700K والذي يشير إلى التردد الأساسي 3.70GHz هو:", "options": ["رمز FPO", "رمز ATPO", "رمز L729C322", "رمز SR3QR"], "ans": 3, "exp": "في صورة المعالج Core i7-8700K بالمحاضرة يظهر الرمز SR3QR مع التردد 3.70GHz، بينما FPO (L729C322) هو رقم دفعة التصنيع.", "trap": "تفصيلة دقيقة من مثال المحاضرات.", "tag": "[إضافة من المحاضرات]"}, {"id": "c3-m11", "type": "mcq", "q": "واجهة التوصيل التي تكون فيها الإبر المعدنية (Pins) مثبتة على اللوحة الأم والنقاط الذهبية المسطحة (Land) على المعالج هي:", "options": ["LGA", "DIP", "PGA", "BGA"], "ans": 0, "exp": "في LGA (Land Grid Array) توجد نقاط تلامس مسطحة على المعالج والإبر داخل المقبس باللوحة الأم، وظهرت تجاريًا لدى إنتل عام 2004.", "trap": "معكوس PGA حيث تكون الإبر على المعالج والثقوب في اللوحة الأم.", "tag": null}, {"id": "c3-m12", "type": "mcq", "q": "واجهة التوصيل BGA (Ball Grid Array) استُخدمت بشكل شهير في معالجات:", "options": ["Slot 1", "LGA 1700", "PowerPC / AIM", "Socket 7"], "ans": 2, "exp": "تعتمد BGA على كرات لحام صغيرة لتثبيت المعالج بشكل دائم على اللوحة كما في معالجات PowerPC / AIM والأنظمة المدمجة والمحمولة.", "trap": "BGA لا تُفَك يدويًا كـ PGA وLGA.", "tag": null}, {"id": "c3-m13", "type": "mcq", "q": "أيٌّ من المقابس التالية استُخدم لتركيب معالجات Pentium II عموديًا على شكل بطاقة (SEC)؟", "options": ["Socket 370", "Slot 1", "LGA 775", "Socket 478"], "ans": 1, "exp": "Slot 1 (بـ 242 دبوسًا عام 1997) استُخدم مع Pentium II وبدايات Pentium III بنظام التثبيت العمودي SEC.", "trap": "استثناء شهير في تاريخ إنتل قبل العودة للمقابس الأفقية ZIF.", "tag": null}, {"id": "c3-m14", "type": "mcq", "q": "في أي عام ظهر مقبس إنتل LGA 775 (Socket T) الشهير كبداية للتحول إلى واجهة LGA؟", "options": ["2004", "2000", "2011", "2009"], "ans": 0, "exp": "ظهر مقبس LGA 775 (T) عام 2004، بينما ظهر Socket 478 عام 2000، وLGA 1156 عام 2009.", "trap": "عام التحول من PGA إلى LGA في إنتل هو 2004.", "tag": "[من الكتاب فقط]"}, {"id": "c3-m15", "type": "mcq", "q": "وفقًا لجدول المقابس في الكتاب، أيٌّ من مقابس AMD التالية يضم 1718 نقطة تلامس وظهر عام 2022؟", "options": ["Socket AM5", "Socket AM4", "Slot A", "Socket 754"], "ans": 0, "exp": "مقبس Socket AM5 ظهر عام 2022 بـ 1718 نقطة تلامس (LGA)، بينما ظهر AM4 عام 2017 بـ 1331 سنًا (PGA).", "trap": "احفظ الرقمين الفارقين بين AM4 (1331) وAM5 (1718).", "tag": "[من الكتاب فقط]"}, {"id": "c3-m16", "type": "mcq", "q": "ما عدد السنون في مقبسي إنتل LGA 1200 وLGA 1700 وسنتَي ظهورهما على الترتيب؟", "options": ["1150 (2013) و 1700 (2020)", "1200 (2019) و 1700 (2022)", "1151 (2015) و 1200 (2017)", "1200 (2020) و 1700 (2021)"], "ans": 3, "exp": "مقبس LGA 1200 ظهر عام 2020، ثم تلاه LGA 1700 عام 2021 بـ 1700 نقطة تلامس.", "trap": "لاحظ سهولة استنتاج عدد السنون في إنتل من اسم المقبس نفسه.", "tag": "[من الكتاب فقط]"}, {"id": "c3-m17", "type": "mcq", "q": "جميع ما يلي من المكونات الأساسية الداخلية لوحدة المعالجة المركزية (CPU) ما عدا:", "options": ["وحدة الحساب والمنطق", "وحدة التحكم والتنسيق", "المسجلات وذاكرة الكاش", "بطارية حفظ الإعدادات"], "ans": 3, "exp": "المكونات الداخلية لـ CPU هي ALU وCU والمسجلات وذاكرة الكاش (L1, L2, L3)، أما بطارية CMOS فموجودة على اللوحة الأم خارج المعالج.", "trap": "استثناء واضح لمكوّن خارجي على اللوحة الأم.", "tag": null}, {"id": "c3-m18", "type": "mcq", "q": "الاختصار ZIF المستخدم في المقابس الحديثة ذات الذراع الرافعة يعني:", "options": ["Zoned Integrated Frame", "Zone Internal Frequency", "Zero Insertion Force", "Zero Interface Factor"], "ans": 2, "exp": "مقبس ZIF يسمح بوضع المعالج وإزالته دون ضغط ميكانيكي عنيف عبر رفع وخفض ذراع التثبيت.", "trap": "تأكد من عدم الخلط بين SEC (العمودي) وZIF (الأفقي بذراع).", "tag": null}, {"id": "c3-m19", "type": "mcq", "q": "بالمقارنة بين أسلوب تسمية المقابس، فإن الشركة التي تسمي مقابسها غالبًا برقم يدل على عدد السنون هي:", "options": ["Intel", "AMD", "Motorola", "VIA"], "ans": 0, "exp": "غالبًا ما تسمي Intel مقابسها بعدد السنون مثل LGA 775 و1151 و1200 و1700، بينما لا تعتمد AMD ذلك في أغلب تسمياتها مثل AM4 وAM5 وTR4 وSP3.", "trap": "انتبه لمصيدة العكس بين Intel وAMD.", "tag": null}, {"id": "c3-m20", "type": "mcq", "q": "يُعرف دمج المعالج وذاكرة الوصول ووحدات التحكم الرسومية أحيانًا على شريحة واحدة باسم:", "options": ["SoC", "AGP", "CMOS", "DIMM"], "ans": 0, "exp": "System on a Chip (SoC) يجمع عدة مكونات رئيسية للحاسب على شريحة واحدة لتوفير المساحة والطاقة.", "trap": null, "tag": null}, {"id": "c3-t01", "type": "tf", "q": "استطاع أول معالج دقيق Intel 4004 عام 1971 تنفيذ 60,000 عملية في الثانية وعنونة 640 بايت من الذاكرة.", "ans": true, "exp": "عبارة صحيحة وفق التفاصيل الرقمية الواردة في الكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-t02", "type": "tf", "q": "تُعد عائلة معالجات Intel Xeon مخصصة للحواسيب المحمولة الاقتصادية منخفضة الطاقة.", "ans": false, "exp": "عبارة خاطئة؛ معالجات Xeon مخصصة للخوادم (Servers) ومحطات العمل عالية الأداء.", "trap": "عكس الفئة المستهدفة للمعالج.", "tag": null}, {"id": "c3-t03", "type": "tf", "q": "تعتمد تقنية Pipeline في المعالج على تنفيذ أكثر من تعليمة في مراحل متداخلة زمنيًا لرفع الأداء.", "ans": true, "exp": "عبارة صحيحة؛ بينما تكون إحدى التعليمات في مرحلة Decode يمكن جلب تعليمة أخرى في Fetch.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c3-t04", "type": "tf", "q": "في واجهة PGA، توجد الإبر المعدنية (Pins) على المعالج نفسه وتوجد الثقوب على مقبس اللوحة الأم.", "ans": true, "exp": "عبارة صحيحة؛ وهي الواجهة التي استخدمتها إنتل حتى عام 2004 (باستثناء Pentium II وبدايات Pentium III).", "trap": null, "tag": null}, {"id": "c3-t05", "type": "tf", "q": "استخدمت شركة AMD واجهة LGA حصرًا ولم تنتج أي معالجات بواجهة PGA مطلقًا.", "ans": false, "exp": "عبارة خاطئة؛ استخدمت AMD واجهة PGA طويلًا (مثل AM4) واستخدمت LGA في فئات مثل Opteron وThreadripper وEPYC وAM5.", "trap": "كلمة (حصرًا / مطلقًا) تنفي الاستثناءات الصحيحة.", "tag": null}, {"id": "c3-t06", "type": "tf", "q": "الجزء الفضي العلوي من المعالج الذي يلامس المشتت الحراري ويحمل بيانات الموديل يُسمى Substrate.", "ans": false, "exp": "عبارة خاطئة؛ الجزء الفضي العلوي يُسمى Heat Spreader، أما Substrate فهي لوحة PCB الخضراء السفلية.", "trap": "مصيدة تبديل المصطلحين الإنجليزيين Substrate وHeat Spreader.", "tag": null}, {"id": "c3-t07", "type": "tf", "q": "يُعد Opcode (رمز العملية) وOperands (المعاملات) جزءًا مما يتم تحليله خلال مرحلة فك التشفير Decode.", "ans": true, "exp": "عبارة صحيحة؛ تترجم وحدة التحكم التعليمة وفق معمارية ISA إلى إشارات تنفيذية.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c3-t08", "type": "tf", "q": "المرحلة الأخيرة في دورة تنفيذ التعليمات هي Store / Write back لتخزين النتيجة في المسجلات أو الذاكرة.", "ans": true, "exp": "عبارة صحيحة؛ تأتي بعد Fetch وDecode وExecute.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c3-t09", "type": "tf", "q": "ظهر مقبس Socket 7 بعدد 321 سنًا وكان من المقابس التاريخية الشهيرة لمعالجات الجيل الخامس.", "ans": true, "exp": "عبارة صحيحة وفق جدول المقابس في الكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-t10", "type": "tf", "q": "تُسمي AMD معظم مقابسها برقم يمثل العدد الدقيق للسنون تمامًا كما تفعل Intel.", "ans": false, "exp": "عبارة خاطئة؛ Intel هي التي تسمي مقابسها غالبًا بعدد السنون، بينما AMD لا تفعل ذلك غالبًا (مثل AM4 وTR4 وSP3).", "trap": "مصيدة عكس القاعدة بين الشركتين.", "tag": null}, {"id": "c3-t11", "type": "tf", "q": "تحتوي ذاكرة الكاش من المستوى الأول والثاني والثالث (L1, L2, L3) على بيانات وتعليمات متكررة الاستخدام لتسريع عمل المعالج.", "ans": true, "exp": "عبارة صحيحة؛ وتوجد داخل شريحة المعالج Die لتقليل انتظار المعالج للذاكرة الرئيسية.", "trap": null, "tag": null}, {"id": "c3-t12", "type": "tf", "q": "تعني عبارة Multi-core وجود عدة معالجات منفصلة تمامًا مركبة على مقابس مختلفة في اللوحة الأم.", "ans": false, "exp": "عبارة خاطئة؛ تعدد الأنوية (Multi-core) يعني وجود أكثر من نواة معالجة داخل شريحة واحدة، أما تعدد المعالجات المنفصلة فيُسمى Multiprocessing.", "trap": "تمييز دقيق بين Multi-core وMultiprocessing.", "tag": null}, {"id": "c3-t13", "type": "tf", "q": "في مقبس Slot 1 (242 سنًا عام 1997)، كان المعالج يُثبَّت أفقيًا باستخدام ذراع رافعة ZIF.", "ans": false, "exp": "عبارة خاطئة؛ Slot 1 كان مقبسًا عموديًا بنظام SEC (Single Edge Contact) وليس مقبسًا أفقيًا بذراع ZIF.", "trap": "تبديل صفة Slot 1 العمودي بصفة Socket ZIF الأفقي.", "tag": null}, {"id": "c3-t14", "type": "tf", "q": "مقبس LGA 1155 (Socket H2) ظهر عام 2011، بينما ظهر LGA 1151 (Socket H4) عام 2015.", "ans": true, "exp": "عبارة صحيحة وفق جدول المقابس بالكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-t15", "type": "tf", "q": "يُطلق على الفحص الذي يحمل رقم دفعة التصنيع المطبوع على المعالج مثل L729C322 رمز FPO.", "ans": true, "exp": "عبارة صحيحة؛ وردت في مثال Core i7-8700K بالمحاضرات.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c3-t16", "type": "tf", "q": "تتألف معمارية المعالج الداخلية من ثلاث وحدات رئيسية فقط دون وجود مسجلات (Registers) أو كاش.", "ans": false, "exp": "عبارة خاطئة؛ المسجلات (Registers) وذاكرة الكاش (Cache) جزء أصيل من بنية المعالج بجانب ALU وCU.", "trap": "مصيدة حذف مكونات أساسية.", "tag": null}, {"id": "c3-t17", "type": "tf", "q": "يُعد Socket 478 (Socket N) الذي ظهر عام 2000 سابقًا زمنيًا لمقبس LGA 775 الذي ظهر عام 2004.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-t18", "type": "tf", "q": "ضم مقبس DIP القديم 40 سنًا، بينما ضم مقبس PLCC 68 أو 132 طرفًا.", "ans": true, "exp": "عبارة صحيحة وفق جدول المقابس في الكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-t19", "type": "tf", "q": "تحتوي اللوحة الخضراء السفلية للمعالج (Substrate) على المعالج الرسومي المدمج والأنوية الفعلية.", "ans": false, "exp": "عبارة خاطئة؛ الأنوية والكاش والمعالج الرسومي المدمج توجد داخل الـ Die شبه الموصل، وليس في لوحة Substrate.", "trap": "تبديل بين Die وSubstrate.", "tag": null}, {"id": "c3-t20", "type": "tf", "q": "يشمل تاريخ معالجات AMD عائلات K5 حتى K10 وAthlon وPhenom وRyzen.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c3-e01", "type": "essay", "q": "اشرح المكونات الداخلية الأساسية لوحدة المعالجة المركزية (CPU) ووظيفة كل منها.", "points": ["وحدة الحساب والمنطق (ALU): تنفيذ العمليات الحسابية (جمع/طرح/ضرب/قسمة) والمنطقية.", "وحدة التحكم (CU): تنسيق العمل وجلب التعليمات وفك تشفيرها وتوجيه إشارات التحكم.", "المسجلات (Registers): ذاكرة سريعة جدًا وصغيرة داخل المعالج لتخزين البيانات والعناوين المؤقتة (مثل PC).", "ذاكرة الكاش (Cache: L1, L2, L3): تخزين التعليمات والبيانات الأكثر استخدامًا لتسريع الوصول."], "exp": "تعمل هذه الوحدات الأربع بتناغم داخل شريحة المعالج Die.", "trap": null, "tag": null}, {"id": "c3-e02", "type": "essay", "q": "اشرح المراحل الأربع لدورة تنفيذ التعليمات في المعالج، مع توضيح مفهوم Pipeline.", "points": ["Fetch (الجلب): قراءة التعليمة من الذاكرة باستخدام عداد البرنامج (Program Counter - PC).", "Decode (فك التشفير): تحليل التعليمة وفق معمارية ISA وتحديد Opcode وOperands وMicroprogram.", "Execute (التنفيذ): إجراء العمليات الحسابية أو المنطقية (Bitwise) وضبط مؤشرات الحالة مثل Arithmetic Overflow Flag.", "Store / Write back (التخزين): حفظ النتيجة النهائية في المسجل أو الذاكرة.", "Pipeline: تداخل تنفيذ عدة تعليمات في مراحل مختلفة بالتوازي لرفع الكفاءة الكلية."], "exp": "تُعد هذه الدورة الأساس المفاهيمي لكيفية تشغيل البرامج.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c3-e03", "type": "essay", "q": "قارن بين واجهات توصيل المعالج الثلاث: PGA وBGA وLGA.", "points": ["PGA (Pin Grid Array): الإبر (Pins) على المعالج والثقوب على اللوحة الأم (إنتل حتى 2004 عدا PII وبدايات PIII، وكذلك معالجات AMD مثل AM4).", "LGA (Land Grid Array): نقاط ذهبية مسطحة (Land) على المعالج والإبر على اللوحة الأم (إنتل منذ 2004 بـ LGA 775، وفي AMD للخوادم وAM5).", "BGA (Ball Grid Array): كرات لحام لتثبيت دائم للمعالج على اللوحة (PowerPC/AIM وبعض الأجهزة المحمولة)."], "exp": "نقل الإبر من المعالج إلى اللوحة الأم في LGA يحمي المعالج باهظ الثمن من تلف السنون.", "trap": "لا تعكس مكان الإبر بين PGA وLGA.", "tag": null}, {"id": "c3-e04", "type": "essay", "q": "وضّح الأجزاء الثلاثة للحزمة الفيزيائية للمعالج الحديث.", "points": ["Die (الشريحة/النواة): مصنوعة من مادة شبه موصلة وتضم الأنوية، وذاكرة الكاش L1/L2/L3، وأحيانًا معالجًا رسوميًا مدمجًا.", "Substrate (الركيزة): لوحة دوائر مطبوعة (PCB) خضراء سفلية تحمل Die وتربطها بنقاط التلامس الخارجية.", "Heat Spreader (موزع الحرارة): غطاء معدني فضي علوي يحمي Die وينقل الحرارة للمشتت، وتُطبع عليه البيانات (مثل Core i7-8700K، SR3QR، FPO، ATPO)."], "exp": "التعرف على هذه الأجزاء مهم أثناء تركيب المعجون الحراري والمشتت.", "trap": null, "tag": null}, {"id": "c3-e05", "type": "essay", "q": "قارن بين مقابس SEC / Slot 1 ومقابس ZIF / Socket من حيث شكل التثبيت وأمثلة المعالجات.", "points": ["SEC / Slot 1 (عام 1997، 242 سنًا): تثبيت عمودي للمعالج يشبه بطاقة التوسعة، واستُخدم في Pentium II وبدايات Pentium III (وSlot A لدى AMD).", "ZIF / Socket (Zero Insertion Force): تثبيت أفقي سهل بدون ضغط عبر ذراع رافعة جانبية، وينطبق على PGA وLGA (مثل Socket 478 وLGA 775 وLGA 1700 وAM4/AM5)."], "exp": "عادت الشركات لمقابس ZIF لسهولة التبريد وتقليل الحجم وزيادة عدد نقاط التلامس.", "trap": null, "tag": null}, {"id": "c3-e06", "type": "essay", "q": "لخّص أهم الفروق بين معالجات Intel وAMD في تسمية المقابس وعائلات الخوادم ومحطات العمل.", "points": ["تسمية المقابس: غالبًا ما تسمي Intel مقابسها برقم يدل على عدد السنون (775, 1151, 1200, 1700)، بينما غالبًا لا تفعل AMD ذلك (AM4, AM5, TR4, SP3).", "فئات الخوادم/محطات العمل: Intel تستخدم Xeon (مع شرائح مثل C600 وC200)، بينما AMD تستخدم Opteron وThreadripper وEPYC."], "exp": "يساعد هذا التمييز على قراءة مواصفات اللوحات الأم بسرعة ودقة.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c3-e07", "type": "essay", "q": "اذكر أبرز المواصفات التاريخية لأول معالج دقيق Intel 4004 وتطور المعالجات عبر تحالف AIM.", "points": ["Intel 4004 (عام 1971): أول معالج دقيق، ضم 2300 ترانزستور، بسرعة 60,000 عملية/ثانية، وقدرة عنونة 640 بايت فقط.", "تحالف AIM: ضم شركات Apple وIBM وMotorola وأنتج معمارية معالجات PowerPC التي استخدمت BGA كثيرًا."], "exp": "المقارنة التاريخية توضح القفزة الهائلة في كثافة الترانزستورات والقدرة الحسابية.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-e08", "type": "essay", "q": "فرّق بين مفهومي Multi-core وMultiprocessing وSoC.", "points": ["Multi-core (تعدد الأنوية): دمج أكثر من نواة معالجة داخل شريحة معالج فيزيائية واحدة.", "Multiprocessing (تعدد المعالجات): تركيب أكثر من معالج فيزيائي منفصل على لوحة أم متعددة المقابس (Multiprocessor Motherboard).", "SoC (System on a Chip): دمج المعالج ومكونات النظام الأخرى (مثل الذاكرة والرسوميات والمتحكمات) على رقاقة واحدة."], "exp": "هذه المصطلحات الثلاثة تُستخدم بكثرة لوصف معمارية الأداء الحديثة.", "trap": null, "tag": null}, {"id": "c3-e09", "type": "essay", "q": "تتبّع تطور مقابس إنتل الحديثة من Socket 478 حتى LGA 1700 مع ذكر السنوات.", "points": ["Socket 478/N (عام 2000) بنظام PGA.", "LGA 775/T (عام 2004) — بداية التحول إلى LGA.", "LGA 1156/H (2009) ← LGA 1155/H2 (2011) ← LGA 1150/H3 (2013) ← LGA 1151/H4 (2015).", "LGA 1200 (عام 2020) ← LGA 1700 (عام 2021)."], "exp": "تسلسل الجدول يوضح الوتيرة السريعة لتطوير المقابس عبر العقدين الأخيرين.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c3-e10", "type": "essay", "q": "علّل: لماذا يُوصَى بتحديد الفارق بين LGA وPGA عند فحص وتنظيف مقبس المعالج في الصيانة؟", "points": ["في PGA تكون الإبر الهشة على المعالج نفسه، فأي سقوط أو ضغط خاطئ يثني سنون المعالج.", "في LGA تكون الإبر الدقيقة داخل المقبس على اللوحة الأم، فيكون المقبس هو الجزء الأكثر حساسية للتلف أثناء التركيب أو التنظيف.", "لذلك يجب استخدام التوجيه الصحيح (المثلث الذهبي) وتطبيق مبدأ ZIF دون إجبار ميكانيكي."], "exp": "الفهم الفيزيائي للمقبس يمنع أحد أغلى أعطال الصيانة شيوعًا.", "trap": null, "tag": null}]}, {"id": 4, "num": "الفصل الرابع", "title": "الذاكرة الرئيسية (Main Memory / RAM)", "subtitle": "SRAM مقابل DRAM، أشكال التغليف SIMM/DIMM/SO-DIMM/RIMM، أنواع DRAM وجدول أجيال DDR1–DDR4 ومعادلات السرعة", "bookRange": "الكتاب ص 80–89 | المحاضرة 8", "tag": null, "color": "#10b981", "questions": [{"id": "c4-m01", "type": "mcq", "q": "أيٌّ مما يلي يصف ذاكرة SRAM مقارنةً بذاكرة DRAM؟", "options": ["غير متطايرة وتُستخدم للتخزين", "أسرع وأغلى ولا تحتاج إنعاشًا", "متطايرة وتُستخدم لمنافذ RIMM", "أبطأ وأرخص وتحتاج إلى إنعاش"], "ans": 1, "exp": "ذاكرة SRAM أسرع وأغلى ولا تحتاج لدورات Refresh فتناسب ذاكرة الكاش، بينما DRAM أرخص وتحتاج إنعاشًا دوريًا فتُستخدم للذاكرة الرئيسية.", "trap": "كلاهما متطاير (Volatile) عكس ROM، فلا تخدعك كلمة غير متطايرة.", "tag": null}, {"id": "c4-m02", "type": "mcq", "q": "ينتج عن عملية الإنعاش الدوري (Refresh) الضرورية في ذاكرة DRAM حدوث ما يُعرف بـ:", "options": ["POST Beep", "Wait State", "Low Format", "Pipeline"], "ans": 1, "exp": "تحتاج خلايا المكثفات في DRAM إلى إعادة شحن مستمرة (Refresh)، مما يضطر المعالج للانتظار أحيانًا فيما يُعرف بـ Wait State.", "trap": "مصطلح إنجليزي دقيق مرتبط مباشرة بعيوب DRAM.", "tag": null}, {"id": "c4-m03", "type": "mcq", "q": "المساحة المقطوعة في الحافة السفلية لوحدة الذاكرة والتي تمنع تركيبها بشكل خاطئ أو في مقبس غير متوافق تُسمى:", "options": ["Bank", "Module", "DIMM", "Notch"], "ans": 3, "exp": "تحدد الفتحة (Notch) نوع وجيل الذاكرة (SDRAM فتحتان متباعدتان، RDRAM فتحتان متجاورتان في المنتصف، DDR فتحة واحدة بموضع مختلف لكل جيل).", "trap": "انتبه للفارق بين مكان وعدد الـ Notches بين الأجيال.", "tag": null}, {"id": "c4-m04", "type": "mcq", "q": "وحدات الذاكرة SIMM تتميز بعرض ناقل بيانات:", "options": ["128 بت ثنائي الجانب", "16 بت أحادي الجانب", "64 بت ثنائي الجانب", "32 بت أحادي الجانب"], "ans": 3, "exp": "تعمل SIMM بعرض 32-bit وتأتي بنوعين: 30 سنًا (طول 3.5\") و72 سنًا (طول 4.25\")، بينما تعمل DIMM بعرض 64-bit.", "trap": "مقارنة كلاسيكية: SIMM (32-bit) vs DIMM (64-bit).", "tag": "[من الكتاب فقط]"}, {"id": "c4-m05", "type": "mcq", "q": "تتوافق أعداد السنون لوحدات DIMM المكتبية (SDRAM، DDR1، DDR2، DDR3، DDR4) على الترتيب مع:", "options": ["168 / 184 / 204 / 240 / 260", "168 / 184 / 240 / 240 / 288", "144 / 184 / 204 / 240 / 260", "184 / 168 / 200 / 240 / 288"], "ans": 1, "exp": "أعداد السنون لـ DIMM هي: SDRAM = 168، DDR1 = 184، DDR2 = 240، DDR3 = 240، وDDR4 = 288 سنًا.", "trap": "انتبه إلى أن DDR2 وDDR3 كلاهما 240 سنًا لكن بموقع Notch وجهد كهربائي مختلف.", "tag": null}, {"id": "c4-m06", "type": "mcq", "q": "تبلغ أعداد السنون لوحدات SO-DIMM الخاصة بالحواسيب المحمولة لأجيال DDR1/DDR2 وDDR3 وDDR4 على الترتيب:", "options": ["72، 168، 260", "144، 200، 240", "200، 204، 260", "184، 240، 288"], "ans": 2, "exp": "SO-DIMM للمحمول: 72 و144 قديمًا، و200 لـ DDR1/DDR2، و204 لـ DDR3، و260 لـ DDR4.", "trap": "لا تخلط أعداد سنون SO-DIMM (للمحمول) مع DIMM (للمكتبي).", "tag": null}, {"id": "c4-m07", "type": "mcq", "q": "عند استخدام ذواكر RDRAM / RIMM (ذات 184 سنًا وغطاء معدني)، ما القطعة التي يجب وضعها في الفتحات الفارغة لإغلاق الدائرة؟", "options": ["CRIMM", "DIMM Dummy", "SODIMM", "Notch Cap"], "ans": 0, "exp": "تركَّب ذواكر RDRAM في بنوك زوجية وتحتاج شريحة استمرارية تُسمى CRIMM في أي فتحة فارغة.", "trap": "تفصيلة مهمة وردت بوضوح في الكتاب والمحاضرة.", "tag": "[إضافة من المحاضرات]"}, {"id": "c4-m08", "type": "mcq", "q": "تُعرف الذاكرة غير المتزامنة التي يتراوح زمن الوصول فيها (Access Time) بين 50 و60 نانوثانية بـ:", "options": ["SRAM", "DDR4", "SDRAM", "EDO DRAM"], "ans": 3, "exp": "ذاكرة EDO DRAM قديمة وغير متزامنة بزمن وصول 50–60 ns، وتلتها SDRAM المتزامنة مع ساعة النظام.", "trap": "تمييز دقيق بين (غير متزامنة EDO) و(متزامنة SDRAM).", "tag": null}, {"id": "c4-m09", "type": "mcq", "q": "تتميز ذاكرة SDRAM بوجود:", "options": ["فتحتان متجاورتان في المنتصف", "فتحة واحدة في المنتصف", "فتحتان متباعدتان بجهد 3.3V", "ثلاث فتحات بجهد 1.8V"], "ans": 2, "exp": "SDRAM لها فتحتان متباعدتان وجهد 3.3V وترددات PC66/PC100/PC133 MHz.", "trap": "قارنها بـ RDRAM (فتحتان متجاورتان) وDDR (فتحة واحدة).", "tag": null}, {"id": "c4-m10", "type": "mcq", "q": "إذا كان تردد ناقل الذاكرة (Bus Clock) في ذاكرة DDR يساوي 400 MHz، فما معدل البيانات (Data Rate) وما عرض النطاق (Bandwidth) وفق المعادلة القياسية؟", "options": ["400 MT/s و 3200 MB/s", "1600 MT/s و 12800 MB/s", "800 MT/s و 6400 MB/s", "800 MT/s و 3200 MB/s"], "ans": 2, "exp": "المعادلة: Bus Clock × 2 = Data Rate ← 400 × 2 = 800 MT/s؛ وData Rate × 8 = Bandwidth ← 800 × 8 = 6400 MB/s (6.4 GB/s).", "trap": "تأكد من الضرب في 2 أولًا ثم في 8 (عرض ناقل 64-bit = 8 Byte).", "tag": null}, {"id": "c4-m11", "type": "mcq", "q": "ما جهد التشغيل (Voltage) القياسي لأجيال DDR1 وDDR2 وDDR3 وDDR4 على الترتيب؟", "options": ["3.3V / 2.5V / 1.8V / 1.5V", "2.5V / 1.8V / 1.5V / 1.2V", "1.2V / 1.5V / 1.8V / 2.5V", "5.0V / 3.3V / 1.8V / 1.2V"], "ans": 1, "exp": "يتناقص جهد التشغيل مع كل جيل لتقليل الطاقة والحرارة: DDR1 (2.5/2.6V)، DDR2 (1.8V)، DDR3 (1.35/1.5V)، DDR4 (1.2V).", "trap": "من أشهر الأسئلة الرقمية في الفصل الرابع.", "tag": null}, {"id": "c4-m12", "type": "mcq", "q": "ما سبب تسمية DDR-SDRAM بمضاعفة معدل البيانات (Double Data Rate)؟", "options": ["عدم الحاجة لدورات إنعاش دورية", "الاعتماد على بنوك ذاكرة زوجية", "تنفيذ عمليتين في النبضة الواحدة", "مضاعفة عدد السنون على الشريحة"], "ans": 2, "exp": "تنقل DDR البيانات مرتين في كل دورة ساعة واحدة مما يضاعف معدل البيانات مقارنة بـ SDRAM التقليدية.", "trap": "هذا ما يفسر الضرب في (2) في معادلة Data Rate.", "tag": null}, {"id": "c4-m13", "type": "mcq", "q": "جميع ما يلي من أشكال تغليف الذاكرة العشوائية (RAM Form Factors)، ما عدا:", "options": ["RIMM", "BIOS", "DIMM", "SIMM"], "ans": 1, "exp": "أشكال تغليف الرام هي SIMM وDIMM وSO-DIMM وmicroDIMM وRIMM، أما BIOS فهي شريحة برنامج الإقلاع في ROM.", "trap": "استثناء واضح بين مكونات الذاكرة وشريحة الإقلاع.", "tag": null}, {"id": "c4-m14", "type": "mcq", "q": "وحدة الذاكرة الصغيرة جدًا التي تضم 144 سنًا واستُخدمت في بعض الأجهزة المحمولة الدقيقة تُسمى:", "options": ["CRIMM", "microDIMM", "SIMM", "RIMM"], "ans": 1, "exp": "ورد ذكر microDIMM (144 سنًا) في الكتاب كشكل مدمج للغاية من وحدات الذاكرة للأجهزة المحمولة.", "trap": "مصطلح مذكور في الكتاب فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c4-m15", "type": "mcq", "q": "تُحسب السعة الكلية للذاكرة من خلال:", "options": ["عدد السنون × عدد فتحات اللوحة", "جهد التشغيل × زمن الوصول", "تردد الذاكرة × عرض ناقل البيانات", "عدد البنوك × حجم الشريحة الواحدة"], "ans": 3, "exp": "السعة الكلية للذاكرة = عدد البنوك (أو الوحدات) × سعة كل وحدة بالميجابايت/الجيجابايت.", "trap": null, "tag": null}, {"id": "c4-m16", "type": "mcq", "q": "مدى عرض النطاق (Bandwidth) المذكور في جدول الكتاب لذاكرة DDR3 هو:", "options": ["8.5 – 14.9 GB/s", "4.2 – 6.4 GB/s", "2.1 – 3.2 GB/s", "17 – 21.3 GB/s"], "ans": 0, "exp": "الجدول: DDR1 = 2.1–3.2 GB/s، DDR2 = 4.2–6.4 GB/s، DDR3 = 8.5–14.9 GB/s، وDDR4 = 17–21.3 GB/s.", "trap": "احفظ نطاقات كل جيل لتمييزها في الاختياري.", "tag": null}, {"id": "c4-m17", "type": "mcq", "q": "الشرائح الصغيرة المجمَّعة فوق لوحة وحدة الذاكرة (Memory Module) تُعرف بـ:", "options": ["CMOS", "PCI", "DIP", "AGP"], "ans": 2, "exp": "تحتوي وحدات الذاكرة (Modules) على شرائح من نوع DIP مثبتة عليها وتركب في البنوك (Banks).", "trap": null, "tag": null}, {"id": "c4-m18", "type": "mcq", "q": "مدى معدلات البيانات (Data Rate) لذاكرة DDR4 في جدول الكتاب هو:", "options": ["2133 – 3200 MT/s", "533 – 800 MT/s", "266 – 400 MT/s", "1066 – 1600 MT/s"], "ans": 0, "exp": "في جدول المقارنة بالكتاب تظهر DDR4 بمدى 2133–3200 MT/s، بينما يذكر الشرح العام نطاقًا أوسع من 1600 إلى 3600 MT/s.", "trap": "انتبه لوجود رقم الجدول والرقم العام في نفس الفصل.", "tag": null}, {"id": "c4-m19", "type": "mcq", "q": "أيٌّ من الذواكر التالية تتميز بوجود فتحتين (Notches) متجاورتين في المنتصف ومعدلات نقل 266 إلى 800 MB/s؟", "options": ["RDRAM", "SDRAM", "DDR2", "EDO"], "ans": 0, "exp": "RDRAM / DRDRAM تأتي في وحدات RIMM (184 سنًا) بغطاء معدني للتبريد وفتحتين متجاورتين في المنتصف.", "trap": "قارن بين فتحتَي SDRAM المتباعدتين وفتحتَي RDRAM المتجاورتين.", "tag": null}, {"id": "c4-m20", "type": "mcq", "q": "ميزة الذاكرة التي تجعلها تفقد جميع بياناتها بمجرد انقطاع التيار الكهربائي تُسمى:", "options": ["Sequential (متسلسلة)", "Volatile (متطايرة)", "Non-volatile (غير متطايرة)", "Static (ثابتة)"], "ans": 1, "exp": "كلا النوعين SRAM وDRAM يُعدّان ذاكرة متطايرة (Volatile)، بخلاف ذاكرة ROM غير المتطايرة.", "trap": "مصطلح أساسي قد يُستبدل بـ Non-volatile في مصائد صح وغلط.", "tag": null}, {"id": "c4-t01", "type": "tf", "q": "تحتاج ذاكرة SRAM إلى عمليات إنعاش دورية مستمرة (Refresh) مما يجعلها أبطأ من DRAM.", "ans": false, "exp": "عبارة خاطئة؛ DRAM هي التي تحتاج إنعاشًا دوريًا (Refresh)، أما SRAM فلا تحتاج ذلك ولذلك هي أسرع وأغلى.", "trap": "مصيدة عكس خصائص SRAM وDRAM.", "tag": null}, {"id": "c4-t02", "type": "tf", "q": "يُعد كل من SRAM وDRAM ذاكرة متطايرة (Volatile) تفقد محتوياتها عند انقطاع الطاقة، بعكس ROM.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t03", "type": "tf", "q": "يمكن تركيب شريحة DDR3 في مقبس DDR2 بسهولة لأن كلاهما يملك 240 سنًا.", "ans": false, "exp": "عبارة خاطئة؛ رغم أن كليهما يملك 240 سنًا، فإن موضع الشق (Notch) والجهد الكهربائي (1.8V vs 1.5V) مختلفان لمنع التركيب الخاطئ.", "trap": "مصيدة التوافقية الشكلية (240 سنًا لا تعني التوافق!).", "tag": null}, {"id": "c4-t04", "type": "tf", "q": "تحتوي وحدات SDRAM على فتحتين (Notches) متباعدتين وتعمل بجهد 3.3V.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t05", "type": "tf", "q": "تحتوي وحدات DDR-SDRAM على فتحتين متجاورتين في المنتصف.", "ans": false, "exp": "عبارة خاطئة؛ وجود فتحتين متجاورتين في المنتصف من خصائص RDRAM/RIMM، أما DDR فلها فتحة (Notch) واحدة فقط.", "trap": "مصيدة عكس شكل الـ Notches بين DDR وRDRAM.", "tag": null}, {"id": "c4-t06", "type": "tf", "q": "يبلغ عرض ناقل البيانات في وحدات SIMM نحو 32-bit، بينما يبلغ في وحدات DIMM نحو 64-bit.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t07", "type": "tf", "q": "تُركب ذواكر RDRAM في بنوك فردية دون الحاجة لملء الفتحات الفارغة بشريحة CRIMM.", "ans": false, "exp": "عبارة خاطئة؛ ذواكر RDRAM تُركب في بنوك زوجية وتحتاج شريحة CRIMM في الفتحات الفارغة.", "trap": "مصيدة إضافة من المحاضرات بعكس (زوجية ↔ فردية).", "tag": "[إضافة من المحاضرات]"}, {"id": "c4-t08", "type": "tf", "q": "يرتفع جهد التشغيل القياسي في الذاكرة تدريجيًا من 1.2V في DDR4 إلى 2.5V في DDR1.", "ans": true, "exp": "عبارة صحيحة؛ فالأجيال الأحدث (DDR4 = 1.2V) تستهلك جهدًا أقل من الأقدم (DDR1 = 2.5/2.6V).", "trap": "انتبه لاتجاه القراءة في الجملة (من الأحدث للأقدم) حتى لا تتسرع بالحكم بالخطأ.", "tag": null}, {"id": "c4-t09", "type": "tf", "q": "زمن الوصول (Access Time) في ذاكرة EDO غير المتزامنة يتراوح بين 50 و60 نانوثانية.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t10", "type": "tf", "q": "وحدات SO-DIMM مصممة خصيصًا للحواسيب المكتبية الضخمة والخوادم.", "ans": false, "exp": "عبارة خاطئة؛ SO-DIMM (Small Outline DIMM) مصممة للحواسيب المحمولة والأجهزة المدمجة.", "trap": "عكس نوع الجهاز المستخدم فيه.", "tag": null}, {"id": "c4-t11", "type": "tf", "q": "لحساب عرض النطاق (Bandwidth) لوحدة DDR بوحدة MB/s نضرب معدل البيانات (MT/s) في 8.", "ans": true, "exp": "عبارة صحيحة؛ لأن عرض ناقل البيانات في DIMM هو 64-bit أي 8 Bytes.", "trap": null, "tag": null}, {"id": "c4-t12", "type": "tf", "q": "تأتي وحدات SIMM القديمة بطول 3.5 بوصة لنسخة 30 سنًا، وطول 4.25 بوصة لنسخة 72 سنًا.", "ans": true, "exp": "عبارة صحيحة كما ورد في الكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c4-t13", "type": "tf", "q": "تضم ذاكرة DDR4 عدد 288 سنًا في نسخة DIMM و260 سنًا في نسخة SO-DIMM.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t14", "type": "tf", "q": "تُستخدم ذاكرة DRAM في بناء الكاش L1 وL2 وL3 داخل المعالج لرخص ثمنها.", "ans": false, "exp": "عبارة خاطئة؛ ذاكرة الكاش داخل المعالج تُصنع من SRAM فائقة السرعة، وليس DRAM.", "trap": "تبديل بين SRAM وDRAM.", "tag": null}, {"id": "c4-t15", "type": "tf", "q": "تُعد وحدات RIMM (184 سنًا) مزودة بغطاء معدني للمساعدة في تبريد شرائح RDRAM.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t16", "type": "tf", "q": "معدل نقل البيانات لوحدة DDR-SDRAM بتردد ناقل 800 MHz هو 800 MT/s فقط.", "ans": false, "exp": "عبارة خاطئة؛ بما أن DDR تنقل عمليتين في النبضة الواحدة، فإن Data Rate = 800 × 2 = 1600 MT/s.", "trap": "مصيدة إغفال معامل الضرب في (2).", "tag": null}, {"id": "c4-t17", "type": "tf", "q": "تحتوي SDRAM على ترددات شائعة مثل PC66 وPC100 وPC133 MHz.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t18", "type": "tf", "q": "وجود حالة الانتظار (Wait State) يُحسِّن من سرعة استجابة المعالج للذاكرة DRAM.", "ans": false, "exp": "عبارة خاطئة؛ Wait State تعني انتظار المعالج أثناء إنعاش DRAM مما يمثل تأخيرًا وليس تحسينًا.", "trap": "عكس أثر حالة الانتظار.", "tag": null}, {"id": "c4-t19", "type": "tf", "q": "وحدة DDR3 في نسخة SO-DIMM للمحمول تملك 204 سنون بينما DDR2 تملك 200 سن.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c4-t20", "type": "tf", "q": "في ذاكرة DDR1، يتراوح جهد التشغيل القياسي حول 1.2V تمامًا مثل DDR4.", "ans": false, "exp": "عبارة خاطئة؛ DDR1 تعمل بجهد 2.5 أو 2.6V، أما 1.2V فهو جهد DDR4.", "trap": "تبديل الجهد بين الأجيال.", "tag": null}, {"id": "c4-e01", "type": "essay", "q": "قارن بين ذاكرتَي SRAM وDRAM من حيث السرعة، والتكلفة، والحاجة للإنعاش، والتطاير، والاستخدام الرئيسي.", "points": ["السرعة والتكلفة: SRAM أسرع وأغلى؛ DRAM أبطأ وأرخص.", "الإنعاش (Refresh): SRAM لا تحتاج إنعاشًا؛ DRAM تحتاج إنعاشًا دوريًا يسبب Wait State.", "التطاير: كلاهما متطاير (Volatile) يفقد البيانات بانقطاع الكهرباء عكس ROM.", "الاستخدام: SRAM للكاش (L1, L2, L3)، وDRAM للذاكرة الرئيسية للنظام."], "exp": "توازن التصميم يجمع SRAM الصغيرة السريعة بجانب DRAM الكبيرة الاقتصادية.", "trap": null, "tag": null}, {"id": "c4-e02", "type": "essay", "q": "اشرح الفرق بين أشكال التغليف: SIMM وDIMM وSO-DIMM وmicroDIMM وRIMM.", "points": ["SIMM: عرض 32-bit، شرائح على جانب واحد غالبًا، 30 سنًا (3.5\") و72 سنًا (4.25\").", "DIMM: عرض 64-bit، شرائح على الجانبين، 168 (SDRAM)، 184 (DDR1)، 240 (DDR2/3)، 288 (DDR4).", "SO-DIMM: مخصصة للمحمول (72، 144، 200، 204، 260 سنًا).", "microDIMM: أصغر حجمًا بـ 144 سنًا للأجهزة المحمولة الدقيقة.", "RIMM: 184 سنًا مع غطاء معدني للتبريد، وتستخدم شرائح CRIMM في الفتحات الفارغة."], "exp": "معرفة شكل التغليف وعدد السنون شرط أساسي عند ترقية الذاكرة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c4-e03", "type": "essay", "q": "كيف تميّز بصريًا بين SDRAM وRDRAM وDDR من خلال الفتحات السفلية (Notches)؟", "points": ["SDRAM: تحتوي على فتحتين (Notches) متباعدتين.", "RDRAM / DRDRAM: تحتوي على فتحتين متجاورتين في المنتصف (مع غطاء معدني غالبًا).", "DDR-SDRAM (بأجيالها): تحتوي على فتحة (Notch) واحدة فقط في موضع يختلف من جيل لآخر لمنع التركيب الخاطئ."], "exp": "تُعد الـ Notches خط الدفاع الميكانيكي الأول ضد حرق الذاكرة أو المقبس.", "trap": null, "tag": null}, {"id": "c4-e04", "type": "essay", "q": "اكتب معادلات حساب معدل البيانات وعرض النطاق لذاكرة DDR، مع تطبيق مثال عددي لتردد ناقل 800 MHz.", "points": ["Data Rate (MT/s) = Bus Clock (MHz) × 2.", "Transfer Rate / Bandwidth (MB/s) = Data Rate (MT/s) × 8.", "تطبيق المثال: Data Rate = 800 × 2 = 1600 MT/s؛ وBandwidth = 1600 × 8 = 12800 MB/s (12.8 GB/s)."], "exp": "توضح المعادلة أثر الضرب في 2 (النبضة المزدوجة) وفي 8 (64-bit = 8 Bytes).", "trap": null, "tag": null}, {"id": "c4-e05", "type": "essay", "q": "قارن بين أجيال DDR1 وDDR2 وDDR3 وDDR4 في عدد السنون والجهد وعرض النطاق.", "points": ["DDR1: 184 سنًا (SO-DIMM 200)، جهد 2.5/2.6V، نطاق 2.1–3.2 GB/s.", "DDR2: 240 سنًا (SO-DIMM 200)، جهد 1.8V، نطاق 4.2–6.4 GB/s.", "DDR3: 240 سنًا (SO-DIMM 204)، جهد 1.35/1.5V، نطاق 8.5–14.9 GB/s.", "DDR4: 288 سنًا (SO-DIMM 260)، جهد 1.2V، نطاق 17–21.3 GB/s."], "exp": "التطور المستمر يرفع معدل النقل ويخفض الجهد الكهربائي والحرارة.", "trap": "أبرز أن DDR2 وDDR3 لهما نفس عدد السنون 240 لكنهما غير متوافقتين.", "tag": null}, {"id": "c4-e06", "type": "essay", "q": "ما المقصود بذاكرة EDO DRAM وذاكرة RDRAM وما أبرز قيود تركيب الأخيرة؟", "points": ["EDO DRAM: ذاكرة قديمة غير متزامنة بزمن وصول (Access Time) يتراوح بين 50 و60 نانوثانية.", "RDRAM / DRDRAM: ذاكرة سريعة في وحدات RIMM ذات غطاء معدني ومعدلات 266–800 MB/s.", "قيود تركيب RDRAM: تُركب في بنوك زوجية وتحتاج شريحة CRIMM في الفتحات الفارغة لإغلاق المسار."], "exp": "ارتفاع التكلفة وقيود التركيب أديا لتفوق DDR عليها في السوق.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c4-e07", "type": "essay", "q": "علّل: لماذا لا يمكن تركيب ذاكرة DDR3 في مقبس DDR2 رغم تطابق عدد السنون (240 سنًا)؟", "points": ["اختلاف موضع الفتحة (Notch) في الحافة السفلية للوحدة.", "اختلاف جهد التشغيل (DDR2 تعمل على 1.8V بينما DDR3 على 1.35/1.5V).", "اختلاف التوقيت الكهربائي ومتحكم الذاكرة المدعوم."], "exp": "محاولة الإجبار الميكانيكي قد تتلف الوحدة والمقبس معًا.", "trap": null, "tag": null}, {"id": "c4-e08", "type": "essay", "q": "وضّح العلاقة بين مفاهيم Module وDIP وBanks في الذاكرة الرئيسية وكيفية حساب السعة الكلية.", "points": ["DIP: الشرائح الصغيرة المثبتة على لوحة الذاكرة.", "Module: لوحة الذاكرة الكاملة التي تجمع شرائح DIP.", "Banks / Memory Slots: الثقوب أو الشقوق على اللوحة الأم التي تُركَّب فيها الوحدات.", "السعة الكلية = عدد البنوك المستخدمة × حجم الوحدة/الشريحة الواحدة بالميجابايت."], "exp": "هذه البنية الهرمية تسهل ترقية الذاكرة أو استبدال وحدة تالفة دون تغيير اللوحة الأم.", "trap": null, "tag": null}, {"id": "c4-e09", "type": "essay", "q": "علّل: لماذا تتفوق ذاكرة SDRAM على EDO DRAM وتتفوق DDR على SDRAM؟", "points": ["SDRAM متزامنة مع نبضات ساعة النظام (System Clock)، بعكس EDO غير المتزامنة.", "DDR (Double Data Rate) تنقل البيانات على الحافتين الصاعدة والهابطة في كل نبضة ساعة واحدة، مما يضاعف معدل البيانات مقارنة بـ SDRAM."], "exp": "يمثل هذا التدرج نقلتين معماريتين رئيسيتين في سرعة الذاكرة.", "trap": null, "tag": null}, {"id": "c4-e10", "type": "essay", "q": "ما أثر عملية الإنعاش (Refresh) في DRAM على أداء الحاسب، وكيف يعوض النظام ذلك؟", "points": ["تؤدي الحاجة لإنعاش مكثفات DRAM إلى حالة انتظار (Wait State) تؤخر وصول المعالج للبيانات.", "يعوض النظام هذا التأخير عبر الاعتماد على ذاكرة كاش (L1/L2/L3) مصنوعة من SRAM السريعة التي لا تحتاج إلى إنعاش."], "exp": "وجود الكاش يقلل عدد مرات انتظار المعالج للذاكرة الرئيسية.", "trap": null, "tag": null}]}, {"id": 5, "num": "الفصل الخامس", "title": "بطاقات التوسعة (Expansion Cards)", "subtitle": "وظائف بطاقات التوسعة، الشرائح المدمجة، مكونات بطاقة العرض الخمسة، التباين بين الكتاب والمحاضرة في VRAM، ومعايير المنافذ VGA/DVI/HDMI/DP", "bookRange": "الكتاب ص 90–106 | المحاضرات 9–10", "tag": null, "color": "#f59e0b", "questions": [{"id": "c5-m01", "type": "mcq", "q": "جميع ما يلي من الوظائف الأربع لبطاقات التوسعة (Expansion Cards) ما عدا:", "options": ["توفير مواصفات قياسية للربط", "تضخيم الإشارة الإلكترونية", "تخزين نظام التشغيل بشكل دائم", "تحويل البيانات للصيغة المناسبة"], "ans": 2, "exp": "وظائف بطاقات التوسعة: مواصفات قياسية، ملاءمة السرعات مع CPU، تحويل البيانات (transform)، وتضخيم الإشارة الإلكترونية. التخزين الدائم من وظائف القرص الصلب.", "trap": "استثناء واضح لوظيفة لا تخص بطاقات التوسعة.", "tag": null}, {"id": "c5-m02", "type": "mcq", "q": "الشرائح المدمجة (Integrated Chipsets) الشهيرة للصوت وللشبكة على اللوحات الأم على الترتيب هي:", "options": ["VIA و AMD", "NVidia و ATI", "Realtek و AC97", "AC97 و Realtek"], "ans": 3, "exp": "تشتهر AC97 للصوت المدمج وRealtek للشبكة المدمجة.", "trap": "تأكد من الترتيب: (الصوت أولًا ثم الشبكة).", "tag": null}, {"id": "c5-m03", "type": "mcq", "q": "الألوان التقليدية المميزة لشقوق AGP وPCI على اللوحات الأم على الترتيب هي:", "options": ["AGP أصفر، وPCI بني", "AGP أبيض، وPCI أزرق", "AGP أسود/بني، وPCI أبيض", "AGP أحمر، وPCI أسود"], "ans": 2, "exp": "شق AGP لبطاقة العرض يكون باللون الأسود أو البني، بينما شقوق PCI تكون عادةً باللون الأبيض.", "trap": "لا تعكس اللونين.", "tag": null}, {"id": "c5-m04", "type": "mcq", "q": "تُطابق دقات العرض القياسية VGA (عام 1987) وSVGA وXGA الأبعاد التالية على الترتيب:", "options": ["640×480، 1280×720، 1920×1080", "320×200، 640×480، 800×600", "640×480، 800×600، 1024×768", "800×600، 1024×768، 1280×1024"], "ans": 2, "exp": "VGA = 640×480 (1987)، SVGA = 800×600، XGA = 1024×768.", "trap": "دقات تاريخية قياسية ترد كثيرًا في أسئلة الاختياري.", "tag": null}, {"id": "c5-m05", "type": "mcq", "q": "ما الفارق الرقمي المذكور بين الكتاب والمحاضرة العاشرة في سعة ذاكرة الفيديو (Video Memory / VRAM)؟", "options": ["الكتاب 1–12 GB والمحاضرة 1–4 GB", "كلاهما 1–2 GB فقط", "الكتاب 256 MB والمحاضرة 4 GB", "الكتاب 1–4 GB والمحاضرة 1–12 GB"], "ans": 3, "exp": "يذكر الكتاب (ص 100) سعة ذاكرة الفيديو بين 1 و4 GB، بينما حدّثت المحاضرة العاشرة (ص 40) الرقم إلى 1–12 GB لمواكبة البطاقات الحديثة.", "trap": "مقارنة رقمية مهمة بين الكتاب والمحاضرة!", "tag": "[إضافة من المحاضرات]"}, {"id": "c5-m06", "type": "mcq", "q": "البطاقات الرسومية المذكورة كأمثلة حديثة في المحاضرة العاشرة (ص 41) هي:", "options": ["HD 4000 / Riva TNT", "Core i7 / Ryzen 9", "RTX 3060 / RX 6900", "GeForce 2 / Voodoo 3"], "ans": 2, "exp": "استعرضت المحاضرة العاشرة RTX 3060 وGTX 1080 (من NVidia) وRX 6900 (من AMD) كأمثلة حديثة.", "trap": "إضافة حديثة في المحاضرات لم ترد بنفس الصيغة في نص الكتاب.", "tag": "[إضافة من المحاضرات]"}, {"id": "c5-m07", "type": "mcq", "q": "الوحدة الإضافية التي أوردها الكتاب (ص 101) لتسريع شبكات CNN وتطبيقات إنترنت الأشياء والروبوتات هي:", "options": ["GPU", "PCI", "VPU", "DAC"], "ans": 2, "exp": "أضاف الكتاب وحدة معالجة الرؤية VPU الموجهة لتطبيقات الذكاء الاصطناعي والشبكات العصبية التلافيفية (CNN) والروبوتات وIoT.", "trap": "تفصيلة متقدمة من الكتاب فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c5-m08", "type": "mcq", "q": "في محوِّل DAC ببطاقة العرض، يمثل عمق اللون 16-bit و32-bit على الترتيب:", "options": ["65 ألفًا و 16 مليونًا", "16 ألفًا و 65 ألفًا", "256 لونًا و 16 مليونًا", "65 ألفًا و 4000 مليون"], "ans": 3, "exp": "16-bit = 65,536 لونًا، 32-bit = أكثر من 4000 مليون لون. (ملاحظة هامة: ورد خطأ مطبعي في الكتاب والمحاضرة عند 24-bit بكتابة '16 ألف لون' والمقصود علميًا 16 مليون لون تقريبًا!).", "trap": "انتبه للملاحظة العلمية حول خطأ 24-bit المطبعي في المرجع.", "tag": null}, {"id": "c5-m09", "type": "mcq", "q": "جميع ما يلي من منافذ عرض الصورة في البطاقة الرسومية ما عدا:", "options": ["DVI", "HDMI و DisplayPort", "RJ-45", "VGA / D-SUB / DB-15"], "ans": 2, "exp": "RJ-45 منفذ شبكة إيثرنت وليس منفذ عرض صورة.", "trap": "سؤال استبعاد سريع يميز بين منافذ العرض والشبكة.", "tag": null}, {"id": "c5-m10", "type": "mcq", "q": "منفذ العرض الأزرق المكوَّن من 15 إبرة في 3 صفوف وينقل إشارة تناظرية لشاشات CRT هو:", "options": ["DVI-D / I", "HDMI 2.1", "DisplayPort", "VGA / DB-15"], "ans": 3, "exp": "منفذ VGA (أو D-SUB / DB-15) أزرق اللون، بـ 15 سنًا في 3 صفوف، وينقل إشارة تناظرية (Analog) لشاشات CRT.", "trap": "لا تخلطه مع DVI الرقمي الأبيض.", "tag": null}, {"id": "c5-m11", "type": "mcq", "q": "الميزة الأساسية لمنفذ DVI (الأبيض أو الرمادي) مقارنةً بـ VGA هي:", "options": ["ينقل صوتًا وفيديو رقميًا دون ضغط", "يشغّل ست شاشات متزامنة معًا", "يدعم دقة أعلى عبر إشارة تناظرية", "ينقل إشارة رقمية مباشرة لشاشات LCD"], "ans": 3, "exp": "DVI يقلل الفقد والتشويش الناتج عن التحويل من رقمي لتناظري والعكس عند العمل مع شاشات LCD.", "trap": "HDMI وDisplayPort هما اللذان ينقلان الصوت والصورة معًا.", "tag": null}, {"id": "c5-m12", "type": "mcq", "q": "تبلغ سرعة نقل البيانات في معيار HDMI 2.1 وفقًا للكتاب (ص 104):", "options": ["77.37 Gbps", "18 Gbps", "10 Gbps", "42 Gbps"], "ans": 3, "exp": "أورد الكتاب (ص 104) سرعة معيار HDMI 2.1 بنحو 42 Gbps، بينما تصل سرعة DisplayPort 2.1 إلى 77.37 Gbps.", "trap": "احفظ المقارنة الرقمية الدقيقة: HDMI 2.1 (42 Gbps) vs DP 2.1 (77.37 Gbps).", "tag": "[من الكتاب فقط]"}, {"id": "c5-m13", "type": "mcq", "q": "طُوِّر معيار DisplayPort (DP) من قِبل منظمة VESA ويصل في الإصدار 2.1 إلى سرعة:", "options": ["42 Gbps", "77.37 Gbps", "100 Gbps", "50 Gbps"], "ans": 1, "exp": "DisplayPort 2.1 من منظمة VESA يصل إلى 77.37 Gbps ويمكنه تشغيل حتى 6 شاشات معًا، ويُعد مكملًا لـ HDMI وليس بديلًا عنه.", "trap": "تفصيلة مهمة من الكتاب فقط: مكمل لـ HDMI وليس بديلًا.", "tag": "[من الكتاب فقط]"}, {"id": "c5-m14", "type": "mcq", "q": "أيٌّ من الشقوق التالية يُستخدم لبطاقات المودم والصوت القديمة ولا يُستخدم لبطاقات العرض؟", "options": ["PCIe", "AGP", "VESA", "AMR"], "ans": 3, "exp": "وفق جدول البطاقات والشقوق: AMR يُستخدم للصوت والمودم، وCNR للشبكة والمودم، أما بطاقات العرض فتستخدم ISA/PCI/AGP/PCIe.", "trap": "تمييز دقيق بين AMR (صوت/مودم) وCNR (شبكة/مودم).", "tag": null}, {"id": "c5-m15", "type": "mcq", "q": "جميع ما يلي من المكونات الخمسة الرئيسية لبطاقة العرض ما عدا:", "options": ["Cardbus Connector", "Video Memory Chipset", "Spindle Motor", "GPU و DAC"], "ans": 2, "exp": "المكونات الخمسة لبطاقة العرض هي: Cardbus Connector، ذاكرة الفيديو، GPU، DAC، ومنافذ التوصيل (Connection Ports). أما Spindle Motor ففي القرص الصلب HDD.", "trap": null, "tag": null}, {"id": "c5-m16", "type": "mcq", "q": "أيٌّ من منافذ الوسائط الإضافية يمكن وجودها على بعض بطاقات العرض أو التلفاز القديمة؟", "options": ["SATA و IDE", "RJ-11 و RJ-45", "S-Video و A/V", "PS/2 و LPT"], "ans": 2, "exp": "تضم بطاقات الوسائط والعرض أحيانًا منافذ S-Video وA/V in-out وموالفات TV Tuner وFM Tuner.", "trap": null, "tag": null}, {"id": "c5-m17", "type": "mcq", "q": "يُعد شق CNR مخصصًا لتركيب بطاقات:", "options": ["العرض والرسوميات", "الأقراص الصلبة", "الشبكة والمودم", "الذاكرة الرئيسية"], "ans": 2, "exp": "وفق جدول البطاقات والشقوق بالمنهج، CNR يُستخدم للشبكة والمودم.", "trap": "لا تخلطه مع AGP (للعرض) أو AMR (للصوت والمودم).", "tag": null}, {"id": "c5-m18", "type": "mcq", "q": "يُعرف خط التحويل في بطاقة العرض المسؤول عن تحويل الإشارات الرقمية إلى تناظرية لتشغيل شاشات CRT باسم:", "options": ["GPU", "VPU", "DAC", "VRAM"], "ans": 2, "exp": "يقوم DAC بتحويل الصورة الرقمية من الذاكرة الرسومية إلى إشارة تناظرية مناسبة لمخارج VGA وشاشات CRT.", "trap": null, "tag": null}, {"id": "c5-m19", "type": "mcq", "q": "عبارة (مكمل لمعيار HDMI وليس بديلًا عنه) وردت في الكتاب لوصف معيار:", "options": ["DVI", "S-Video", "DisplayPort", "VGA"], "ans": 2, "exp": "يصف الكتاب DisplayPort بأنه مكمل لـ HDMI وليس بديلًا عنه ويدعم تشغيل حتى 6 شاشات.", "trap": "سؤال من بين السطور في ص 104 بالكتاب.", "tag": "[من الكتاب فقط]"}, {"id": "c5-m20", "type": "mcq", "q": "يستطيع معيار DisplayPort (DP) تشغيل ما يصل إلى كم شاشة معًا وفق الكتاب؟", "options": ["12 شاشة", "6 شاشات", "شاشتان", "4 شاشات"], "ans": 1, "exp": "يورد الكتاب أن DisplayPort يدعم تشغيل حتى 6 شاشات.", "trap": "تفصيلة رقمية دقيقة في الكتاب فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c5-t01", "type": "tf", "q": "تُسمى بطاقات التوسعة أيضًا بـ Internal Cards أو Interface Adapters.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-t02", "type": "tf", "q": "يكون لون شق AGP على اللوحة الأم أبيض عادةً، بينما يكون لون شقوق PCI أسود أو بنيًا.", "ans": false, "exp": "عبارة خاطئة؛ العكس هو الصحيح: AGP أسود/بني وPCI أبيض.", "trap": "مصيدة عكس اللونين.", "tag": null}, {"id": "c5-t03", "type": "tf", "q": "تُعد شريحة Realtek من أشهر الشرائح المدمجة للصوت، بينما AC97 للشبكة.", "ans": false, "exp": "عبارة خاطئة؛ AC97 للصوت المدمج وRealtek للشبكة المدمجة.", "trap": "مصيدة عكس وظيفتَي الشريحتين.", "tag": null}, {"id": "c5-t04", "type": "tf", "q": "ينقل منفذ VGA (DB-15) إشارات رقمية عالية الدقة مع الصوت دون ضغط.", "ans": false, "exp": "عبارة خاطئة؛ VGA ينقل فيديو تناظري (Analog) فقط دون صوت، أما HDMI وDisplayPort فينقلان صوتًا وفيديو رقميًا.", "trap": "خلط متعمد بين خصائص VGA وHDMI.", "tag": null}, {"id": "c5-t05", "type": "tf", "q": "ظهرت دقة العرض القياسية VGA (640×480) عام 1987.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-t06", "type": "tf", "q": "يتطابق رقم سعة ذاكرة الفيديو (VRAM) بين الكتاب والمحاضرة العاشرة عند 1–4 GB دون أي تغيير.", "ans": false, "exp": "عبارة خاطئة؛ الكتاب (ص 100) يذكر 1–4 GB، بينما ذكرت المحاضرة العاشرة (ص 40) سعة 1–12 GB.", "trap": "مصيدة ترصد فروق الأرقام بين الكتاب والمحاضرات!", "tag": "[إضافة من المحاضرات]"}, {"id": "c5-t07", "type": "tf", "q": "صُممت وحدة معالجة الرؤية VPU لتسريع الشبكات العصبية التلافيفية (CNN) وتطبيقات إنترنت الأشياء والروبوتات.", "ans": true, "exp": "عبارة صحيحة كما ورد في الكتاب ص 101.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c5-t08", "type": "tf", "q": "ينقل منفذ HDMI الصوت والفيديو الرقمي معًا دون ضغط ويدعم Full HD 1080p فما فوق.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-t09", "type": "tf", "q": "تبلغ سرعة HDMI 2.1 نحو 77.37 Gbps بينما تبلغ سرعة DisplayPort 2.1 نحو 42 Gbps.", "ans": false, "exp": "عبارة خاطئة؛ العكس هو الصحيح: HDMI 2.1 = 42 Gbps وDisplayPort 2.1 = 77.37 Gbps.", "trap": "مصيدة عكس الرقمين بين المعيارين.", "tag": "[من الكتاب فقط]"}, {"id": "c5-t10", "type": "tf", "q": "يمكن استخدام معيار DisplayPort كبديل نهائي يلغي الحاجة إلى HDMI وفق نص الكتاب.", "ans": false, "exp": "عبارة خاطئة؛ ينص الكتاب ص 104 على أن DisplayPort تقنية مكملة لـ HDMI وليست بديلًا عنها.", "trap": "مصيدة عكس كلمة (مكملة ↔ بديلة).", "tag": "[من الكتاب فقط]"}, {"id": "c5-t11", "type": "tf", "q": "يتكون منفذ VGA / D-SUB / DB-15 من 15 إبرة موزعة في صفَّين متوازيين.", "ans": false, "exp": "عبارة خاطئة؛ تتوزع الإبر الـ 15 في ثلاثة صفوف (3×5) وليس صفين.", "trap": "تغيير رقم واحد (ثلاثة ← صفَّين) يقلب العبارة!", "tag": null}, {"id": "c5-t12", "type": "tf", "q": "تستخدم بطاقات SCSI واجهات ISA وPCI وPCIe فقط ولا تستخدم AGP.", "ans": true, "exp": "عبارة صحيحة وفق جدول البطاقات والشقوق.", "trap": null, "tag": null}, {"id": "c5-t13", "type": "tf", "q": "تقوم بطاقات التوسعة بملاءمة فروق السرعات بين الأجهزة الطرفية ووحدة المعالجة المركزية (CPU).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-t14", "type": "tf", "q": "تنتج شركة NVidia بطاقات Radeon بينما تنتج AMD بطاقات GeForce وQuadro.", "ans": false, "exp": "عبارة خاطئة؛ NVidia تنتج GeForce وQuadro، بينما AMD/ATI تنتج Radeon.", "trap": "مصيدة عكس الشركات والعلامات التجارية.", "tag": null}, {"id": "c5-t15", "type": "tf", "q": "يُعد عمق الألوان 16-bit في محول DAC كافيًا لعرض 65,536 لونًا.", "ans": true, "exp": "عبارة صحيحة (2¹⁶ = 65,536).", "trap": null, "tag": null}, {"id": "c5-t16", "type": "tf", "q": "يعالج منفذ DVI تشويش التحويل الرقمي/التناظري عند توصيله بشاشات LCD.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-t17", "type": "tf", "q": "تم تصميم شق AGP ليدعم سرعات متعددة هي 1x و2x و4x و8x.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-t18", "type": "tf", "q": "عمليًا، يشير عمق اللون 24-bit إلى نحو 16 مليون لون رغم وروده خطأً في النص المطبوع بعبارة 16 ألف لون.", "ans": true, "exp": "عبارة صحيحة (2²⁴ = 16,777,216 لونًا)؛ وقد وردت في الكتاب والمحاضرة بعبارة 16 ألف لون سهوًا.", "trap": "التنبيه على الخطأ المطبعي يحميك من الارتباك في الامتحان.", "tag": null}, {"id": "c5-t19", "type": "tf", "q": "أُدرجت بطاقة الصوت في المنهج كإحدى البطاقات التي يمكن تركيبها على شق AGP.", "ans": false, "exp": "عبارة خاطئة؛ شق AGP مخصَّص لبطاقات العرض فقط (Accelerated Graphics Port).", "trap": "استخدام AGP لغير بطاقات العرض.", "tag": null}, {"id": "c5-t20", "type": "tf", "q": "يتصل منفذ VGA بشاشات CRT التناظرية بلون أزرق مميز غالبًا.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c5-e01", "type": "essay", "q": "اذكر الوظائف الأربع الأساسية لبطاقات التوسعة (Expansion Cards).", "points": ["توفير مواصفات قياسية موحدة لربط المكونات.", "ملاءمة فروق السرعات بين الجهاز الطرفي والمعالج (CPU).", "تحويل البيانات (Transform) إلى الصيغة المناسبة للناقل أو الجهاز.", "تضخيم الإشارة الإلكترونية لضمان سلامة النقل."], "exp": "تلعب البطاقة دور المترجم والمنظم بين اللوحة الأم والملحق.", "trap": null, "tag": null}, {"id": "c5-e02", "type": "essay", "q": "اشرح المكونات الخمسة الرئيسية لبطاقة العرض (Display Card) مع ذكر الخلاف الرقمي حول ذاكرة الفيديو.", "points": ["1) موصل البطاقة (Cardbus Connector): مثل PCI وAGP (1x–8x) وPCIe.", "2) ذاكرة الفيديو (Video Memory Chipset): 1–4 GB في الكتاب (ص 100)، بينما ذكرت المحاضرة العاشرة (ص 40) 1–12 GB.", "3) معالج الرسومات (GPU): من NVidia (GeForce/Quadro) أو AMD/ATI (Radeon).", "4) محول رقمي/تناظري (DAC): يحول الصورة الرقمية لتناظرية لشاشات CRT.", "5) منافذ التوصيل (Connection Ports): مثل VGA وDVI وHDMI وDisplayPort."], "exp": "يجب الانتباه لتحديث المحاضرة لرقم VRAM عند الإجابة.", "trap": "اذكر الرقمين معًا (4 GB بالكتاب مقابل 12 GB بالمحاضرة).", "tag": "[إضافة من المحاضرات]"}, {"id": "c5-e03", "type": "essay", "q": "قارن بين منافذ العرض الأربعة: VGA وDVI وHDMI وDisplayPort.", "points": ["VGA (D-SUB / DB-15): أزرق، 15 إبرة في 3 صفوف، تناظري فقط، لشاشات CRT.", "DVI: أبيض/رمادي، رقمي لشاشات LCD، يقلل تشويش التحويل.", "HDMI: رقمي ينقل صوتًا وفيديو معًا دون ضغط، يدعم Full HD 1080p فأعلى، HDMI 2.1 = 42 Gbps.", "DisplayPort (DP): من منظمة VESA، مكمل لـ HDMI وليس بديلًا، DP 2.1 = 77.37 Gbps، يدعم حتى 6 شاشات."], "exp": "توضح المقارنة الانتقال من التناظري للفيديو الرقمي المدمج بالصوت فائق السرعة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c5-e04", "type": "essay", "q": "وزّع أنواع البطاقات التالية على شقوق التوسعة المتوافقة معها: العرض، الصوت، الشبكة، المودم، SCSI.", "points": ["بطاقة العرض (Video): ISA, PCI, AGP (أسود/بني), PCIe.", "بطاقة الصوت (Sound): ISA, PCI (أبيض), AMR, PCIe.", "بطاقة الشبكة (Network): ISA, PCI, CNR, PCIe.", "بطاقة المودم (Modem): ISA, PCI, AMR, CNR.", "بطاقة SCSI: ISA, PCI, PCIe."], "exp": "حفظ هذا التوزيع يمنع الوقوع في أسئلة «جميع ما يلي ما عدا».", "trap": null, "tag": null}, {"id": "c5-e05", "type": "essay", "q": "ما المقصود بوحدة VPU وما أبرز مجالات استخدامها؟", "points": ["VPU تعني Vision Processing Unit (وحدة معالجة الرؤية).", "مخصصة لتسريع خوارزميات الرؤية الحاسوبية والشبكات العصبية التلافيفية (CNN).", "تُستخدم في تطبيقات إنترنت الأشياء (IoT) والروبوتات والأنظمة الذكية."], "exp": "إضافة عصرية في نسخة الكتاب المحدثة 2023.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c5-e06", "type": "essay", "q": "وضّح وظيفة محول DAC ومستويات عمق الألوان الثلاثة المذكورة في المنهج.", "points": ["يقوم DAC (Digital-to-Analog Converter) بتحويل البيانات الرقمية للصورة إلى إشارات تناظرية تناسب شاشات CRT ومخرج VGA.", "16-bit = 65,536 لونًا.", "24-bit = علميًا ~16 مليون لون (ملاحظة: ورد بالخطأ المطبعي في الكتاب والمحاضرة بعبارة 16 ألف).", "32-bit = أكثر من 4000 مليون لون."], "exp": "المعلومة الدقيقة تُظهر فهمًا علميًا واعٍ بأخطاء الطباعة.", "trap": null, "tag": null}, {"id": "c5-e07", "type": "essay", "q": "اذكر دقات العرض القياسية الثلاث الأولى (VGA, SVGA, XGA) مع سنة ظهور VGA وأمثلة البطاقات الحديثة من المحاضرات.", "points": ["VGA (ظهرت عام 1987): 640×480.", "SVGA: 800×600.", "XGA: 1024×768.", "أمثلة البطاقات الحديثة من المحاضرة العاشرة: NVidia RTX 3060، GTX 1080، وAMD RX 6900."], "exp": "يجمع السؤال بين التأسيس التاريخي والأمثلة العملية الحديثة.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c5-e08", "type": "essay", "q": "علّل: لماذا يقلل منفذ DVI تشويش الصورة مقارنةً بمنفذ VGA عند توصيل شاشات LCD؟", "points": ["منفذ VGA يتطلب تحويل الإشارة من رقمية داخل البطاقة إلى تناظرية (عبر DAC) ثم إعادة تحويلها لرقمية داخل شاشة LCD.", "تسبب عملية التحويل المزدوج فقدانًا وتشويشًا للإشارة.", "منفذ DVI ينقل الإشارة الرقمية مباشرة إلى شاشة LCD دون تحويل مزدوج."], "exp": "المسار الرقمي الخالص يحافظ على حدة النصوص وثبات الألوان.", "trap": null, "tag": null}, {"id": "c5-e09", "type": "essay", "q": "ما المقصود بالشرائح المدمجة (Integrated Chipsets) مع ذكر أشهر مثالين لها؟", "points": ["هي دمج وظائف بطاقات التوسعة الأساسية مباشرة على اللوحة الأم لتقليل التكلفة وتوفير شقوق التوسعة.", "أشهر مثال للصوت المدمج: شريحة AC97.", "أشهر مثال للشبكة المدمجة: شريحة Realtek."], "exp": "أغنت الشرائح المدمجة المستخدم العادي عن شراء كروت صوت وشبكة منفصلة.", "trap": null, "tag": null}, {"id": "c5-e10", "type": "essay", "q": "اذكر أربعة من المنافذ الإضافية للوسائط التي قد تُلحق ببطاقات العرض أو الوسائط.", "points": ["A/V in-out: إدخال وإخراج الصوت والفيديو.", "S-Video: نقل إشارة الفيديو المنفصلة.", "TV Tuner: موالف استقبال البث التلفزيوني.", "FM Tuner: موالف استقبال إذاعات الراديو."], "exp": "توسع هذه المنافذ من استخدام الحاسب كمنصة وسائط متعددة.", "trap": null, "tag": null}]}, {"id": 6, "num": "الفصل السادس", "title": "القرص الصلب (Hard Disk)", "subtitle": "مكونات HDD والتهيئة Low/High، تقنيات SSD وNAND والخلايا SLC/MLC/TLC/QLC، التباين الرقمي لـ NVMe، وواجهات PATA/SATA/SCSI/SAS/PCIe", "bookRange": "الكتاب ص 107–130 | المحاضرات 11–12", "tag": null, "color": "#ef4444", "questions": [{"id": "c6-m01", "type": "mcq", "q": "الاسم الافتراضي للقرص الصلب الرئيسي في نظام Windows ونظام Mac على الترتيب هو:", "options": ["C: / Hard drive", "D: / Macintosh HD", "A: / System Root", "C: / System32"], "ans": 0, "exp": "يُعرف القرص الرئيسي افتراضيًا بالرمز C: في Windows، وباسم Hard drive في Mac.", "trap": null, "tag": null}, {"id": "c6-m02", "type": "mcq", "q": "عدد رؤوس القراءة والكتابة (Read/Write Heads) المخصصة لكل طبقة دائرية (Platter) في القرص الصلب المغناطيسي HDD هو:", "options": ["أربعة رؤوس", "ثلاثة رؤوس", "رأس واحد", "رأسان"], "ans": 3, "exp": "تحتوي كل أسطوانة/طبقة (Platter) على وجهين مغناطيسيين، لذا يخصص لها رأسان يرتفعان بمسافة 0.07 mm أو أقل.", "trap": "انتبه: لكل طبقة وجهان إذن رأسان.", "tag": null}, {"id": "c6-m03", "type": "mcq", "q": "المنطقة المخصصة في القرص الصلب HDD لهبوط رؤوس القراءة والكتابة بأمان عند إيقاف التشغيل تُسمى:", "options": ["Bad Sector", "DRAM Cache", "Spindle Hub", "Land Zone (LZ)"], "ans": 3, "exp": "تُعرف منطقة الهبوط الآمن للرؤوس باسم Land Zone (LZ) وهي مذكورة في الكتاب فقط.", "trap": "مصطلح دقيق من الكتاب فقط.", "tag": "[من الكتاب فقط]"}, {"id": "c6-m04", "type": "mcq", "q": "في التهيئة منخفضة المستوى (Low-Level Format)، يُقسَّم المسار (Track) إلى قطاعات (Sectors) بحجم:", "options": ["1 MB", "256 Byte", "4 KB", "512 Byte"], "ans": 3, "exp": "تتم التهيئة منخفضة المستوى في المصنع بتقسيم الأسطوانة لمسارات ثم قطاعات حجم كل منها 512 بايت ويُوضع رمز اختباري 229 ASCII (δ).", "trap": "لا تخلطها بالتهيئة عالية المستوى (High-Level) التي تنشئ Clusters ونظام ملفات FAT/NTFS.", "tag": null}, {"id": "c6-m05", "type": "mcq", "q": "أصغر وحدة تخزين منطقية ينشئها نظام التشغيل أثناء التهيئة عالية المستوى (High-Level Format) هي:", "options": ["Cluster", "Platter", "Page", "Sector"], "ans": 0, "exp": "يقوم المستخدم بالتهيئة عالية المستوى لتحديد نظام الملفات (FAT/NTFS) وتقسيم المساحة إلى عنقود/عناقيد (Clusters).", "trap": "Sector وحدة فيزيائية منخفضة المستوى؛ Cluster وحدة منطقية عالية المستوى.", "tag": null}, {"id": "c6-m06", "type": "mcq", "q": "أبعاد القرص الصلب HDD المكتبي (3.5 بوصة) والمحمول (2.5 بوصة) التقريبية هي:", "options": ["3.0×5.0\" و 2.0×3.5\"", "4×5.75\" و 2.75×4\"", "2×3\" و 5×7\"", "3.5×3.5\" و 2.5×2.5\""], "ans": 1, "exp": "HDD 3.5\" المكتبي أبعاده نحو 4×5.75 بوصة، بينما 2.5\" المحمول أبعاده نحو 2.75×4 بوصة.", "trap": "المقاس 29.85×50.8 mm يخص mSATA وليس HDD!", "tag": null}, {"id": "c6-m07", "type": "mcq", "q": "ما هو الفارق الرقمي بين الكتاب والمحاضرة الحادية عشرة حول سرعة أقراص NVMe SSD؟", "options": ["الكتاب 7000 MB/s والمحاضرة 5000 MB/s", "الكتاب 550 MB/s والمحاضرة 160 MB/s", "الكتاب 5000 MB/s والمحاضرة 7000 MB/s", "كلاهما 3000 MB/s"], "ans": 2, "exp": "يذكر الكتاب (ص 118) سرعة NVMe بنحو 5000 MB/s، بينما ذكرت المحاضرة (ص 48) سرعة تصل إلى 7000 MB/s. أما SATA SSD فتتفقان عند 550 MB/s وHDD نحو 160 MB/s.", "trap": "أهم فارق رقمي في الفصل السادس بين الكتاب والمحاضرات!", "tag": "[إضافة من المحاضرات]"}, {"id": "c6-m08", "type": "mcq", "q": "أيٌّ من أنواع خلايا ذاكرة NAND Flash في أقراص SSD يُعد الأعلى موثوقية وسرعة وسعرًا؟", "options": ["TLC", "SLC", "QLC", "MLC"], "ans": 1, "exp": "الترتيب من الأعلى موثوقية وسرعة وسعرًا إلى الأقل تكلفة وأعلى كثافة: SLC ← MLC ← TLC ← QLC.", "trap": "لا تعكس SLC (بت واحد بالخلية) مع QLC (أقل تكلفة).", "tag": null}, {"id": "c6-m09", "type": "mcq", "q": "يعني اشتقاق اسم NAND في ذاكرة أقراص SSD أنها مبنية على البوابة المنطقية:", "options": ["NEW AND", "NOT OR", "NEXT AND", "NOT AND"], "ans": 3, "exp": "NAND هي اختصار بوابة NOT AND المنطقية، وهي ذاكرة فلاش غير متطايرة تحتفظ بالبيانات دون كهرباء.", "trap": null, "tag": null}, {"id": "c6-m10", "type": "mcq", "q": "ما العرض الثابت القياسي والأطوال الأكثر شيوعًا لوحدات التخزين M.2 (NGFF)؟", "options": ["عرض 22 mm وأطوال 2242/2280", "عرض 25 mm وأطوال 2542/2580", "عرض 50 mm وأطوال 5029/5080", "عرض 30 mm وأطوال 3042/3080"], "ans": 0, "exp": "وحدات M.2 (NGFF) لها عرض ثابت 22 mm، وأشهر أطوالها 42 mm (2242) و80 mm (2280)، وتدعم SATA وPCIe.", "trap": "الرقم الأولان (22) يمثلان العرض والثالث والرابع يمثلان الطول.", "tag": null}, {"id": "c6-m11", "type": "mcq", "q": "أُطلقت واجهة PATA / IDE عام 1986 بتعاون بين شركتَي:", "options": ["Samsung & Seagate", "IBM & AMD", "Intel & Apple", "Compaq & WD"], "ans": 3, "exp": "تعاونت Compaq وWestern Digital لإطلاق IDE/PATA عام 1986 بسرعة قصوى لاحقًا 133 MB/s (UDMA-6/ATA-7).", "trap": "تفصيلة تاريخية دقيقة في قسم الواجهات.", "tag": null}, {"id": "c6-m12", "type": "mcq", "q": "أقصى عدد من المحركات (الأقراص) يمكن توصيلها على قناة IDE واحدة وعلى قناتين (الحد الأقصى للوحة) هو:", "options": ["8 محركات / 16 محركًا", "محركان / 4 محركات", "4 محركات / 8 محركات", "محرك واحد / محركان"], "ans": 1, "exp": "موصل IDE له 40 سنًا (وكابل Ribbon بـ 40 أو 80 سلكًا) ويدعم محركين لكل قناة (Master/Slave) بحد أقصى 4 محركات على قناتين.", "trap": "عدد 128 اتصال يخص SAS وليس IDE!", "tag": null}, {"id": "c6-m13", "type": "mcq", "q": "عدد أسلاك البيانات وموصل الطاقة في واجهة SATA على الترتيب هو:", "options": ["7 أسلاك بيانات و15 سنًا للطاقة", "40 سلك بيانات و4 أسلاك طاقة", "15 سلك بيانات و7 أسلاك طاقة", "80 سلك بيانات و20 سنًا للطاقة"], "ans": 0, "exp": "تستخدم SATA كابل بيانات نحيفًا من 7 أسلاك وموصل طاقة بـ 15 سنًا، وتعمل بوضع AHCI.", "trap": "مصيدة عكس الرقمين (7 بيانات ↔ 15 طاقة).", "tag": null}, {"id": "c6-m14", "type": "mcq", "q": "ظهرت واجهة SAS (Serial Attached SCSI) عام 2004، وتصل سرعتها في معيار SAS-4 (عام 2017) إلى:", "options": ["22.5 Gbit/s", "133 MB/s", "6 Gbit/s", "600 MB/s"], "ans": 0, "exp": "تدعم SAS اتصالًا كامل الازدواج (Full-duplex) وحتى 128 جهازًا، وتصل سرعة SAS-4 (2017) إلى 22.5 Gbit/s.", "trap": "رقم حديث دقيق لمعيار الخوادم.", "tag": null}, {"id": "c6-m15", "type": "mcq", "q": "جميع ما يلي من عوامل الشكل (Form Factors) الخاصة بأقراص SSD، ما عدا:", "options": ["mSATA (29.85×50.8 mm)", "AIC (PCIe) و U.2", "SIMM / RIMM", "M.2 / NGFF"], "ans": 2, "exp": "أشكال SSD هي: AIC (PCIe)، 2.5\" SATA، U.2، mSATA، وM.2/NGFF. أما SIMM وRIMM فهما للذاكرة الرئيسية RAM.", "trap": null, "tag": null}, {"id": "c6-m16", "type": "mcq", "q": "الجزء الداخلي الذي يعمل بمثابة «معالج CPU القرص» في أقراص SSD لإدارة القراءة والكتابة وتوزيع التآكل هو:", "options": ["NAND Flash", "Host Port", "DRAM Cache", "Controller"], "ans": 3, "exp": "يتكون SSD من ثلاث ركائز: شرائح NAND Flash، والمتحكم (Controller)، وذاكرة DRAM (Cache) إن وجدت.", "trap": null, "tag": null}, {"id": "c6-m17", "type": "mcq", "q": "سرعة الدوران الشائعة للأقراص الصلبة المكتبية HDD ولأقراص الخوادم SAS على الترتيب هي:", "options": ["7200 و 7200–15000", "5400 و 3600–7200", "10000 و 5400–7200", "3600 و 7200–10000"], "ans": 0, "exp": "سرعة HDD المعتادة 7200 RPM (دورة في الدقيقة)، بينما تصل أقراص الخوادم SAS إلى 15000 RPM.", "trap": "لاحظ وجود خطأ مطبعي بالكتاب ص 126 بكتابة سرعة SCSI '10000 دورة في الثانية' والمقصود علميًا 'في الدقيقة (RPM)'.", "tag": null}, {"id": "c6-m18", "type": "mcq", "q": "الاختصار ATAPI الذي يُمكّن محركات الأقراص الضوئية من العمل على واجهة IDE ظهر مع معيار:", "options": ["PCIe 6.0", "SAS-4", "ATA-4", "SATA III"], "ans": 2, "exp": "دُمجت أوامر ATAPI ضمن معيار ATA-4، بينما مثلت UDMA-6 / ATA-7 ذروة سرعة PATA عند 133 MB/s.", "trap": null, "tag": null}, {"id": "c6-m19", "type": "mcq", "q": "الجهة المسؤولة عن تطوير معيار PCIe (الذي ظهر 2003 ووصل لإصدار PCIe 6.0 عام 2022) هي:", "options": ["EFNMS", "VESA", "PCI-SIG", "AIM"], "ans": 2, "exp": "تطور مجموعة PCI-SIG معيار PCIe الذي يعمل عبر بروتوكول NVMe في أقراص SSD فائقة السرعة.", "trap": "VESA طورت DisplayPort وVL-Bus، وPCI-SIG طورت PCIe.", "tag": null}, {"id": "c6-m20", "type": "mcq", "q": "تُصنَّع أقراص (Platters) القرص الصلب المغناطيسي HDD عادةً من:", "options": ["الألومنيوم المصبوب غير المطلي", "السيراميك العازل غير الممغنط", "النحاس المصقول أو الحديد النقي", "الألومنيوم أو الزجاج بطلاء رقيق"], "ans": 3, "exp": "تتكون الأسطوانات من الألومنيوم أو الزجاج/السيراميك مع طبقة مغناطيسية رقيقة Thin-film Medium.", "trap": null, "tag": null}, {"id": "c6-t01", "type": "tf", "q": "يُعد القرص الصلب ذاكرة دائمة التخزين لا تفقد محتوياتها عند إيقاف تشغيل الحاسب، على عكس RAM.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t02", "type": "tf", "q": "ينقسم التخزين في الفصل السادس إلى ثلاث فئات رئيسية: مغناطيسية (HDD)، وحالة صلبة (SSD)، وهجينة (Hybrid).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t03", "type": "tf", "q": "يجري المستخدم عملية التهيئة منخفضة المستوى (Low-Level Format) في المنزل بينما يجري المصنع التهيئة عالية المستوى (High-Level).", "ans": false, "exp": "عبارة خاطئة؛ المصنع هو من يجري Low-Level Format، بينما المستخدم (عبر نظام التشغيل) يجري High-Level Format.", "trap": "مصيدة عكس الفاعل (المصنع ↔ المستخدم).", "tag": null}, {"id": "c6-t04", "type": "tf", "q": "يستخدم محرك ذراع الرؤوس في HDD نظام ملف صوتي خطي (Voice-coil Actuator).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t05", "type": "tf", "q": "تتراوح المسافة الفاصلة بين رأس القراءة/الكتابة وسطح القرص HDD حول 0.07 mm أو أقل.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t06", "type": "tf", "q": "الرمز الاختباري المستخدم لفحص القطاعات في Low-Level Format هو 229 ASCII (δ).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t07", "type": "tf", "q": "يُعد نوع خلايا QLC في أقراص SSD أعلى موثوقية وأطول عمرًا وأغلى سعرًا من SLC.", "ans": false, "exp": "عبارة خاطئة؛ العكس تمامًا: SLC هي الأعلى موثوقية وسرعة وسعرًا، وQLC هي الأقل تكلفة.", "trap": "مصيدة عكس طرفَي الترتيب (SLC ↔ QLC).", "tag": null}, {"id": "c6-t08", "type": "tf", "q": "تتفق المحاضرة والكتاب على أن سرعة SATA SSD تقارب 550 MB/s، بينما يختلفان في رقم NVMe (5000 بالكتاب مقابل 7000 MB/s بالمحاضرة).", "ans": true, "exp": "عبارة صحيحة ودقيقة ترصد التباين الرقمي الفعلي.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c6-t09", "type": "tf", "q": "تبلغ سرعة القراءة التسلسلية القصوى للقرص الصلب المغناطيسي HDD وفق الكتاب نحو 160 MB/s.", "ans": true, "exp": "عبارة صحيحة وفق الكتاب.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c6-t10", "type": "tf", "q": "تُصنَّف واجهة SATA على أنها واجهة توصيل متوازية (Parallel) بينما PATA/IDE تسلسلية (Serial).", "ans": false, "exp": "عبارة خاطئة؛ SATA تسلسلية (Serial ATA)، بينما PATA متوازية (Parallel ATA).", "trap": "مصيدة عكس المصطلحين المتقابلين.", "tag": null}, {"id": "c6-t11", "type": "tf", "q": "تستخدم واجهة IDE/PATA كابل شريطي (Ribbon Cable) مكون من 40 أو 80 سلكًا مع موصل 40 سنًا.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t12", "type": "tf", "q": "تدعم واجهة SAS الاتصال ثنائي الاتجاه الكامل (Full-duplex) وما يصل إلى 128 اتصالًا.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t13", "type": "tf", "q": "تقتصر واجهة M.2 (NGFF) على دعم بروتوكول SATA فقط ولا تدعم PCIe / NVMe.", "ans": false, "exp": "عبارة خاطئة؛ تدعم M.2 كلًا من SATA وPCIe/NVMe.", "trap": "مصيدة حصر غير صحيح.", "tag": null}, {"id": "c6-t14", "type": "tf", "q": "يمتلك القرص mSATA أبعاد 29.85 × 50.8 mm.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t15", "type": "tf", "q": "تُرتَّب كتل الذاكرة في SSD داخل شبكة (Grid) تتراوح سعتها بين 256 KB و4 MB مقسمة إلى صفحات (Pages).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t16", "type": "tf", "q": "تدعم واجهة SCSI قديمًا توصيل الأقراص على التوازي عبر بطاقة توسعة في الخوادم.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t17", "type": "tf", "q": "علميًا، تعمل أقراص SCSI بسرعة 10,000 دورة في الدقيقة (RPM) وليس في الثانية رغم الخطأ المطبعي في الكتاب ص 126.", "ans": true, "exp": "عبارة صحيحة؛ 10,000 دورة في الثانية مستحيلة ميكانيكيًا والمقصود RPM (دورة/دقيقة).", "trap": "ينبهك هذا السؤال للخطأ المطبعي في نص الكتاب.", "tag": null}, {"id": "c6-t18", "type": "tf", "q": "تعمل واجهة SATA بوضع التحكم AHCI.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": null}, {"id": "c6-t19", "type": "tf", "q": "مثال القرص عالي الأداء الذي استعرض الكتاب جدول مواصفاته في ص 129 هو Samsung SSD 980 PRO.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c6-t20", "type": "tf", "q": "تعتمد أقراص SSD على أجزاء ميكانيكية متحركة ورؤوس قراءة/كتابة مما يجعلها أبطأ في زمن الوصول من HDD.", "ans": false, "exp": "عبارة خاطئة؛ أقراص SSD لا تحتوي على أجزاء ميكانيكية متحركة ولذلك فهي أسرع وأكثر مقاومة للصدمات.", "trap": "عكس الميزة الجوهرية لأقراص الحالة الصلبة.", "tag": null}, {"id": "c6-e01", "type": "essay", "q": "اذكر المكونات الرئيسية للقرص الصلب المغناطيسي HDD ووظيفة كل منها.", "points": ["اللوحة المنطقية (Logic Board) ومنافذ التوصيل (Power, Jumpers, Data).", "الأسطوانات المغناطيسية (Platters) من الألومنيوم أو الزجاج/السيراميك مغطاة بـ Thin-film Medium.", "المحور والمحرك (Spindle & Motor) بسرعة معتادة 7200 RPM.", "رؤوس القراءة/الكتابة (رأسان لكل طبقة على بُعد ≤ 0.07 mm) وذراع الرؤوس بنظام Voice-coil.", "منطقة الهبوط الآمن Land Zone (LZ) لحماية الأسطوانات عند الإيقاف."], "exp": "فهم البنية الميكانيكية يفسر حساسية HDD للصدمات أثناء التشغيل.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c6-e02", "type": "essay", "q": "قارن بين التهيئة منخفضة المستوى (Low-Level Format) والتهيئة عالية المستوى (High-Level Format).", "points": ["Low-Level: تتم في المصنع، تقسم القرص لمسارات (Tracks) وقطاعات (Sectors) بحجم 512 بايت مع رمز اختباري 229 ASCII (δ).", "High-Level: ينفذها المستخدم/نظام التشغيل، وتنشئ نظام الملفات (FAT/NTFS) والعناقيد (Clusters) كأصغر وحدة منطقية."], "exp": "التهيئة المنخفضة فيزيائية والعالية منطقية.", "trap": null, "tag": null}, {"id": "c6-e03", "type": "essay", "q": "اشرح البنية الداخلية لقرص الحالة الصلبة SSD وقارن بين أنواع خلايا SLC وMLC وTLC وQLC.", "points": ["البنية: شرائح ذاكرة NAND Flash غير متطايرة (بوابة NOT AND)، ومتحكم Controller (بمثابة CPU القرص)، وذاكرة DRAM (Cache).", "التنظيم: شبكة كتل (Grid 256 KB – 4 MB) مقسمة إلى صفحات (Pages).", "الخلايا: SLC (الأعلى موثوقية وسرعة وسعرًا) ← MLC ← TLC ← QLC (الأعلى كثافة والأقل تكلفة)."], "exp": "اختيار نوع الخلايا يوازن بين العمر الافتراضي والتكلفة.", "trap": null, "tag": null}, {"id": "c6-e04", "type": "essay", "q": "وضّح أشكال التغليف (Form Factors) الخمسة لأقراص SSD مع ذكر أبعاد mSATA وM.2.", "points": ["AIC (PCIe) كبطاقة توسعة.", "2.5\" SATA بنفس مقاس HDD المحمول.", "U.2 للاستخدامات الاحترافية والخوادم.", "mSATA بأبعاد 29.85 × 50.8 mm.", "M.2 (NGFF) بعرض ثابت 22 mm وأشهر أطوالها 2242 و2280، وتدعم SATA وPCIe."], "exp": "يجب مطابقة الشكل الفيزيائي والبروتوكول (SATA vs NVMe) مع اللوحة الأم.", "trap": null, "tag": null}, {"id": "c6-e05", "type": "essay", "q": "قارن بين واجهتَي PATA / IDE وSATA من حيث النوع والسرعة وعدد الأسلاك وعدد المحركات.", "points": ["PATA/IDE (1986 - Compaq & WD): متوازية، سرعة قصوى 133 MB/s (UDMA-6)، موصل 40 سنًا وكابل Ribbon 40/80 سلكًا، محركان/قناة و4 كحد أقصى.", "SATA: تسلسلية، وضع AHCI، سرعات I=150 وII=300 وIII=600 MB/s، كابل 7 أسلاك بيانات وموصل طاقة 15 سنًا."], "exp": "الانتقال إلى SATA التسلسلية حسّن تدفق الهواء وزاد السرعة أضعافًا.", "trap": null, "tag": null}, {"id": "c6-e06", "type": "essay", "q": "قارن بين واجهتَي SCSI وSAS المخصصتين للخوادم ومحطات العمل.", "points": ["SCSI: متوازية (Parallel)، تستخدم بطاقة توسعة في الخوادم، بسرعة 10,000 RPM (لاحظ تصحيح الخطأ المطبعي بالكتاب).", "SAS (ظهرت 2004): تسلسلية، 7200–15000 RPM، حتى 128 اتصالًا، Full-duplex، وتصل في SAS-4 (2017) إلى 22.5 Gbit/s."], "exp": "استبدلت SAS واجهة SCSI في بيئات مراكز البيانات الحديثة.", "trap": null, "tag": null}, {"id": "c6-e07", "type": "essay", "q": "قارن رقميًا بين سرعات HDD وSATA SSD وNVMe SSD مع إبراز الخلاف بين الكتاب والمحاضرات.", "points": ["HDD: نحو 160 MB/s (مذكورة في الكتاب).", "SATA SSD: نحو 550 MB/s (متفقة بين الكتاب والمحاضرات).", "NVMe SSD: يذكر الكتاب (ص 118) 5000 MB/s بينما تذكر المحاضرة (ص 48) 7000 MB/s."], "exp": "يمثل هذا السؤال مثالًا مباشرًا على دقة تتبع الفروق الرقمية بين المرجعين.", "trap": null, "tag": "[إضافة من المحاضرات]"}, {"id": "c6-e08", "type": "essay", "q": "اشرح تطور واجهة PCIe ودورها في أقراص NVMe SSD.", "points": ["ظهرت PCIe عام 2003 بتطوير من مجموعة PCI-SIG.", "توفر ممرات تسلسلية فائقة السرعة (x1 إلى x16) عبر أجيال متتالية وصولًا إلى PCIe 6.0 (2022).", "مع بروتوكول NVMe، تتجاوز أقراص SSD اختناق SATA III (600 MB/s) لتصل لآلاف الميجابايتات/ثانية."], "exp": "دمج NVMe فوق PCIe أحدث قفزة جذرية في زمن استجابة الأنظمة.", "trap": null, "tag": null}, {"id": "c6-e09", "type": "essay", "q": "علّل: لماذا تحتوي أقراص HDD على منطقة Land Zone (LZ)؟ وما خطورة الصدمة أثناء التشغيل؟", "points": ["لأن الرؤوس تحوم على بُعد ضئيل جدًا (0.07 mm أو أقل) فوق الأسطوانات أثناء الدوران.", "منطقة LZ توفر موضع هبوط آمن للرؤوس عند إيقاف التشغيل لمنع خدش سطح البيانات المغناطيسي.", "الصدمة أثناء التشغيل قد تسبب ارتطام الرأس بالأسطوانة (Head Crash) وتلف القطاعات نهائيًا."], "exp": "الصيانة الوقائية للقرص HDD تشمل تثبيته جيدًا وتجنب تحريك الجهاز أثناء العمل.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c6-e10", "type": "essay", "q": "ما وظيفة ATAPI، وفي أي جيل من معايير ATA ظهرت؟ وما المقصود بـ UDMA-6 / ATA-7؟", "points": ["ATAPI (ATA Packet Interface): بروتوكول سمح بتوصيل المحركات الضوئية (CDD) والأشرطة عبر واجهة IDE.", "ظهرت مدمجة ضمن معيار ATA-4.", "UDMA-6 / ATA-7: أعلى معيار سرعة في عائلة PATA/IDE التقليدية بسرعة نقل 133 MB/s."], "exp": "يستعرض هذا التسلسل اكتمال نضج معيار IDE قبل سيطرة SATA.", "trap": null, "tag": null}]}, {"id": 7, "num": "الفصل السابع", "title": "تشغيل النظام: BIOS ومراحل بدء تشغيل Windows 7", "subtitle": "مهام BIOS، شريحة CMOS وبرنامج Setup، رموز الأخطاء Beep/Text، والمراحل الست لإقلاع Windows 7 وخيارات F8", "bookRange": "الكتاب ص 131–142 (غير مغطى في المحاضرات)", "tag": "[من الكتاب فقط]", "color": "#ec4899", "questions": [{"id": "c7-m01", "type": "mcq", "q": "يُخزَّن برنامج BIOS بشكل دائم غير متطاير داخل شريحة:", "options": ["CMOS", "RAM", "ROM", "Cache L1"], "ans": 2, "exp": "برنامج BIOS مخزَّن في شريحة ذاكرة القراءة فقط (ROM)، بينما تُحفظ الإعدادات المتغيرة في شريحة CMOS المدعومة ببطارية.", "trap": "مصيدة الفصل السابع الأولى: لا تخلط مكان البرنامج (ROM) بمكان الإعدادات (CMOS).", "tag": "[من الكتاب فقط]"}, {"id": "c7-m02", "type": "mcq", "q": "جميع ما يلي من الوظائف الأربع الأساسية لبرنامج BIOS ما عدا:", "options": ["تنسيق وتجزئة الملفات داخل نظام Windows", "إجراء فحص التشغيل الذاتي POST", "تشغيل برنامج الإعداد Setup (BIOS-CMOS Setup)", "تحميل نظام التشغيل عبر Bootstrap Loader"], "ans": 0, "exp": "الوظائف الأربع لـ BIOS هي: POST، وSetup، وبدء تشغيل العتاد، وتحميل نظام التشغيل (Booting) عبر Bootstrap Loader. إدارة وتجزئة الملفات مهمة نظام التشغيل.", "trap": "استثناء واضح لدور نظام التشغيل وليس BIOS.", "tag": "[من الكتاب فقط]"}, {"id": "c7-m03", "type": "mcq", "q": "تبلغ السعة التقريبية لشريحة CMOS القابلة للتغيير والمدعومة ببطارية مستمرة حتى:", "options": ["512 Byte", "64 KB", "64 MB", "4 GB"], "ans": 1, "exp": "تصل سعة شريحة CMOS إلى نحو 64 KB، وتكفي لحفظ بيانات الأقراص والمعالج وRAM والوقت/التاريخ وتسلسل الإقلاع وكلمات المرور.", "trap": "انتبه للوحدة: كيلوبايت (KB) وليست ميجابايت (MB)!", "tag": "[من الكتاب فقط]"}, {"id": "c7-m04", "type": "mcq", "q": "أيٌّ مما يلي يُعد من أبرز مميزات برنامج الإعداد (BIOS/CMOS Setup Program)؟", "options": ["يُحفظ داخل القسم النشط للقرص", "يتطلب وجود قرص إقلاع خارجي", "يعمل بدون الحاجة لأقراص تخزين", "يعمل بعد تحميل نظام التشغيل"], "ans": 2, "exp": "برنامج Setup مدمج داخل BIOS ROM ويعمل بمجرد الضغط على مفتاح مثل Del حتى في غياب أي قرص صلب أو نظام تشغيل.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m05", "type": "mcq", "q": "متى تصدر رموز الصفير الصوتية (Beep Codes) من اللوحة الأم أثناء عملية الإقلاع؟", "options": ["قبل تهيئة وتشغيل محول العرض", "أثناء استئناف وضع السبات", "بعد ظهور شاشة تسجيل الدخول", "بعد تهيئة محول العرض مباشرة"], "ans": 0, "exp": "تصدر Beep Codes قبل تهيئة محول العرض، لذلك يستخدم الجهاز الصوت لتنبيه المستخدم (أغلبها أعطال RAM أو بطاقة العرض).", "trap": "مصيدة توقيت دقيقة: Beep = قبل العرض؛ Text Error = بعد العرض.", "tag": "[من الكتاب فقط]"}, {"id": "c7-m06", "type": "mcq", "q": "أيٌّ من رسائل الخطأ النصية التالية تصدر عن BIOS بعد نجاح فحص محول العرض قبل قراءة جدول أقسام القرص؟", "options": ["CMOS battery failed", "Invalid partition table", "Missing operating system", "Error loading system"], "ans": 0, "exp": "كل هذه الرسائل النصية تظهر على الشاشة بعد نجاح فحص وتشغيل محول العرض.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m07", "type": "mcq", "q": "ما الترتيب الصحيح للمراحل الست لبدء تشغيل نظام Windows 7 كما أوردها الكتاب؟", "options": ["POST ← Initial startup ← Boot Manager ← Boot Loader ← Kernel Loading ← Logon", "Boot Loader ← POST ← Initial startup ← Kernel ← Boot Manager ← Logon", "Initial startup ← POST ← Logon ← Boot Loader ← Kernel ← Boot Manager", "POST ← Boot Manager ← Initial startup ← Logon ← Kernel ← Boot Loader"], "ans": 0, "exp": "المراحل الست: 1) POST phase، 2) Initial startup phase (MBR)، 3) Bootmgr، 4) Winload.exe، 5) Kernel Loading، 6) Logon phase.", "trap": "انتبه لترتيب Bootmgr (المرحلة 3) قبل Winload.exe (المرحلة 4).", "tag": "[من الكتاب فقط]"}, {"id": "c7-m08", "type": "mcq", "q": "في مرحلة بدء التشغيل الأولي (Initial startup phase)، يقرأ BIOS القطاع الأول من القرص الذي يُعرف بـ:", "options": ["MBR ثم Boot Code", "POST ثم Logon", "BCD ثم Winresume", "FAT ثم Root Dir"], "ans": 0, "exp": "يقرأ BIOS قطاع MBR ويحمل Master Boot Code الذي يبحث عن القسم النشط وينفذ Boot Code.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m09", "type": "mcq", "q": "إذا كان نظام Windows 7 يستأنف العمل من وضع السبات (Hibernation)، فإن مدير الإقلاع Bootmgr يقوم بتشغيل ملف:", "options": ["WINRESUME.EXE", "Logon.exe", "Winload.exe", "Setup.exe"], "ans": 0, "exp": "في حالة الاستئناف من السبات يستدعي Bootmgr ملف WINRESUME.EXE، أما في الإقلاع العادي فيقرأ BCD ويستدعي Winload.exe.", "trap": "تمييز دقيق بين WINRESUME.EXE (السبات) وWinload.exe (الإقلاع العادي).", "tag": "[من الكتاب فقط]"}, {"id": "c7-m10", "type": "mcq", "q": "الزر الذي يضغطه المستخدم خلال مرحلة Windows Boot Manager (Bootmgr) لفتح قائمة خيارات الإقلاع المتقدمة (Advanced Boot Options) في Windows 7 هو:", "options": ["F8", "F12", "Esc", "Del"], "ans": 0, "exp": "مفتاح F8 يفتح قائمة خيارات الإقلاع المتقدمة لـ Windows 7، بينما مفتاح Del (أو ما يكافئه) يفتح BIOS Setup.", "trap": "لا تخلط مفتاح BIOS Setup (مثل Del) بمفتاح قائمة Windows 7 (F8).", "tag": "[من الكتاب فقط]"}, {"id": "c7-m11", "type": "mcq", "q": "أيٌّ من رسائل الخطأ التالية ترتبط مباشرةً بفشل مرحلة Boot Loader / MBR في العثور على نظام تشغيل صالح؟", "options": ["CMOS battery failed", "Missing operating system", "No boot device found", "CMOS checksum error"], "ans": 1, "exp": "الرسائل الثلاث (Invalid partition table، Missing operating system، Error loading operating system) واردة في الكتاب ضمن أخطاء هذه المرحلة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m12", "type": "mcq", "q": "أيٌّ من الخيارات التالية ليس ضمن قائمة Advanced Boot Options (F8) في Windows 7؟", "options": ["Format Hard Drive Low-Level", "Safe Mode / Safe Mode with Networking", "Enable Boot Logging / Disable Driver Signature Enforcement", "Last Known Good Configuration"], "ans": 0, "exp": "قائمة F8 تشمل: Repair Your Computer، Safe Mode (بأنواعه)، Enable Boot Logging، Low-resolution video (640×480)، Last Known Good Configuration، Directory Services Restore Mode، Debugging Mode، Disable automatic restart، Disable Driver Signature Enforcement، وStart Windows Normally.", "trap": "لا توجد أداة Low-Level Format داخل قائمة F8 في Windows 7.", "tag": "[من الكتاب فقط]"}, {"id": "c7-m13", "type": "mcq", "q": "دقة الفيديو منخفضة الوضوح (Low-resolution video) المتاحة في قائمة F8 بـ Windows 7 هي:", "options": ["1024×768", "640×480", "1280×720", "800×600"], "ans": 1, "exp": "يظهر الخيار نصيًا في لقطة الشاشة بالكتاب (ص 142): Enable low-resolution video (640×480).", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m14", "type": "mcq", "q": "المسؤول عن قراءة قاعدة بيانات تهيئة الإقلاع (BCD) وإظهار قائمة اختيار الأنظمة (Boot Menu) في Windows 7 هو:", "options": ["Winresume", "Winload", "Bootstrap", "Bootmgr"], "ans": 3, "exp": "يقرأ Bootmgr ملف BCD ويعرض قائمة الأنظمة إن وُجد أكثر من نظام، ثم يسلم التحكم لـ Winload.exe.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m15", "type": "mcq", "q": "جميع ما يلي من البيانات المحفوظة داخل شريحة CMOS ما عدا:", "options": ["كلمات مرور الإعدادات والإقلاع", "ملفات المستخدم الشخصية وصور سطح المكتب", "الوقت والتاريخ وتسلسل الإقلاع (Boot Sequence)", "معلومات الأقراص والمعالج وذاكرة RAM"], "ans": 1, "exp": "شريحة CMOS صغيرة جدًا (حتى 64 KB) وتحفظ إعدادات العتاد الأساسية وكلمات المرور وتسلسل الإقلاع فقط.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m16", "type": "mcq", "q": "تُسمى الدوال القياسية التي يوفرها BIOS لتعمل كواجهة بين العتاد ونظام التشغيل بـ:", "options": ["BCD Manager", "MBR Calls", "Calls BIOS", "Winload API"], "ans": 2, "exp": "أورد الكتاب مصطلحَي Functions of Library Standard وCalls BIOS لوصف طبقة الواجهة البرمجية المنخفضة للعتاد.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m17", "type": "mcq", "q": "البرنامج الفرعي داخل BIOS الذي يبحث عن جهاز الإقلاع ويحمل نظام التشغيل هو:", "options": ["Winresume Loader", "BCD Editor", "CMOS Setup", "Bootstrap Loader"], "ans": 3, "exp": "Bootstrap Loader يتولى بدء عملية تحميل نظام التشغيل من وحدة التخزين المحددة في Boot Sequence.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m18", "type": "mcq", "q": "المرحلة السادسة والأخيرة في مخطط بدء تشغيل Windows 7 بالكتاب هي:", "options": ["Logon phase", "Kernel phase", "Bootmgr phase", "POST phase"], "ans": 0, "exp": "بعد تحميل النواة (Kernel Loading phase) في المرحلة 5، تأتي مرحلة تسجيل الدخول (Logon phase) في المرحلة 6.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-m19", "type": "mcq", "q": "في الملحق التقني بالكتاب (ص 144–149)، أيٌّ من دقات العرض التالية تمثل أدنى وأعلى دقة في جدول الدقات؟", "options": ["XGA (1024×768) و 2K", "CGA (320×200) و WHUXGA (7680×4800)", "SVGA (800×600) و 4K (3840×2160)", "VGA (640×480) و Full HD (1920×1080)"], "ans": 1, "exp": "يبدأ جدول الدقات في الملحق بـ CGA (320×200) وينتهي بـ WHUXGA (7680×4800).", "trap": "سؤال من الملاحق التقنية بالكتاب.", "tag": "[من الكتاب فقط]"}, {"id": "c7-m20", "type": "mcq", "q": "في الملحق التقني لمقارنة المعالجات بالكتاب، صُمِّم Intel Core i3-4100U (Haswell) بدقة تصنيع واستهلاك طاقة:", "options": ["7nm و 105W (8C/16T)", "32nm و 35W (4C/4T)", "22nm و 15W (2C/4T)", "14nm و 65W (4C/8T)"], "ans": 2, "exp": "Intel Core i3-4100U (Haswell) بدقة 22nm و15W ونواتين/4 مسارات، بينما AMD A8-4500M (Trinity) بدقة 32nm و35W و4 أنوية/4 مسارات.", "trap": "انتبه لعدم عكس مواصفات Intel وAMD من الملحق.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t01", "type": "tf", "q": "الفصل السابع (BIOS ومراحل بدء تشغيل Windows 7) مذكور بالكامل في المحاضرات الـ 12 المرفقة.", "ans": false, "exp": "عبارة خاطئة؛ المحاضرات المرفقة تغطي الفصول 1 إلى 6 فقط، أما الفصل السابع فهو [من الكتاب فقط].", "trap": "اختبار الانتباه لنطاق المنهج بين الكتاب والمحاضرات.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t02", "type": "tf", "q": "يعمل BIOS كواجهة بين المكونات المادية (Hardware) ونظام التشغيل (Operating System).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t03", "type": "tf", "q": "يُفقد محتوى شريحة BIOS ROM بمجرد نزع بطارية CMOS من اللوحة الأم.", "ans": false, "exp": "عبارة خاطئة؛ برنامج BIOS مخزن في ROM غير المتطايرة ولا يُمسح بنزع البطارية؛ الذي يُمسح أو يُصفَّر هو إعدادات CMOS المتغيرة.", "trap": "مصيدة التبديل بين ROM وCMOS.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t04", "type": "tf", "q": "تصدر رسائل الخطأ النصية (Text Error Messages) قبل تهيئة وتشغيل محول العرض.", "ans": false, "exp": "عبارة خاطئة؛ Beep Codes هي التي تصدر قبل تشغيل محول العرض، أما الرسائل النصية فتصدر بعد نجاح تشغيل محول العرض.", "trap": "مصيدة عكس التوقيت بين Beep Codes وText Errors.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t05", "type": "tf", "q": "يحتاج برنامج BIOS/CMOS Setup إلى وجود قرص صلب مثبت عليه نظام تشغيل كي يعمل.", "ans": false, "exp": "عبارة خاطئة؛ يعمل برنامج Setup المدمج في BIOS ROM دون الحاجة لأي أقراص تخزين.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t06", "type": "tf", "q": "تبلغ سعة شريحة CMOS نحو 64 KB وتحفظ تسلسل الإقلاع (Boot Sequence) وكلمات المرور.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t07", "type": "tf", "q": "رسالة الخطأ CMOS checksum error - Defaults loaded تعني حدوث خلل أو تصفير في بيانات CMOS وعودة الإعدادات الافتراضية.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t08", "type": "tf", "q": "غالبًا ما ترتبط صفارات الإنذار المبكرة (Beep Codes) بمشاكل في الذاكرة RAM أو بطاقة العرض.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t09", "type": "tf", "q": "في مرحلة بدء التشغيل الأولي (Initial startup)، يبدأ التسلسل بـ MBR ثم Master Boot Code ثم Boot Code.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t10", "type": "tf", "q": "في حالة الاستئناف من وضع السبات (Hibernation) في Windows 7، يتم استدعاء Winload.exe بدلًا من WINRESUME.EXE.", "ans": false, "exp": "عبارة خاطئة؛ وضع السبات يستدعي WINRESUME.EXE، أما الإقلاع الكامل العادي فيستدعي Winload.exe.", "trap": "مصيدة عكس وظيفتَي الملفين التنفيذيين.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t11", "type": "tf", "q": "تسبق مرحلة Kernel Loading phase مرحلة Windows Boot Manager (Bootmgr).", "ans": false, "exp": "عبارة خاطئة؛ Bootmgr هي المرحلة 3، وWinload.exe المرحلة 4، وKernel Loading المرحلة 5.", "trap": "عكس ترتيب المراحل المتتابعة.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t12", "type": "tf", "q": "يتيح خيار Disable Driver Signature Enforcement في قائمة F8 تحميل تعريفات غير موقّعة رقميًا.", "ans": true, "exp": "عبارة صحيحة ومذكورة ضمن لقطة قائمة F8 ص 142.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t13", "type": "tf", "q": "تضم قائمة Advanced Boot Options (F8) في Windows 7 ثلاثة خيارات لـ Safe Mode (العادي، ومع الشبكة، ومع موجه الأوامر).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t14", "type": "tf", "q": "رسالة Operating system not found هي من رموز الصفير الصوتية (Beep Codes).", "ans": false, "exp": "عبارة خاطئة؛ هي رسالة خطأ نصية (Text Error Message) تظهر بعد تشغيل محول العرض.", "trap": "خلط بين الخطأ الصوتي والخطأ النصي.", "tag": "[من الكتاب فقط]"}, {"id": "c7-t15", "type": "tf", "q": "تُستخدم قاعدة بيانات BCD في Windows 7 لإدارة قائمة الإقلاع (Boot Menu).", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t16", "type": "tf", "q": "يتولى خيار Last Known Good Configuration العودة لآخر إعدادات سجل وتعريفات نجح بها إقلاع النظام.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t17", "type": "tf", "q": "يسمح خيار Disable automatic restart on system failure بقراءة رسالة الخطأ عند حدوث عطل فادح بدل إعادة التشغيل الفوري.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t18", "type": "tf", "q": "يتوقف BIOS عن أي دور فور تشغيل الجهاز، ولا يحتوي على أي دوال مكتبية قياسية (Library Standard).", "ans": false, "exp": "عبارة خاطئة؛ يوفر BIOS دوال قياسية (Functions of Library Standard / Calls BIOS) كواجهة بين العتاد والنظام.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t19", "type": "tf", "q": "في ملحق الكتاب، يعمل معالج AMD A8-4500M (Trinity) بدقة تصنيع 32nm واستهلاك 35W.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-t20", "type": "tf", "q": "تتطابق جميع أخطاء Invalid partition table وMissing operating system في كونها تظهر خلال مراحل إقلاع النظام.", "ans": true, "exp": "عبارة صحيحة.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e01", "type": "essay", "q": "اذكر الوظائف الأربع الأساسية لبرنامج BIOS موضّحًا دوره كواجهة للنظام.", "points": ["1) إجراء الفحص الذاتي عند بدء التشغيل (POST) للتأكد من سلامة العتاد الأساسي.", "2) توفير برنامج الإعداد (BIOS/CMOS Setup Program) لتعديل الإعدادات.", "3) بدء تشغيل وتهيئة العتاد (اللوحة الأم والمنافذ والبطاقات).", "4) تحميل نظام التشغيل (Booting) عبر Bootstrap Loader.", "يوفر دوال قياسية (Functions of Library Standard / Calls BIOS) كواجهة بين العتاد ونظام التشغيل."], "exp": "يمثل BIOS الجسر الأول الذي يستيقظ قبل أي نظام تشغيل.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e02", "type": "essay", "q": "قارن بين شريحة BIOS ROM وشريحة CMOS من حيث القابلية للتغيير، والسعة، والحاجة للبطارية، والمحتوى.", "points": ["BIOS ROM: ثابتة غير متطايرة، لا تحتاج بطارية للاحتفاظ بالبرنامج، وتضم برنامج BIOS نفسه وSetup.", "CMOS: قابلة للتغيير، سعتها حتى 64 KB، تحتاج بطارية مستمرة (CR2032)، وتضم بيانات الأقراص والمعالج وRAM والوقت/التاريخ وتسلسل الإقلاع وكلمات المرور."], "exp": "أكثر التباس شائع في الفصل السابع هو الخلط بين البرنامج (ROM) وإعداداته (CMOS).", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e03", "type": "essay", "q": "ميّز بين رموز الصفير (Beep Codes) ورسائل الخطأ النصية (Text Error Messages) مع ذكر أمثلة لكل منهما.", "points": ["Beep Codes: تصدر قبل تشغيل محول العرض (إشارة صوتية لغياب الصورة)، وترتبط غالبًا بأعطال الذاكرة RAM أو بطاقة العرض.", "Text Error Messages: تصدر بعد نجاح فحص وتشغيل محول العرض (تظهر على الشاشة).", "أمثلة الرسائل النصية: CMOS battery failed، No boot device was found، Operating system not found، CMOS checksum error - Defaults loaded."], "exp": "توقيت ظهور الخطأ بالنسبة لبطاقة العرض يحدد نوع الخطأ فورًا.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e04", "type": "essay", "q": "رتّب المراحل الست لبدء تشغيل نظام Windows 7 واشرح دور كل مرحلة باختصار.", "points": ["1) POST phase: فحص العتاد عبر BIOS.", "2) Initial startup phase: قراءة MBR ← Master Boot Code ← Boot Code.", "3) Windows Boot Manager (Bootmgr): معالجة السبات (WINRESUME.EXE) أو قراءة BCD وعرض Boot Menu وإتاحة F8.", "4) Windows Boot Loader (Winload.exe): تحميل ملفات بدء النظام والتعريفات الأساسية.", "5) Kernel Loading phase: تحميل نواة النظام.", "6) Logon phase: شاشة تسجيل دخول المستخدم."], "exp": "تتبع هذا التسلسل يساعد الفني على تحديد المرحلة التي توقف عندها الإقلاع.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e05", "type": "essay", "q": "اشرح ما يحدث في مرحلة Windows Boot Manager (Bootmgr) في حالتَي الإقلاع العادي والاستئناف من السبات.", "points": ["حالة السبات (Hibernation): يستدعي Bootmgr ملف WINRESUME.EXE لاستعادة جلسة العمل المحفوظة.", "حالة الإقلاع العادي: يقرأ Bootmgr قاعدة بيانات BCD، ويعرض قائمة الأنظمة (Boot Menu) إذا لزم الأمر، ويسمح بضغط F8، ثم ينقل التحكم إلى Winload.exe."], "exp": "تفريق واضح ومهم بين ملفي WINRESUME.EXE وWinload.exe.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e06", "type": "essay", "q": "عدّد أبرز خيارات قائمة Advanced Boot Options (F8) في Windows 7 كما وردت في الكتاب (ص 142).", "points": ["Repair Your Computer، وStart Windows Normally.", "Safe Mode (العادي، with Networking، with Command Prompt).", "Enable Boot Logging، وEnable low-resolution video (640×480).", "Last Known Good Configuration، وDirectory Services Restore Mode.", "Debugging Mode، وDisable automatic restart on system failure، وDisable Driver Signature Enforcement."], "exp": "تُعد قائمة F8 أداة الصيانة والإنقاذ الأولى عند فشل إقلاع Windows 7.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e07", "type": "essay", "q": "ما رسائل الخطأ الثلاث الشهيرة عند فشل قراءة القسم أو تحميل نظام التشغيل في مرحلة الإقلاع؟ وما معناها؟", "points": ["Invalid partition table: تلف أو عدم صحة جدول الأقسام في قطاع MBR.", "Missing operating system: عدم العثور على قطاع إقلاع صالح في القسم النشط.", "Error loading operating system: تعذُّر تحميل ملفات نظام التشغيل من القسم المحدد."], "exp": "معرفة هذه الرسائل توجه الفني مباشرة لفحص MBR أو القرص أو ملفات الإقلاع.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e08", "type": "essay", "q": "علّل: لماذا يستطيع المستخدم الدخول لبرنامج BIOS/CMOS Setup حتى لو أزال القرص الصلب من الحاسب تمامًا؟", "points": ["لأن برنامج Setup مدمج داخل شريحة BIOS ROM المثبتة مباشرة على اللوحة الأم.", "لا يعتمد تشغيله على ملفات نظام التشغيل أو أي وسط تخزين خارجي."], "exp": "تُمكّن هذه الخاصية الفني من تشخيص الأعطال وتحديد Boot Sequence قبل تركيب القرص.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e09", "type": "essay", "q": "علّل: لماذا يلجأ BIOS لإصدار صفارات صوتية (Beep Codes) بدلًا من عرض رسالة نصية عند تلف بطاقة العرض أو RAM؟", "points": ["لأن الشاشة ومحول العرض لم يكونا قد شُغِّلا أو نجح فحصهما بعد.", "لذلك تكون الوسيلة الوحيدة لتنبيه الفني في تلك اللحظة المبكرة هي التنبيه الصوتي عبر Beep Codes."], "exp": "بمجرد نجاح تشغيل محول العرض ينتقل النظام لإظهار Text Error Messages.", "trap": null, "tag": "[من الكتاب فقط]"}, {"id": "c7-e10", "type": "essay", "q": "اذكر البيانات الست الرئيسية التي تُحفظ داخل شريحة CMOS.", "points": ["معلومات الأقراص الصلبة والوحدات المتصلة.", "معلومات المعالج (CPU).", "معلومات الذاكرة الرئيسية (RAM).", "الوقت والتاريخ.", "تسلسل الإقلاع (Boot Sequence).", "كلمات المرور (Passwords)."], "exp": "فقدان طاقة بطارية CMOS يؤدي لمسح أو تصفير هذه الإعدادات وإعادة التحميل للافتراضي.", "trap": null, "tag": "[من الكتاب فقط]"}]}];
+const MINDSET = {"title": "تحليل أسلوب الدكتور في الأسئلة والاختيارات", "intro": "ملخص منهجية د. رزق علي أحمد (جامعة المنيا) في صياغة أسئلة الميدتيرم الـ 17، وبناء المشتتات المتشابهة في الاختيار من متعدد.", "patterns": [{"badge": "هندسة الاختيارات", "title": "توحيد اللغة والطول بين البدائل الأربعة", "desc": "لا يضع الدكتور الإجابة الصحيحة أطول أو أوضح من غيرها؛ فمثلًا في سؤال حاوية المحمول جاءت الأربعة بدائل بالإنجليزية وبنفس النمط (Housing / Container / System Case / System Box)، وفي سؤال الصيانة الوقائية جاءت كلها بالعربية وبنفس الوزن.", "tip": "لا تعتمد أبدًا على طول الاختيار أو وجود مصطلح إنجليزي فيه لتخمين الإجابة."}, {"badge": "مصائد صح أم خطأ", "title": "عكس المصطلح أو الفاعل بكلمة واحدة", "desc": "يستبدل كلمة محورية تقلب المعنى: المركزي ↔ اللامركزي (س9)، اليدوية ↔ معالجة البيانات إلكترونيًا (س10)، الفني ↔ العميل في القلق والضيق (س11).", "tip": "حدد الفاعل والمفهوم الرئيسي في الجملة وقارن كل منهما بما ورد في الشرح."}, {"badge": "أسئلة التصفية", "title": "صيغة «جميع ما يلي ما عدا»", "desc": "يختبر حفظك للقائمة الكاملة عبر إدخال بديل قريب ظاهريًا: منافذ العرض ما عدا USB (س2)، واجهات HDD/CDD ما عدا M.2 (س14)، شروط التوافقية ما عدا العمل بنفس السرعة (س15).", "tip": "فرّق دائمًا بين المنافذ الداخلية (PCIe/AGP) والخارجية (USB)، وبين ما ورد في المحاضرة مقابل الكتاب."}, {"badge": "علاقات متشابكة", "title": "التفاصيل الرقمية والتمييز بين الأدوار", "desc": "يركز على الفروق الدقيقة مثل: الصيانة العلاجية أقل استهلاكًا لقطع الغيار لكنها تتطلب مخزونًا أعلى (س8)، وForm Factor يتحكم في الأبعاد والتبريد لا في نوع المعالج (س16).", "tip": "اربط كل مصطلح بوظيفته الحصرية، وانتبه لجدول الفروق الرقمية بين الكتاب والمحاضرات."}], "discrepancies": [{"topic": "سعة ذاكرة الفيديو (VRAM)", "book": "1–4 GB (ص 100)", "lecture": "1–12 GB (محاضرة 10 ص 40)"}, {"topic": "سرعة أقراص NVMe SSD", "book": "5000 MB/s (ص 118)", "lecture": "7000 MB/s (محاضرة 11 ص 48)"}, {"topic": "واجهة M.2 للاقراص", "book": "مذكورة مع SSD/HDD (ص 37)", "lecture": "غير مذكورة مع HDD/CDD (محاضرة 3 ص 12)"}, {"topic": "الفصل السابع كاملًا", "book": "موجود (ص 131–142)", "lecture": "غير مغطى في المحاضرات الـ 12"}, {"topic": "أخطاء مطبعية بالمرجع", "book": "DAC 24-bit كُتبت 16 ألف بدل 16 مليون", "lecture": "SCSI كُتبت 10000 دورة/ث بدل دورة/دقيقة (RPM)"}]};
+const STORAGE_KEY = 'pc_maint_qbank_v2';
+
+const SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+const MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+const defaultState = () => ({
+  theme: 'light',
+  answers: {},
+  essayText: {},
+  essayRate: {},
+  essayShown: {},
+  starred: {},
+});
+
+let state = defaultState();
+let currentChapterId = null;
+let currentTab = 'all';
+let examMode = false;
+let examSubmitted = false;
+let shuffleActive = false;
+let optionOrderMap = {}; // qid -> [origIdx0, origIdx1, origIdx2, origIdx3]
+let timerSeconds = 0;
+let timerInterval = null;
+let toastTimer = null;
+
+function formatMixed(text) {
+  return String(text).replace(/\(([^)]*[A-Za-z][^)]*)\)/g, '<bdi dir="ltr">($1)</bdi>');
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('pc_maint_qbank_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(defaultState(), parsed);
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme || 'light');
+  document.getElementById('btnTheme').innerHTML = state.theme === 'dark' ? SUN_ICON : MOON_ICON;
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+}
+
+function isObjectiveCorrect(q) {
+  if (!(q.id in state.answers)) return null;
+  return state.answers[q.id] === q.ans;
+}
+
+function getOptionOrder(q) {
+  if (!shuffleActive) return [0, 1, 2, 3];
+  if (!optionOrderMap[q.id]) {
+    const arr = [0, 1, 2, 3];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    optionOrderMap[q.id] = arr;
+  }
+  return optionOrderMap[q.id];
+}
+
+function getChapterStats(ch) {
+  let answered = 0, correct = 0, wrong = 0, essayDone = 0, starred = 0;
+  ch.questions.forEach(q => {
+    if (state.starred[q.id]) starred++;
+    if (q.type === 'essay') {
+      if (state.essayRate[q.id]) { essayDone++; answered++; }
+    } else {
+      const r = isObjectiveCorrect(q);
+      if (r !== null) { answered++; if (r) correct++; else wrong++; }
+    }
+  });
+  const total = ch.questions.length;
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  return { total, answered, correct, wrong, essayDone, starred, left: total - answered, pct };
+}
+
+function renderHome() {
+  let totalQ = 0, totalAns = 0, totalOk = 0, totalBad = 0, totalEssay = 0, totalStar = 0;
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = '';
+
+  CHAPTERS.forEach(ch => {
+    const s = getChapterStats(ch);
+    totalQ += s.total; totalAns += s.answered; totalOk += s.correct;
+    totalBad += s.wrong; totalEssay += s.essayDone; totalStar += s.starred;
+
+    const card = document.createElement('article');
+    card.className = 'ch-card';
+    card.innerHTML = `
+      <div class="ch-head">
+        <div>
+          <div class="ch-index">0${ch.id} • ${ch.num}</div>
+          <h4 class="ch-title">${formatMixed(ch.title)}</h4>
+        </div>
+        <span class="ch-pct ${s.pct === 100 ? 'done' : ''}">${s.pct}%</span>
+      </div>
+      <p class="ch-desc">${ch.subtitle}</p>
+      <div class="ch-tags">
+        <span class="tag">20 اختياري • 20 صح/خطأ • 10 مقالي</span>
+        ${ch.tag ? `<span class="tag tag-book">${ch.tag}</span>` : ''}
+      </div>
+      <div class="ch-foot">
+        <div class="track" style="height:5px;"><div class="fill" style="width:${s.pct}%"></div></div>
+        <div class="ch-foot-row">
+          <div class="ch-counts">
+            <span class="c-ok">صح ${s.correct}</span>
+            <span class="c-bad">خطأ ${s.wrong}</span>
+            <span>متبقي ${s.left}</span>
+          </div>
+          <span class="ch-open">فتح الفصل ←</span>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => openChapter(ch.id));
+    grid.appendChild(card);
+  });
+
+  const overallPct = totalQ ? Math.round((totalAns / totalQ) * 100) : 0;
+  document.getElementById('overallPctNum').textContent = `${overallPct}%`;
+  document.getElementById('overallCountText').textContent = `${totalAns} من ${totalQ} سؤالًا`;
+  document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+  document.getElementById('kpiCorrect').textContent = totalOk;
+  document.getElementById('kpiWrong').textContent = totalBad;
+  document.getElementById('kpiEssay').textContent = totalEssay;
+  document.getElementById('kpiStarred').textContent = totalStar;
+}
+
+function populateQuickSelect() {
+  const sel = document.getElementById('quickChapterSelect');
+  sel.innerHTML = CHAPTERS.map(c =>
+    `<option value="${c.id}">${c.num}: ${c.title.split('(')[0].trim()}</option>`
+  ).join('');
+}
+
+function openChapter(chId) {
+  currentChapterId = chId;
+  currentTab = 'all';
+  examMode = false;
+  examSubmitted = false;
+  stopTimer(true);
+
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('chapterView').classList.remove('hidden');
+  document.getElementById('btnBackHomeTop').classList.remove('hidden');
+  document.getElementById('quickChapterSelect').value = String(chId);
+
+  const ch = CHAPTERS.find(c => c.id === chId);
+  document.getElementById('chViewNumBadge').textContent = ch.num;
+  document.getElementById('chViewTitle').innerHTML = formatMixed(ch.title);
+  document.getElementById('chViewSubtitle').textContent = ch.subtitle;
+  document.getElementById('chViewRange').textContent = ch.bookRange;
+  document.getElementById('chViewBookOnly').classList.toggle('hidden', !ch.tag);
+
+  updateTabButtons();
+  updateExamUI();
+  renderChapterQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  stopTimer(false);
+  currentChapterId = null;
+  document.getElementById('chapterView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+  document.getElementById('btnBackHomeTop').classList.add('hidden');
+  renderHome();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateTabButtons() {
+  document.querySelectorAll('#chapterTabs .tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === currentTab);
+  });
+}
+
+function updateChapterStats() {
+  const ch = CHAPTERS.find(c => c.id === currentChapterId);
+  if (!ch) return;
+  const s = getChapterStats(ch);
+  const hide = examMode && !examSubmitted;
+  document.getElementById('chStatCorrect').textContent = hide ? 'صح: —' : `صح: ${s.correct}`;
+  document.getElementById('chStatWrong').textContent = hide ? 'خطأ: —' : `خطأ: ${s.wrong}`;
+  document.getElementById('chStatLeft').textContent = `متبقي: ${s.left}`;
+  document.getElementById('chStatStar').textContent = `مميز: ${s.starred}`;
+}
+
+function updateExamUI() {
+  const examBtn = document.getElementById('btnToggleExam');
+  examBtn.classList.toggle('btn-accent', examMode);
+  examBtn.textContent = examMode ? 'وضع الامتحان (نشط)' : 'وضع الامتحان';
+  document.getElementById('examBar').classList.toggle('hidden', !(examMode && !examSubmitted));
+}
+
+function formatTimer(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('btnTimerToggle');
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = 'متابعة المؤقت';
+  } else {
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      document.getElementById('timerDisplay').textContent = formatTimer(timerSeconds);
+    }, 1000);
+    btn.textContent = 'إيقاف مؤقت';
+  }
+}
+
+function stopTimer(reset) {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (reset) {
+    timerSeconds = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+  }
+  document.getElementById('btnTimerToggle').textContent = 'بدء المؤقت';
+}
+
+function renderExamReport(ch) {
+  const wrap = document.getElementById('examReportWrap');
+  if (!(examMode && examSubmitted)) { wrap.innerHTML = ''; return; }
+
+  const objQs = ch.questions.filter(q => q.type !== 'essay');
+  const wrongList = [];
+  let correctCount = 0;
+  objQs.forEach(q => {
+    if (state.answers[q.id] === q.ans) correctCount++;
+    else wrongList.push(q);
+  });
+  const pct = Math.round((correctCount / objQs.length) * 100);
+
+  wrap.innerHTML = `
+    <div class="report-box">
+      <div class="report-top">
+        <div>
+          <h3 style="font-size:18px; font-weight:800;">نتيجة امتحان ${ch.num}</h3>
+          <p style="font-size:13px; color:var(--text-soft);">
+            ${correctCount} من ${objQs.length} في الأسئلة الموضوعية • الزمن: ${formatTimer(timerSeconds)}
+          </p>
+        </div>
+        <div class="report-grade">${pct}%</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${wrongList.length
+          ? `<button class="btn btn-danger" id="btnRetryWrong">إعادة حل الأخطاء فقط (${wrongList.length})</button>`
+          : `<span class="tag" style="background:var(--ok-bg); color:var(--ok); border-color:var(--ok-border);">إجابات كاملة صحيحة</span>`}
+        <button class="btn" id="btnShowAllAfterExam">عرض كل الأسئلة</button>
+      </div>
+      ${wrongList.length ? `
+        <div class="report-errors">
+          ${wrongList.map((q, i) => `
+            <div class="report-err-row">
+              <span><strong>${i + 1}.</strong> ${q.q}</span>
+              <span style="white-space:nowrap; font-weight:700; color:var(--bad);">${q.id in state.answers ? 'خطأ' : 'لم يُجَب'}</span>
+            </div>
+          `).join('')}
+        </div>` : ''}
+    </div>
+  `;
+
+  const retryBtn = document.getElementById('btnRetryWrong');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', () => {
+      wrongList.forEach(q => delete state.answers[q.id]);
+      saveState();
+      examMode = false;
+      examSubmitted = false;
+      currentTab = 'all';
+      updateTabButtons();
+      updateExamUI();
+      wrap.innerHTML = '';
+      renderChapterQuestions(wrongList.map(q => q.id));
+      showToast('تم عرض الأخطاء فقط لإعادة حلها');
+    });
+  }
+  const allBtn = document.getElementById('btnShowAllAfterExam');
+  if (allBtn) {
+    allBtn.addEventListener('click', () => renderChapterQuestions());
+  }
+}
+
+function getTagHtml(tag) {
+  if (!tag) return '';
+  return `<span class="tag ${tag.includes('المحاضرات') ? 'tag-lec' : 'tag-book'}">${tag}</span>`;
+}
+
+function renderChapterQuestions(forceIds) {
+  const ch = CHAPTERS.find(c => c.id === currentChapterId);
+  if (!ch) return;
+  updateChapterStats();
+  renderExamReport(ch);
+
+  const listEl = document.getElementById('questionsList');
+  let items = ch.questions;
+
+  if (Array.isArray(forceIds) && forceIds.length) {
+    const idSet = new Set(forceIds);
+    items = items.filter(q => idSet.has(q.id));
+  } else if (currentTab === 'mcq') {
+    items = items.filter(q => q.type === 'mcq');
+  } else if (currentTab === 'tf') {
+    items = items.filter(q => q.type === 'tf');
+  } else if (currentTab === 'essay') {
+    items = items.filter(q => q.type === 'essay');
+  } else if (currentTab === 'flagged') {
+    items = items.filter(q => {
+      if (state.starred[q.id]) return true;
+      if (q.type === 'essay') return state.essayRate[q.id] === 'review' || state.essayRate[q.id] === 'partial';
+      return isObjectiveCorrect(q) === false;
+    });
+  }
+
+  if (!items.length) {
+    listEl.innerHTML = `<div class="empty">لا توجد أسئلة ضمن هذا التصفية حاليًا.</div>`;
+    return;
+  }
+
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  const hideFeedback = examMode && !examSubmitted;
+  listEl.innerHTML = '';
+
+  items.forEach((q, idx) => {
+    const card = document.createElement('article');
+    const objRes = q.type !== 'essay' ? isObjectiveCorrect(q) : null;
+    card.className = `q-card ${!hideFeedback && objRes === true ? 'is-ok' : !hideFeedback && objRes === false ? 'is-bad' : ''}`;
+
+    const kindLabel = q.type === 'mcq' ? 'اختيار من متعدد' : q.type === 'tf' ? 'صح أم خطأ' : 'مقالي';
+    const isStar = !!state.starred[q.id];
+    let bodyHtml = '';
+
+    if (q.type === 'mcq') {
+      const userVal = q.id in state.answers ? state.answers[q.id] : null;
+      const order = getOptionOrder(q);
+      bodyHtml = `<div class="opts-grid cols-2">
+        ${order.map((origIdx, dispPos) => {
+          let cls = '';
+          if (hideFeedback) {
+            if (userVal === origIdx) cls = 'selected';
+          } else if (userVal !== null) {
+            if (origIdx === q.ans) cls = 'correct';
+            else if (origIdx === userVal) cls = 'wrong';
+          }
+          return `<button class="opt ${cls}" data-qid="${q.id}" data-val="${origIdx}">
+            <span class="opt-key">${letters[dispPos]}</span>
+            <span>${formatMixed(q.options[origIdx])}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+
+      if (!hideFeedback && userVal !== null) {
+        const correctDispPos = order.indexOf(q.ans);
+        bodyHtml += `
+          <div class="fb ${objRes ? 'ok' : 'bad'}">
+            <div class="fb-head">${objRes ? 'إجابة صحيحة' : `إجابة غير صحيحة — الصواب: (${letters[correctDispPos]}) ${q.options[q.ans]}`}</div>
+            <div>${formatMixed(q.exp)}</div>
+            ${q.trap ? `<div class="trap-note"><strong>مصيدة الدكتور:</strong> ${formatMixed(q.trap)}</div>` : ''}
+          </div>`;
+      }
+    } else if (q.type === 'tf') {
+      const userVal = q.id in state.answers ? state.answers[q.id] : null;
+      const choices = [{ v: true, label: 'صواب (صح)' }, { v: false, label: 'خطأ' }];
+      bodyHtml = `<div class="opts-grid cols-2">
+        ${choices.map(c => {
+          let cls = '';
+          if (hideFeedback) {
+            if (userVal === c.v) cls = 'selected';
+          } else if (userVal !== null) {
+            if (c.v === q.ans) cls = 'correct';
+            else if (c.v === userVal) cls = 'wrong';
+          }
+          return `<button class="opt ${cls}" data-qid="${q.id}" data-tf="${c.v}">
+            <span class="opt-key">${c.v ? '✓' : '✕'}</span>
+            <span>${c.label}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+
+      if (!hideFeedback && userVal !== null) {
+        bodyHtml += `
+          <div class="fb ${objRes ? 'ok' : 'bad'}">
+            <div class="fb-head">${objRes ? 'إجابة صحيحة' : `إجابة غير صحيحة — الصواب: ${q.ans ? 'صح' : 'خطأ'}`}</div>
+            <div>${formatMixed(q.exp)}</div>
+            ${q.trap ? `<div class="trap-note"><strong>مصيدة الدكتور:</strong> ${formatMixed(q.trap)}</div>` : ''}
+          </div>`;
+      }
+    } else {
+      const text = state.essayText[q.id] || '';
+      const shown = !!state.essayShown[q.id];
+      const rate = state.essayRate[q.id] || '';
+      bodyHtml = `
+        <textarea class="essay-area" data-essay-id="${q.id}" placeholder="اكتب إجابتك هنا قبل إظهار العناصر النموذجية...">${escapeHtml(text)}</textarea>
+        <div class="essay-bar">
+          <button class="btn btn-accent" data-toggle-model="${q.id}">
+            ${shown ? 'إخفاء الإجابة النموذجية' : 'اعرض الإجابة النموذجية'}
+          </button>
+          <span style="font-size:12px; color:var(--text-soft);">تُحفظ الإجابة تلقائيًا</span>
+        </div>
+        ${shown ? `
+          <div class="fb">
+            <div class="fb-head">عناصر الدرجة الأساسية:</div>
+            <ul class="essay-list">${q.points.map(p => `<li>${formatMixed(p)}</li>`).join('')}</ul>
+            <div style="font-size:13px; color:var(--text-muted);">${formatMixed(q.exp)}</div>
+            ${q.trap ? `<div class="trap-note"><strong>تنبيه:</strong> ${formatMixed(q.trap)}</div>` : ''}
+            <div class="rate-row">
+              <button class="rate-btn ${rate === 'great' ? 'r-great' : ''}" data-rate-id="${q.id}" data-rate="great">إجابتي ممتازة</button>
+              <button class="rate-btn ${rate === 'partial' ? 'r-partial' : ''}" data-rate-id="${q.id}" data-rate="partial">ناقصة</button>
+              <button class="rate-btn ${rate === 'review' ? 'r-review' : ''}" data-rate-id="${q.id}" data-rate="review">أحتاج مراجعتها</button>
+            </div>
+          </div>` : ''}
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-meta">
+          <span class="q-num">سؤال ${idx + 1}</span>
+          <span class="q-kind">${kindLabel}</span>
+          ${getTagHtml(q.tag)}
+        </div>
+        <button class="star-btn ${isStar ? 'active' : ''}" data-star="${q.id}">
+          ${isStar ? '★ محفوظ للمراجعة' : '☆ تمييز'}
+        </button>
+      </div>
+      <div class="q-prompt">${formatMixed(q.q)}</div>
+      ${bodyHtml}
+    `;
+    listEl.appendChild(card);
+  });
+
+  bindQuestionEvents(forceIds);
+}
+
+function bindQuestionEvents(forceIds) {
+  const listEl = document.getElementById('questionsList');
+
+  listEl.querySelectorAll('.opt[data-val]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.answers[btn.dataset.qid] = Number(btn.dataset.val);
+      saveState();
+      renderChapterQuestions(forceIds);
+    });
+  });
+
+  listEl.querySelectorAll('.opt[data-tf]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.answers[btn.dataset.qid] = btn.dataset.tf === 'true';
+      saveState();
+      renderChapterQuestions(forceIds);
+    });
+  });
+
+  listEl.querySelectorAll('[data-star]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.star;
+      state.starred[qid] = !state.starred[qid];
+      saveState();
+      renderChapterQuestions(forceIds);
+    });
+  });
+
+  listEl.querySelectorAll('[data-essay-id]').forEach(ta => {
+    ta.addEventListener('input', () => {
+      state.essayText[ta.dataset.essayId] = ta.value;
+      saveState();
+    });
+  });
+
+  listEl.querySelectorAll('[data-toggle-model]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.toggleModel;
+      state.essayShown[qid] = !state.essayShown[qid];
+      saveState();
+      renderChapterQuestions(forceIds);
+    });
+  });
+
+  listEl.querySelectorAll('[data-rate-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.essayRate[btn.dataset.rateId] = btn.dataset.rate;
+      saveState();
+      renderChapterQuestions(forceIds);
+      showToast('تم حفظ تقييمك للسؤال المقالي');
+    });
+  });
+}
+
+function renderMindsetModal() {
+  document.getElementById('mindsetTitle').textContent = MINDSET.title;
+  document.getElementById('mindsetIntro').textContent = MINDSET.intro;
+  document.getElementById('mindsetPatterns').innerHTML = MINDSET.patterns.map(p => `
+    <div class="pattern-item">
+      <span class="tag tag-lec" style="width:fit-content;">${p.badge}</span>
+      <h4>${p.title}</h4>
+      <p>${p.desc}</p>
+      <div class="trap-note" style="margin-top:4px;"><strong>نصيحة:</strong> ${p.tip}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('mindsetDiffBody').innerHTML = MINDSET.discrepancies.map(d => `
+    <tr>
+      <td><strong>${d.topic}</strong></td>
+      <td>${d.book}</td>
+      <td>${d.lecture}</td>
+    </tr>
+  `).join('');
+}
+
+function init() {
+  loadState();
+  applyTheme();
+  populateQuickSelect();
+  renderHome();
+  renderMindsetModal();
+
+  document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+  document.getElementById('btnHomeBrand').addEventListener('click', goHome);
+  document.getElementById('btnBackHome').addEventListener('click', goHome);
+  document.getElementById('btnBackHomeTop').addEventListener('click', goHome);
+
+  document.getElementById('quickChapterSelect').addEventListener('change', (e) => {
+    openChapter(Number(e.target.value));
+  });
+
+  document.getElementById('btnShuffleOpts').addEventListener('click', () => {
+    shuffleActive = !shuffleActive;
+    optionOrderMap = {};
+    const btn = document.getElementById('btnShuffleOpts');
+    btn.classList.toggle('btn-accent', shuffleActive);
+    btn.textContent = shuffleActive ? 'الاختيارات مخلوطة' : 'خلط الاختيارات';
+    renderChapterQuestions();
+    showToast(shuffleActive ? 'تم خلط ترتيب الاختيارات عشوائيًا' : 'تمت استعادة الترتيب الأصلي');
+  });
+
+  document.querySelectorAll('#chapterTabs .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      updateTabButtons();
+      renderChapterQuestions();
+    });
+  });
+
+  document.getElementById('btnToggleExam').addEventListener('click', () => {
+    examMode = !examMode;
+    examSubmitted = false;
+    updateExamUI();
+    renderChapterQuestions();
+    if (examMode) showToast('بدأ وضع الامتحان — التصحيح مخفي حتى التسليم');
+  });
+
+  document.getElementById('btnExitExam').addEventListener('click', () => {
+    examMode = false;
+    examSubmitted = false;
+    updateExamUI();
+    renderChapterQuestions();
+  });
+
+  document.getElementById('btnSubmitExam').addEventListener('click', () => {
+    examSubmitted = true;
+    stopTimer(false);
+    updateExamUI();
+    renderChapterQuestions();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('تم تصحيح امتحان الفصل');
+  });
+
+  document.getElementById('btnTimerToggle').addEventListener('click', toggleTimer);
+
+  const mModal = document.getElementById('mindsetModal');
+  document.getElementById('btnOpenMindset').addEventListener('click', () => mModal.classList.remove('hidden'));
+  document.getElementById('btnCloseMindset').addEventListener('click', () => mModal.classList.add('hidden'));
+  mModal.addEventListener('click', (e) => { if (e.target === mModal) mModal.classList.add('hidden'); });
+
+  const cModal = document.getElementById('confirmModal');
+  document.getElementById('btnResetAll').addEventListener('click', () => cModal.classList.remove('hidden'));
+  document.getElementById('btnCancelConfirm').addEventListener('click', () => cModal.classList.add('hidden'));
+  document.getElementById('btnConfirmNo').addEventListener('click', () => cModal.classList.add('hidden'));
+  cModal.addEventListener('click', (e) => { if (e.target === cModal) cModal.classList.add('hidden'); });
+  document.getElementById('btnConfirmYes').addEventListener('click', () => {
+    const keepTheme = state.theme;
+    state = defaultState();
+    state.theme = keepTheme;
+    saveState();
+    cModal.classList.add('hidden');
+    renderHome();
+    showToast('تم مسح التقدّم بالكامل');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
