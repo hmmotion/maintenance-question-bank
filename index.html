@@ -850,6 +850,117 @@
     .q-prompt { font-size: 15px; }
     .hide-xs { display: none; }
   }
+
+  /* ---------- Chapter review (شرح الفصل) ---------- */
+  .ch-review-btn { width: 100%; margin-top: 10px; justify-content: center; gap: 8px;
+    border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent);
+    font-weight: 800; font-size: 13.5px; padding: 11px 14px; }
+  .ch-review-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ch-review-btn svg { width: 16px; height: 16px; }
+
+  #reviewView .reading-col { max-width: 820px; margin: 0 auto; }
+  .rv-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .rv-top-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .rv-hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow-xs); margin-bottom: 14px; }
+  .rv-hero .tag { margin-inline-end: 6px; }
+  .rv-hero h2 { font-size: 19px; font-weight: 800; margin: 8px 0 6px; line-height: 1.5; }
+  .rv-hero p { font-size: 13px; color: var(--text-soft); line-height: 1.8; }
+
+  .rv-intro { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 14px; }
+  .rv-intro p { font-size: 14.5px; line-height: 2; color: var(--text); margin-bottom: 8px; }
+  .rv-intro p:last-child { margin-bottom: 0; }
+
+  .rv-map { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .rv-chip { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted); }
+
+  .rv-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px 17px; margin-bottom: 14px; box-shadow: var(--shadow-xs); }
+  .rv-step-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .rv-num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; }
+  .rv-step h3 { font-size: 16.5px; font-weight: 800; line-height: 1.6; margin: 0; }
+  .rv-step p { font-size: 14.5px; line-height: 2; color: var(--text-muted); margin: 0 0 9px; }
+  .rv-step p:last-child { margin-bottom: 0; }
+  .rv-step strong { color: var(--text); font-weight: 800; }
+
+  .rv-label { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .2px;
+    color: var(--accent); margin-bottom: 5px; }
+  .rv-analogy, .rv-book, .rv-tip, .rv-warn { border-radius: var(--radius-sm); padding: 11px 13px; margin: 10px 0; }
+  .rv-analogy { background: var(--warn-bg); border: 1px solid var(--warn-border); }
+  .rv-analogy .rv-label { color: var(--warn); }
+  .rv-book { background: var(--surface-2); border: 1px solid var(--border-strong); }
+  .rv-book .rv-label { color: var(--text-muted); }
+  .rv-tip { background: var(--accent-soft); border: 1px solid var(--accent-border); }
+  .rv-warn { background: var(--bad-bg); border: 1px solid var(--bad-border); }
+  .rv-warn .rv-label { color: var(--bad); }
+  .rv-analogy p, .rv-book p, .rv-tip p, .rv-warn p { font-size: 14px; line-height: 1.95; margin: 0 0 6px; color: var(--text-muted); }
+  .rv-analogy p:last-child, .rv-book p:last-child, .rv-tip p:last-child, .rv-warn p:last-child { margin-bottom: 0; }
+
+  .rv-hint { font-size: 12px; color: var(--text-soft); margin: 8px 0 2px; line-height: 1.7; }
+  .rv-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0;
+    border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .rv-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; background: var(--surface-2); }
+  .rv-table thead th { background: var(--surface-3); color: var(--text); font-weight: 800; text-align: right;
+    padding: 9px 10px; font-size: 12.5px; white-space: nowrap; }
+  .rv-table td { padding: 10px; border-top: 1px solid var(--border); color: var(--text-muted); line-height: 1.85;
+    vertical-align: top; min-width: 120px; }
+  .rv-table td strong { color: var(--text); }
+
+  .rv-flow { margin: 12px 0; }
+  .rv-flow-step { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2);
+    border: 1px solid var(--border); border-inline-start: 3px solid var(--accent); border-radius: var(--radius-sm);
+    padding: 10px 12px; }
+  .rv-flow-step strong { display: block; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .rv-flow-step small { display: block; font-size: 12.5px; line-height: 1.85; color: var(--text-soft); }
+  .rv-flow-n { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--accent-border); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .rv-arrow { text-align: center; color: var(--text-soft); font-size: 15px; line-height: 1; margin: 4px 0; }
+  .rv-flow-danger { border-inline-start-color: var(--bad); }
+  .rv-flow-danger .rv-flow-n { color: var(--bad); background: var(--bad-bg); border-color: var(--bad-border); }
+  .rv-flow-row { display: grid; grid-template-columns: 1fr; gap: 0; }
+  @media (min-width: 720px) {
+    .rv-flow-row { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; }
+    .rv-flow-row .rv-arrow { align-self: center; margin: 0 4px; }
+  }
+
+  .rv-cols { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0; }
+  @media (min-width: 640px) { .rv-cols { grid-template-columns: 1fr 1fr; } }
+  .rv-col { border-radius: var(--radius-sm); padding: 12px 14px; border: 1px solid var(--border); }
+  .rv-col-good { background: var(--ok-bg); border-color: var(--ok-border); }
+  .rv-col-bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .rv-col h4 { font-size: 13.5px; font-weight: 800; margin: 0 0 8px; }
+  .rv-col-good h4 { color: var(--ok); }
+  .rv-col-bad h4 { color: var(--bad); }
+  .rv-col ol { margin: 0; padding-inline-start: 18px; }
+  .rv-col li { font-size: 13.5px; line-height: 1.95; color: var(--text-muted); margin-bottom: 6px; }
+
+  .rv-list { margin: 8px 0; padding-inline-start: 20px; }
+  .rv-list li { font-size: 14.5px; line-height: 2; color: var(--text-muted); margin-bottom: 7px; }
+
+  .rv-skill { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px;
+    margin-bottom: 9px; background: var(--surface-2); }
+  .rv-skill h4 { font-size: 14px; font-weight: 800; color: var(--text); margin: 0 0 6px; }
+  .rv-skill p { font-size: 14px; line-height: 1.95; margin: 0; color: var(--text-muted); }
+  .rv-skill .rv-example { margin-top: 6px; font-size: 13px; color: var(--accent); }
+
+  .rv-gloss, .rv-summary { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow-xs); }
+  .rv-gloss h3, .rv-summary h3 { font-size: 16px; font-weight: 800; margin: 0 0 10px; }
+  .rv-gloss dl { margin: 0; }
+  .rv-gloss dl > div { padding: 8px 0; border-top: 1px dashed var(--border); }
+  .rv-gloss dl > div:first-child { border-top: 0; }
+  .rv-gloss dt { font-size: 13px; font-weight: 800; color: var(--accent); direction: ltr; text-align: right; }
+  .rv-gloss dd { margin: 3px 0 0; font-size: 13.5px; line-height: 1.9; color: var(--text-muted); }
+  .rv-summary ol { margin: 0; padding-inline-start: 20px; }
+  .rv-summary li { font-size: 14px; line-height: 2; color: var(--text-muted); margin-bottom: 5px; }
+
+  .rv-end { display: flex; flex-wrap: wrap; gap: 9px; margin: 4px 0 40px; }
+  .rv-end .btn { flex: 1 1 auto; justify-content: center; text-decoration: none; }
+  .en { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -1023,6 +1134,33 @@
       <div class="q-list" id="collectionList"></div>
     </div>
   </section>
+
+  <!-- CHAPTER REVIEW (شرح الفصل) -->
+  <section id="reviewView" class="hidden">
+    <div class="reading-col">
+      <div class="rv-top">
+        <div class="rv-top-group">
+          <button class="btn" id="btnReviewHome">كل الفصول</button>
+          <select class="ch-select" id="reviewChapterSelect" aria-label="اختَر فصل للمراجعة"></select>
+        </div>
+        <div class="rv-top-group">
+          <button class="btn btn-accent" id="btnReviewQuestions">الأسئلة ←</button>
+        </div>
+      </div>
+      <div class="rv-hero">
+        <div><span class="tag" id="rvNumBadge"></span><span class="tag" id="rvRange"></span></div>
+        <h2 id="rvTitle"></h2>
+        <p id="rvSubtitle"></p>
+      </div>
+      <div id="reviewBody"></div>
+      <div class="rv-end">
+        <a class="btn btn-accent" id="rvFullLink" href="#" target="_blank" rel="noopener">افتح الفصل كامل في ملف المادة</a>
+        <button class="btn" id="rvEndQuestions">يلا نحل الأسئلة ←</button>
+        <button class="btn btn-subtle" id="rvEndHome">كل الفصول</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- DOCTOR MINDSET MODAL -->
@@ -1907,6 +2045,108 @@ function init() {
     showToast('تم مسح التقدّم بالكامل');
   });
 }
+
+
+/* ---------- Chapter review (شرح الفصل) ---------- */
+const CHAPTER_REVIEWS = {"1": "<div class=\"rv-intro\">\n  <p>الفصل ده هو أساس المادة كلها. قبل ما تمسكي سؤال، لازم يبقى واضح في دماغك إيه معنى «صيانة»، وإيه الفرق بينها وبين «إصلاح»، وإيه أنواع الصيانة الأربعة، وإزاي تنظيم الصيانة بيتعمل، وإزاي تتعاملي مع عميل متضايق، وإيه الخطوات والأدوات اللي بتشتغل بيها.</p>\n  <p>المراجعة دي ماشية من الصفر: كل فكرة بتبدأ بمثال من حياتك، وبعدها الفكرة، وبعدها كلام الكتاب نفسه بالحرف عشان تحفظي منه.</p>\n</div>\n\n<div class=\"rv-map\">\n  <span class=\"rv-chip\">١. يعني إيه صيانة</span>\n  <span class=\"rv-chip\">٢. الصيانة ≠ الإصلاح</span>\n  <span class=\"rv-chip\">٣. أنواع الصيانة الأربعة</span>\n  <span class=\"rv-chip\">٤. مميزات وعيوب الوقائية</span>\n  <span class=\"rv-chip\">٥. تنظيم الصيانة</span>\n  <span class=\"rv-chip\">٦. مهارات التعامل مع العميل</span>\n  <span class=\"rv-chip\">٧. قبل ما تبدأ شغل</span>\n  <span class=\"rv-chip\">٨. خطوات حل المشكلة</span>\n  <span class=\"rv-chip\">٩. أدوات الصيانة</span>\n  <span class=\"rv-chip\">١٠. الأمان في المعمل</span>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">١</span><h3>يعني إيه «صيانة» أصلاً؟</h3></div>\n  <p>كلمة «صيانة» في اللغة جاية من «صان» يعني حَفِظ ووَقى. في معجم الرائد: صيانة = مصدر صان، ومعناها حفظ ووقاية. وفي معجم الغني المثال الشهير: «صِيانة الكتب» يعني حفظها ووقايتها، و«صيانة آلات المعمل» يعني الحفاظ عليها.</p>\n  <p>يعني من أول يوم، الكلمة نفسها بتقول لك إن الحكاية مش «صلّح لما يبوظ»، الحكاية «احفظ قبل ما يبوظ».</p>\n\n  <div class=\"rv-analogy\">\n    <span class=\"rv-label\">تشبيه من الحياة</span>\n    <p>زي اللي بيمسك فلوسه في محفظة وبيحطها في جيب مقفول: هو مش بيصلّح حاجة، هو بيمنع إن الفلوس تضيع من الأول. ده بالظبط الفرق بين الصيانة والإصلاح.</p>\n  </div>\n\n  <div class=\"rv-book\">\n    <span class=\"rv-label\">التعريف الاصطلاحي — زي ما في الفصل</span>\n    <p><strong>Federal Standard 1037C</strong> (معجم مصطلحات الاتصالات): الصيانة هي «أي نشاط مثل الاختبار <span class=\"en\">Test</span>، والقياسات <span class=\"en\">Measurements</span>، والاستبدال <span class=\"en\">Replacement</span>، والضبط <span class=\"en\">Adjustment</span>، والإصلاحات <span class=\"en\">Repairs</span>، اللي المقصود منه استعادة أو إبقاء وحدة وظيفية <span class=\"en\">Functional Unit</span> في وضعية محددة تتيح لها أداء وظائفها المطلوبة».</p>\n    <p><strong>EFNMS</strong> (الاتحاد الأوروبي لمجتمعات الصيانة القومية): «كل الإجراءات اللي تُبقي أي مكون أو تُرجعه للحالة اللي تخليه يؤدي الوظائف المطلوبة منه»، وبضمّ خليط من الأعمال الفنية التقنية، والإدارة المنظمة، وأعمال الإشراف.</p>\n  </div>\n\n  <div class=\"rv-tip\">\n    <span class=\"rv-label\">خدي بالك في الامتحان</span>\n    <p>الأنشطة الخمسة في تعريف <span class=\"en\">1037C</span> هي: الاختبار، القياسات، الاستبدال، الضبط، الإصلاحات. أي نشاط تاني زي «إعادة التصميم» مش منهم.</p>\n  </div>\n\n  <p>وفي المقرر بتاعك، الصيانة مش مجرد استبدال قطع تالفة، هي منظومة شاملة فيها أربع حاجات: <strong>الإصلاح والترميم</strong>، و<strong>الاستبدال والتبديل</strong>، و<strong>الإزالة والتنظيف</strong>، و<strong>المعالجة والوقاية</strong>.</p>\n\n  <div class=\"rv-flow\">\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">١</span><div><strong>تركيب واستبدال القطع</strong><small>بأسلوب علمي مش بالتجربة والخطأ</small></div></div>\n    <div class=\"rv-arrow\">↓</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">٢</span><div><strong>التعامل مع BIOS وضبطه</strong><small>برنامج الإدخال والإخراج الأساسي</small></div></div>\n    <div class=\"rv-arrow\">↓</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">٣</span><div><strong>فهم بدء التشغيل Start Up ورسائل الخطأ</strong><small>أشهر الرسائل اللي بتظهر وقت الإقلاع</small></div></div>\n    <div class=\"rv-arrow\">↓</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">٤</span><div><strong>تقسيم وتهيئة القرص الصلب</strong><small>Partition &amp; Format</small></div></div>\n    <div class=\"rv-arrow\">↓</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">٥</span><div><strong>إعداد نظم التشغيل وتثبيت المشغلات</strong><small>Drivers</small></div></div>\n  </div>\n  <p>وعشان كده مهارات المقرر ده بتُعد متطلب أساسي للصيانة <strong>الوقائية</strong> و<strong>العلاجية</strong> مع بعض.</p>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٢</span><h3>الفرق بين الصيانة والإصلاح</h3></div>\n  <p>ده أكتر فرق بيتلغبط فيه الطلبة، وهو سؤال جاهز. القاعدة في سطر: <strong>الصيانة قبل العطل، والإصلاح بعد العطل.</strong></p>\n  <div class=\"rv-table-wrap\"><table class=\"rv-table\">\n    <thead><tr><th>وجه المقارنة</th><th>الصيانة <span class=\"en\">Maintenance</span></th><th>الإصلاح <span class=\"en\">Repair</span></th></tr></thead>\n    <tbody>\n      <tr><td>إمتى؟</td><td>قبل ما المشكلة تحصل</td><td>بعد ما العطل حصل فعلاً</td></tr>\n      <tr><td>الهدف</td><td>الحفاظ على الجهاز شغال في إطار النظام المحدد له، ومنع المشكلات من الظهور</td><td>معالجة عطل أصاب الجهاز فعلياً وإرجاعه لحالته الأصلية اللي اتصنع عليها</td></tr>\n      <tr><td>شكلها</td><td>أعمال وإجراءات دورية منتظمة</td><td>تدخل عند خروج الجهاز عن السيطرة أو النظام المحدد للأداء</td></tr>\n    </tbody>\n  </table></div>\n  <div class=\"rv-book\">\n    <span class=\"rv-label\">تعريف كامل رحومة (زي ما في الفصل)</span>\n    <p>الصيانة: «حماية الجهاز من حدوث أعطال أو مشاكل بحيث يكون دائماً في حالة جيدة من العمل والاستخدام».</p>\n    <p>الإصلاح: «الإجراء اللي يهدف لمعالجة الأعطال والمشاكل اللي أصيب بها الجهاز فعلياً، بهدف إعادته لحالته الأصلية من العمل اللي أُنتج طبقاً لها».</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٣</span><h3>أنواع الصيانة الأربعة</h3></div>\n  <p>الفصل بيقسم الصيانة لأربع أنواع. أسهل طريقة تفرقي بينهم: اسألي نفسك <strong>«الجهاز وقف ولا لسه شغال؟»</strong> و<strong>«أنا بتدخل قبل العطل ولا بعده؟»</strong>.</p>\n\n  <div class=\"rv-analogy\">\n    <span class=\"rv-label\">تشبيه من الحياة — العربية</span>\n    <p><strong>وقائية:</strong> بتغيّري زيت العربية كل ٥٠٠٠ كيلو بجدول، قبل ما الموتور يبوظ.</p>\n    <p><strong>تنبئية:</strong> لمبة أو حساس في العربية بيقولك «الفرامل هتخلص بعد أسبوع»، فبتغيّريها قبل ما تقع فعلاً، ومش بتغيّري أي حاجة من غير داعي.</p>\n    <p><strong>علاجية (تصحيحية):</strong> فيه حتة مشروخة لسه شغالة، فبتروحي للميكانيكي يلحمها وترجّعها تخدم تاني.</p>\n    <p><strong>طارئة:</strong> العربية وقفت فجأة في نص الطريق، لازم تتصرف دلوقتي حالاً.</p>\n  </div>\n\n  <div class=\"rv-table-wrap\"><table class=\"rv-table\">\n    <thead><tr><th>النوع</th><th>الفكرة بكلام بسيط</th><th>إمتى بتتعمل؟</th><th>أمثلة</th></tr></thead>\n    <tbody>\n      <tr>\n        <td><strong>الصيانة الوقائية</strong><br><span class=\"en\">Preventive</span></td>\n        <td>عناية وخدمة متخصصة تحافظ على المعدات وتوفّر بيئة عمل مناسبة، وتمنع الأخطاء قبل ما تظهر أو تكبر لعجز كبير. <em>وهي أهم نوع.</em></td>\n        <td>بصفة دورية حسب خطة زمنية مسبقة: يومية، أسبوعية، شهرية.</td>\n        <td>فحص ظاهري دوري، اختبارات وقياسات، ضبط، تنظيف، تشحيم وتزييت، وتغيير بعض الأجزاء البسيطة لو احتاج الأمر.</td>\n      </tr>\n      <tr>\n        <td><strong>الصيانة التنبئية</strong><br><span class=\"en\">Predictive (PdM)</span></td>\n        <td>تقنيات بتحدد حالة المعدات وهي شغالة، عشان نتنبأ بالوقت اللي لازم نعمل فيه الصيانة.</td>\n        <td>مراقبة المؤشرات أثناء التشغيل، ومفيش صيانة غير لما يكون فيه داعي فعلي.</td>\n        <td>أكثر توفيرًا للتكلفة من الوقائية، لأن مهام الصيانة مش بتتعمل غير عند الحاجة.</td>\n      </tr>\n      <tr>\n        <td><strong>الصيانة التصحيحية / العلاجية</strong><br><span class=\"en\">Corrective</span></td>\n        <td>عمليات إصلاح لآلات أصابها عطل بالفعل (أو قطعة متآكلة لكنها لسه شغالة بشكل بسيط ومحتاجة معالجة).</td>\n        <td>حسب خطة زمنية بيحددها مصنّع الآلة أو فنيين ذوي خبرة.</td>\n        <td>إصلاح جزء متآكل أو متشقق باللحام لإعادة استخدامه، وعمليات الضبط والمعايرة.</td>\n      </tr>\n      <tr>\n        <td><strong>الصيانة الطارئة / الإسعافية</strong><br><span class=\"en\">Emergency</span></td>\n        <td>إصلاح آلات بسبب تلف أو عطل مفاجئ وقّف الآلة تمامًا.</td>\n        <td>فورًا وبشكل طارئ عند التوقف المفاجئ.</td>\n        <td>سببها الغالب: عدم اتباع تعليمات المصنع وعدم تطبيق الصيانة الوقائية الصحيحة.</td>\n      </tr>\n    </tbody>\n  </table></div>\n\n  <div class=\"rv-flow rv-flow-row\">\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">قبل العطل</span><div><strong>وقائية</strong><small>خطة وجدول: تنظيف، فحص، ضبط</small></div></div>\n    <div class=\"rv-arrow\">←</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">قبل العطل</span><div><strong>تنبئية</strong><small>مراقبة المؤشرات: مش بتتدخل غير لما تحتاج</small></div></div>\n    <div class=\"rv-arrow\">←</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">بعد العطل</span><div><strong>علاجية</strong><small>القطعة لسه شغالة: إصلاح ومعايرة</small></div></div>\n    <div class=\"rv-arrow\">←</div>\n    <div class=\"rv-flow-step rv-flow-danger\"><span class=\"rv-flow-n\">توقف تام</span><div><strong>طارئة</strong><small>الجهاز واقف خالص: تدخل فوري</small></div></div>\n  </div>\n\n  <div class=\"rv-tip\">\n    <span class=\"rv-label\">مصيدة امتحان</span>\n    <p>«الأكثر توفيرًا للتكلفة على المدى الطويل» في كلام الفصل هي <strong>الصيانة التنبئية</strong>، مش الوقائية. الوقائية «أهم» نوع، لكن التنبئية هي الأوفر في التكلفة.</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٤</span><h3>الصيانة الوقائية: مميزاتها وعيوبها</h3></div>\n  <p>ليه الصيانة الوقائية «أهم نوع»؟ وليه في نفس الوقت مش حل سحري؟ الفصل عدّد ٤ مميزات و٤ عيوب، ولازم تعرفيهم الاتنين، لأن الدكتور بيحب يعكس السؤال.</p>\n\n  <div class=\"rv-cols\">\n    <div class=\"rv-col rv-col-good\">\n      <h4>٤ مميزات</h4>\n      <ol>\n        <li>نظام مخطط بيخلي الآلة دايمًا في حالة استعداد تام للعمل، وبيساهم في زيادة الدخل بسبب انتظام العمل.</li>\n        <li>بتحدّ من إجراءات وتكلفة الصيانة العلاجية والإصلاح اللي بيتحملها صاحب العمل.</li>\n        <li>بتقلل ساعات العمل الإضافية اللي سببها تعطل الآلة وتعطيل العمل.</li>\n        <li>بتخفض مخزون قطع الغيار، وبتحقق موازنة الموارد.</li>\n      </ol>\n    </div>\n    <div class=\"rv-col rv-col-bad\">\n      <h4>٤ عيوب</h4>\n      <ol>\n        <li>التدخل في آلة سليمة ممكن يولّد خطأً.</li>\n        <li>استبدال قطع ممكن يسبب أخطاءً أساسية.</li>\n        <li>ممكن تتطلب إيقاف الآلة عن العمل.</li>\n        <li>زيادة استهلاك قطع الغيار.</li>\n      </ol>\n    </div>\n  </div>\n\n  <div class=\"rv-tip\">\n    <span class=\"rv-label\">أخطر مصيدة في الفصل — مخزون vs استهلاك</span>\n    <p><strong>المخزون بيقل</strong> (ميزة): لأنك عارفة هتغيّري إيه وإمتى، مش محتاجة تكدّسي قطع غيار للطوارئ.</p>\n    <p><strong>الاستهلاك بيزيد</strong> (عيب): لأنك بتغيّري القطع الاستهلاكية بانتظام قبل ما تبوظ تمامًا، فبتستخدم قطع أكتر على المدى الطويل.</p>\n    <p>فجملة «الوقائية بتقلل استهلاك قطع الغيار» جملة <strong>غلط</strong>.</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٥</span><h3>إزاي المؤسسة بتنظّم الصيانة؟</h3></div>\n  <p>تخيّلي إنك مسؤولة صيانة في جامعة كبيرة. سؤالين بيحددوا التنظيم: هل فيه إدارة صيانة واحدة للكل ولا فريق في كل قسم؟ وهل المتابعة بدفاتر ورق ولا بكمبيوتر وغرف تحكم؟</p>\n\n  <div class=\"rv-table-wrap\"><table class=\"rv-table\">\n    <thead><tr><th>وجه التنظيم</th><th>الاختيار الأول</th><th>الاختيار الثاني</th></tr></thead>\n    <tbody>\n      <tr>\n        <td><strong>التنظيم الإداري</strong></td>\n        <td><strong>المركزي (الأفضل):</strong> كل أعمال ومسؤوليات صيانة الآلات والتجهيزات في كل أقسام المنشأة بتتسند لتنظيم مركزي واحد، إدارة صيانة واحدة مسؤولة عن الصيانة بالكامل من مبانٍ ومعدات وآلات وتجهيزات.</td>\n        <td><strong>اللامركزي:</strong> كل قسم بيملك فريق صيانة خاص بيه، والصيانة جزء من عمله. سهل التطبيق، لكن الأفضل هو المركزي.</td>\n      </tr>\n      <tr>\n        <td><strong>تقنيات تنظيم الصيانة</strong></td>\n        <td><strong>الطريقة البدائية اليدوية:</strong> مراقبة ومتابعة أعمال الصيانة بطريقة بدائية من خلال المشرفين والملاحظين.</td>\n        <td><strong>معالجة البيانات إلكترونيًا:</strong> بتُستخدم عادة لما تظهر مشكلات في العملية اليدوية، ووسيلة فعالة للسيطرة على أداء الآلات من خلال غرف ولوحات قيادة وتحكم، وبتفرض سيطرة قوية على عمليات الصيانة بالكامل.</td>\n      </tr>\n    </tbody>\n  </table></div>\n\n  <div class=\"rv-analogy\">\n    <span class=\"rv-label\">تشبيه من الحياة</span>\n    <p><strong>المركزي</strong> زي مستشفى كبير واحد في المدينة فيه كل الأجهزة والأدوية والخبرات. <strong>اللامركزي</strong> زي عيادة صغيرة في كل قسم: قريبة وسريعة، لكن إمكانياتها مش زي المستشفى الكبير.</p>\n  </div>\n\n  <p>وليه المركزي أفضل رغم إن اللامركزي أسهل؟ لأن الفصل بيقول: يستحيل على أي قسم لوحده يلمّ ويتابع كل أخطاء الإنتاج والتشغيل، وإمكانيات فريق القسم ما تتقارنش بإمكانيات قسم الصيانة المركزي في المؤسسة.</p>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٦</span><h3>مهارات التعامل مع العميل</h3></div>\n  <p>العميل اللي جايب جهاز بايظ غالبًا بيكون متضايق وقلقان، ودرجة قلقه بتوقف على طبيعته وقد إيه شغله مهم. مهارتك كفني إنك تستوعب ده، وفي نفس الوقت تطلع منه معلومات دقيقة وصادقة. الفصل عدّد أربع مهارات:</p>\n\n  <div class=\"rv-skill\">\n    <h4>١. الحصول على أجوبة مناسبة لحل المشكلة</h4>\n    <p>اتجنّب الأسئلة اللي فيها اتهام، لأنها بتولّد أساليب دفاعية بتدي معلومات غلط أو إنكار لمعلومات صحيحة. ابدأ بأسئلة غير مباشرة تخفف التوتر، وبعدها انتقل تدريجيًا للموضوع الأساسي. وما تتدخلش تصحح مفاهيم ومصطلحات المستخدم، واتكلم بلغة بسيطة عشان ما يحسّش بالتعالي.</p>\n    <p class=\"rv-example\">مثال: بدل «إنت كبّيت عليه مية؟» اسأل «إيه آخر حاجة الجهاز كان شغال فيها قبل ما يقف؟».</p>\n  </div>\n\n  <div class=\"rv-skill\">\n    <h4>٢. الالتزام الأخلاقي</h4>\n    <p>الأمانة، واحترام الخصوصية، والكتمان التام للمعلومات الشخصية أو المتعلقة بالعمل أو المعلومات العادية اللي ممكن يعتبرها البعض أسرار. ومتستخدمهاش تحت أي ظرف إلا في صيانة حاسب العميل وحل مشكلته.</p>\n  </div>\n\n  <div class=\"rv-skill\">\n    <h4>٣. إبداء الاحترام للعميل</h4>\n    <p>التزام الآداب العامة، والانتباه لكلامه، وإشعاره بالمشاركة والإحساس بحجم مشكلته وتقدير ضيقه، ونبرة صوت هادية من غير لوم، ومن غير ما العوامل الخارجية تشتتك. وما تصغّرش المشكلة مهما كانت بسيطة، وما تضخّمهاش برضه.</p>\n  </div>\n\n  <div class=\"rv-skill\">\n    <h4>٤. التأكيد والجزم فيما يخص المشكلة</h4>\n    <p>توصل لمعلومات مؤكدة وجازمة باستيعاب نفسية العميل، وتوصّل له سبب المشكلة حتى لو كانت بسببه من غير ما تحسسه بالاتهام، وتتأكد إنه فهم وتقبّل النصيحة عشان ما تتكررش. واشرح المشكلة وأسبابها ونتائجها فنيًا بمستوى يوافق خلفيته العلمية، من غير تعالي وإبراز لعلمك أو جهله.</p>\n  </div>\n\n  <div class=\"rv-tip\">\n    <span class=\"rv-label\">عكس الفاعل والمفعول</span>\n    <p><strong>العميل</strong> هو اللي بيعاني القلق والضيق. <strong>الفني</strong> هو اللي بيواجه صعوبة إنه ياخد معلومات دقيقة وصادقة. لو السؤال قلب الأدوار، يبقى غلط.</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٧</span><h3>قبل ما تبدأ شغل: متطلبات لازم تكون جاهزة</h3></div>\n  <p>قبل أي مفك، فيه أربع حاجات الفصل بيسميها «متطلبات ما قبل البدء»:</p>\n  <ol class=\"rv-list\">\n    <li><strong>المرونة والفهم والخلفية العلمية المناسبة.</strong></li>\n    <li><strong>الأدوات والمعدات الأساسية وقطع الغيار البديلة</strong> <span class=\"en\">Field Replaceable Units (FRU)</span>.</li>\n    <li><strong>النسخ الاحتياطي (Backup):</strong> أهم إجراء قبل ما تلمس الحاسب، لحفظ ملفات العميل المهمة: الوثائق، ورسائل البريد على القرص، وقائمة المفضلة في المتصفح، وأصول البرامج، ببرامج نسخ احتياطي أو بالنسخ العادي.</li>\n    <li><strong>أسلوب منهجي صحيح، ومن غير أحكام مسبقة</strong> حتى لو الفني عارف الحل.</li>\n  </ol>\n  <div class=\"rv-analogy\">\n    <span class=\"rv-label\">تشبيه من الحياة</span>\n    <p>زي ما الدكتور ما بيدخلش عمليات قبل ما يطلب التحاليل: الـ Backup هو «تحاليل» الجهاز قبل أي تدخل. لو الملفات ضاعت، مفيش صيانة هترجّعها.</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٨</span><h3>خطوات حل المشكلة بشكل منهجي</h3></div>\n  <p>الفني الهاوي بيفك الجهاز ويجرّب حظه. الفني الشاطر بيمشي على مراحل مرتبة: يعرف المشكلة، يفحص، يعالج. والفصل قسمها لثلاث مراحل:</p>\n\n  <div class=\"rv-flow\">\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">١</span><div><strong>تحديد المشكلة وتحليلها — السبب إيه؟</strong><small>اجمع أكبر قدر من المعلومات: طبيعة المشكلة وأعراضها، وقت حدوثها، الظروف المصاحبة، ومدى تأثيرها. حُطّ الاحتمالات، وما تقلّلش من الاحتمالات البسيطة لأنها وراء كتير من المشاكل. قسّم المشكلة لأجزاء صغيرة تتفحص لوحدها عشان النتائج تبقى أدق.</small></div></div>\n    <div class=\"rv-arrow\">↓</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">٢</span><div><strong>عملية الفحص — تحقق من الاحتمالات</strong><small>حدّد إجراءات الحل وابدأ بالأبسط. اعمل إجراء واحد بس في كل مرة عشان تعرف سبب المشكلة بالظبط وتمنع تفاقم الوضع. استبعد اللي اتفحص وسجّله في مفكرة. استبدل الأجزاء اللي بتشك فيها بأخرى سليمة، ودوّن كل إجراء ونتيجته في سجل.</small></div></div>\n    <div class=\"rv-arrow\">↓</div>\n    <div class=\"rv-flow-step\"><span class=\"rv-flow-n\">٣</span><div><strong>معالجة النتائج — حل المشكلة</strong><small>قيّم نتائج الفحص واختبر الجهاز وتأكد إنه بيأدي كل مهامه المعتادة ومهام العميل. لو احتجت، اطلب مساعدة من الأكثر خبرة أو من المواقع المتخصصة والشركات المنتجة ومعاك سجل الفحص. وفي الآخر دوّن ووثّق النتائج في نموذج ورقي، لاحتمال تكرار المشكلة أو متابعة العمل أو قرار بشأن مصير الجهاز.</small></div></div>\n  </div>\n\n  <div class=\"rv-book\">\n    <span class=\"rv-label\">مثال من الفصل على التوثيق</span>\n    <p>طباعة تقرير فحص القرص الصلب اللي بيوضح وجود قطاع تالف <span class=\"en\">Bad Sector</span> لتقديمه للشركة المصنعة تحت الضمان، أو للاستشارة.</p>\n  </div>\n\n  <div class=\"rv-tip\">\n    <span class=\"rv-label\">القاعدة اللي بتحل نص الأسئلة</span>\n    <p>الأبسط أولًا + إجراء واحد في كل مرة + تدوين كل خطوة. أي سؤال يقول «جرّب كذا وكذا مع بعض» أو «ابدأ بالأصعب» يبقى غلط.</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">٩</span><h3>أدوات الصيانة: كل أداة وبتعمل إيه</h3></div>\n  <p>شنطة الصيانة مش أي حاجة تتجمع. كل أداة لها وظيفة، والفصل عدّدهم بالتفصيل:</p>\n\n  <div class=\"rv-table-wrap\"><table class=\"rv-table\">\n    <thead><tr><th>الأداة</th><th>بتعمل إيه / مواصفاتها</th></tr></thead>\n    <tbody>\n      <tr><td><strong>دليل المستخدم</strong><br><span class=\"en\">User Manual</span></td><td>الكتيبات الإرشادية للحاسب ومكوناته، فيها المعلومات الفنية وكيفية التعامل مع الأجهزة والفك والتركيب.</td></tr>\n      <tr><td><strong>المفكات الأربعة ومفك الصواميل</strong></td><td><strong>فيليبس</strong> <span class=\"en\">Phillips</span>: حد مدبب على شكل + للمسامير ذات الشقين المتقاطعين بزاوية قائمة، وهو الأكثر استخدامًا (أو مفك صواميل ربع بوصة). <strong>فلات</strong> <span class=\"en\">Flathead</span>: حد مستقيم للشق المستقيم. <strong>توركس</strong> <span class=\"en\">Torx / Torx-Plus</span>: رأس بتجويف سداسي نجمي للبراغي الدقيقة (بتستخدمه شركات زي كومباك). <strong>سداسي</strong> <span class=\"en\">Hex</span>: للمسامير المسطحة السداسية.</td></tr>\n      <tr><td><strong>ملقاط وصينية براغي</strong><br><span class=\"en\">Tweezers</span></td><td>الملقاط لالتقاط الدبابيس والمسامير والقطع الصغيرة، وصينية أو وعاء مناسب لحفظ وتنظيم المسامير والأدوات أثناء العمل.</td></tr>\n      <tr><td><strong>سوار مضاد للكهرباء الاستاتيكية</strong><br><span class=\"en\">ESD / Antistatic Wrist Strap</span></td><td>رباط مطاطي بيتلف ملاصق للمعصم (لازم يبقى لاصق على اليد)، وطرفه التاني بيتوصل بطرف أرضي <span class=\"en\">Ground</span> أو بيتشبك بطرف معدني غير مطلي ومش متوصل بالكهرباء، لتفريغ الشحنات الساكنة الناتجة عن الاحتكاك ومنع تدمير الشرائح واللوحة الأم.</td></tr>\n      <tr><td><strong>أدوات الفحص البصري وإخراج الشرائح</strong></td><td>مصباح كهربي صغير قوي الإضاءة، ومرآة عاكسة للأجزاء الداخلية، وعدسة مكبرة لقراءة البيانات الدقيقة لمكونات الدوائر، وأداة إخراج شرائح <span class=\"en\">PLCC</span> (زي شرائح BIOS والمعالجات القديمة).</td></tr>\n      <tr><td><strong>الأفوميتر</strong><br><span class=\"en\">Digital Multimeter / Avometer</span></td><td>بيشتغل فولتميتر لقياس فرق الجهد (V)، وأميتير لقياس شدة التيار (A)، وأوميتر لقياس المقاومة بالأوم (Ω). الأفضل النوع الرقمي متعدد الأغراض، للحكم على صلاحية الدوائر وقياس الباور سبلاي.</td></tr>\n      <tr><td><strong>اللحام والتبريد</strong></td><td>قصدير، ومكواة لحام لتثبيت المكونات، و<span class=\"en\">Hot Air Station</span> لفك وتركيب المكونات السطحية <span class=\"en\">SMD</span>، ومعجون حراري <span class=\"en\">Thermal Paste</span> بيتحط بين المعالج والمشتت ولازم يتغير كل ٦ شهور.</td></tr>\n      <tr><td><strong>أدوات التنظيف</strong></td><td>فرشاة ناعمة للأتربة العالقة، وجهاز شفط أتربة بقوة معتدلة (مع تجنب أجهزة طرد الأتربة)، وعبوة هواء مضغوط للشقوق والفجوات الضيقة، ومنظف معتمد من الشركة المصنعة (أو منظف شركة Aki) للموصلات الذهبية، ولو مش موجود البديل: خل أبيض + ماء مقطر بنسبة ١:١ في بخاخة، أو كحول أحمر. وقطعة قماش ناعم غير وبري (قطني أو حرير) لتنظيف الشاشة والأسطح الحساسة.</td></tr>\n      <tr><td><strong>التوثيق والبرمجيات</strong></td><td>ورقة وقلم (أو حاسب تاني) لتسجيل الملاحظات ورسم التخطيطات، ووسائط تخزين سليمة وآمنة فيها البرمجيات الخدمية ونُسخ أصلية من النظم والتطبيقات من مصادر موثوقة.</td></tr>\n    </tbody>\n  </table></div>\n\n  <div class=\"rv-analogy\">\n    <span class=\"rv-label\">تشبيه من الحياة — الكهرباء الساكنة</span>\n    <p>فاكرة اللسعة الخفيفة لما تلمسي أوكرة الباب في الشتا؟ جسمك بيكون مخزّن شحنة كبيرة إنت مش حاسس بيها. الشحنة دي تقدر تحرق شريحة غالية. السوار المضاد للكهرباء بيصرّف الشحنة دي لأرضي بأمان قبل ما تلمسي اللوحة.</p>\n  </div>\n</div>\n\n<div class=\"rv-step\">\n  <div class=\"rv-step-head\"><span class=\"rv-num\">١٠</span><h3>احتياطات الأمان في المعمل</h3></div>\n  <ul class=\"rv-list\">\n    <li>تشتغل في مساحة كافية، مع وفرة إضاءة، وعلى سطح مستوٍ خشبي.</li>\n    <li>ممنوع وجود أي مشروبات جانب العمل تمامًا.</li>\n    <li>استخدم قماشة قطن أو حرير غير وبرية.</li>\n    <li>فرّغ الشحنات الاستاتيكية: السوار لازم يلامس الجلد، ولمس معدن مؤرض قبل لمس اللوحة الأم.</li>\n  </ul>\n  <div class=\"rv-warn\">\n    <span class=\"rv-label\">ليه بنتجنب أجهزة طرد الأتربة (البلاور)؟</span>\n    <p>لأن اندفاع الهواء الشديد بيدفع الأتربة لجوه المراوح والشقوق الدقيقة، وممكن كمان يدوّر المراوح بسرعة عكسية، فتولّد تيار كهربائي عكسي ممكن يتلف اللوحة الأم.</p>\n  </div>\n</div>\n\n<div class=\"rv-gloss\">\n  <h3>كلمات هتسمعيها في الفصل</h3>\n  <dl>\n    <div><dt>Maintenance</dt><dd>الصيانة: الحفاظ على الجهاز ومنع المشاكل قبل حدوثها.</dd></div>\n    <div><dt>Repair</dt><dd>الإصلاح: معالجة عطل حصل فعلاً وإرجاع الجهاز لحالته الأصلية.</dd></div>\n    <div><dt>Preventive</dt><dd>الوقائية: صيانة دورية بخطة زمنية قبل العطل.</dd></div>\n    <div><dt>Predictive (PdM)</dt><dd>التنبئية: مراقبة حالة الجهاز أثناء التشغيل للتنبؤ بموعد الصيانة، والأوفر في التكلفة.</dd></div>\n    <div><dt>Corrective</dt><dd>التصحيحية أو العلاجية: إصلاح عطل موجود فعلاً حسب خطة.</dd></div>\n    <div><dt>Emergency</dt><dd>الطارئة: تدخل فوري بعد توقف مفاجئ.</dd></div>\n    <div><dt>Functional Unit</dt><dd>الوحدة الوظيفية: الجزء اللي ليه وظيفة محددة في الجهاز، وده اللي بنحافظ عليه في تعريف الصيانة.</dd></div>\n    <div><dt>EFNMS</dt><dd>الاتحاد الأوروبي لمجتمعات الصيانة القومية، وصاحب تعريف الصيانة اللي فيه «الإدارة المنظمة».</dd></div>\n    <div><dt>FRU</dt><dd>Field Replaceable Unit: قطعة الغيار اللي بتتبدل في مكان العمل.</dd></div>\n    <div><dt>Backup</dt><dd>النسخ الاحتياطي لملفات العميل قبل أي شغل.</dd></div>\n    <div><dt>ESD</dt><dd>الكهرباء الاستاتيكية الساكنة، واللي بنحمي منها الشرائح بسوار المعصم.</dd></div>\n    <div><dt>Bad Sector</dt><dd>قطاع تالف في القرص الصلب، وبيظهر في تقرير الفحص.</dd></div>\n    <div><dt>PLCC</dt><dd>نوع من شرائح الدوائر بيتفك بأداة خاصة، زي شرائح BIOS.</dd></div>\n  </dl>\n</div>\n\n<div class=\"rv-summary\">\n  <h3>خلاصة الفصل في ١٠ سطور</h3>\n  <ol>\n    <li>الصيانة = حفظ ووقاية، مش انتظار العطل.</li>\n    <li>الإصلاح بعد العطل، والصيانة قبل العطل.</li>\n    <li>أنشطة الصيانة في التعريف الرسمي: اختبار، قياسات، استبدال، ضبط، إصلاحات.</li>\n    <li>أربعة أنواع: وقائية (الأهم)، تنبئية (الأوفر تكلفة)، تصحيحية/علاجية، طارئة.</li>\n    <li>الوقائية: ٤ مميزات و٤ عيوب، وبتقلل المخزون وتزيد الاستهلاك.</li>\n    <li>التنظيم المركزي أفضل من اللامركزي، والمعالجة الإلكترونية أقوى من اليدوية.</li>\n    <li>مهارات العميل: أسئلة بلا اتهام، أمانة وخصوصية، احترام، وجزم في شرح المشكلة.</li>\n    <li>قبل البدء: خلفية علمية، أدوات وقطع بديلة، Backup، ومنهجية بلا أحكام مسبقة.</li>\n    <li>حل المشكلة: تحديد وتحليل ← فحص بإجراء واحد في كل مرة ← معالجة وتوثيق.</li>\n    <li>الأمان: سطح خشبي، ممنوع المشروبات، سوار ESD، وممنوع البلاور.</li>\n  </ol>\n</div>"};
+
+function hideReviewView() {
+  const v = document.getElementById('reviewView');
+  if (v) v.classList.add('hidden');
+}
+
+function openReview(chId) {
+  if (!CHAPTER_REVIEWS[chId]) return;
+  currentChapterId = chId;
+  activeCollection = null;
+  stopTimer(true);
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('collectionView').classList.add('hidden');
+  document.getElementById('chapterView').classList.add('hidden');
+  document.getElementById('reviewView').classList.remove('hidden');
+  document.getElementById('btnBackHomeTop').classList.remove('hidden');
+
+  const ch = CHAPTERS.find(c => c.id === chId);
+  document.getElementById('rvNumBadge').textContent = ch.num;
+  document.getElementById('rvRange').textContent = ch.bookRange;
+  document.getElementById('rvTitle').innerHTML = formatMixed(ch.title);
+  document.getElementById('rvSubtitle').textContent = ch.subtitle;
+  document.getElementById('reviewBody').innerHTML = CHAPTER_REVIEWS[chId];
+  document.querySelectorAll('#reviewBody .rv-table-wrap').forEach(function (w) {
+    if (w.querySelectorAll('thead th').length < 4) return;
+    var h = document.createElement('p');
+    h.className = 'rv-hint';
+    h.textContent = 'الجدول ده واسع شوية، اسحبي بصباعك جوّاه عشان تشوفي باقي الأعمدة.';
+    w.parentNode.insertBefore(h, w);
+  });
+  document.getElementById('reviewChapterSelect').value = String(chId);
+  document.getElementById('rvFullLink').href =
+    'https://habibaemad83.github.io/computer-maintenance-1/#chapter-' + chId;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* wrap existing view switches so the review screen always closes */
+(function () {
+  const _openChapter = openChapter;
+  openChapter = function (id) {
+    hideReviewView();
+    const out = _openChapter(id);
+    const btn = document.getElementById('btnOpenReview');
+    if (btn) btn.classList.toggle('hidden', !CHAPTER_REVIEWS[currentChapterId]);
+    return out;
+  };
+  const _goHome = goHome;
+  goHome = function () { hideReviewView(); return _goHome(); };
+
+  /* add a review button to every chapter card that has review content */
+  const _renderHome = renderHome;
+  renderHome = function () {
+    const out = _renderHome();
+    const grid = document.getElementById('chaptersGrid');
+    if (grid) {
+      Array.from(grid.children).forEach((card, i) => {
+        const ch = CHAPTERS[i];
+        if (!ch || !CHAPTER_REVIEWS[ch.id] || card.querySelector('.ch-review-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn ch-review-btn';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> شرح الفصل';
+        btn.addEventListener('click', (e) => { e.stopPropagation(); openReview(ch.id); });
+        card.appendChild(btn);
+      });
+    }
+    return out;
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const sel = document.getElementById('reviewChapterSelect');
+    if (sel) {
+      sel.innerHTML = CHAPTERS.filter(c => CHAPTER_REVIEWS[c.id])
+        .map(c => `<option value="${c.id}">${c.num}: ${c.title.split('(')[0].trim()}</option>`).join('');
+      sel.addEventListener('change', (e) => openReview(Number(e.target.value)));
+    }
+    const home1 = document.getElementById('btnReviewHome');
+    if (home1) home1.addEventListener('click', goHome);
+    const endHome = document.getElementById('rvEndHome');
+    if (endHome) endHome.addEventListener('click', goHome);
+    const toQ = document.getElementById('btnReviewQuestions');
+    if (toQ) toQ.addEventListener('click', () => openChapter(currentChapterId));
+    const endQ = document.getElementById('rvEndQuestions');
+    if (endQ) endQ.addEventListener('click', () => openChapter(currentChapterId));
+
+    /* review button inside the chapter workspace header */
+    const anchor = document.getElementById('btnShuffleOpts');
+    if (anchor && anchor.parentElement && !document.getElementById('btnOpenReview')) {
+      const b = document.createElement('button');
+      b.className = 'btn btn-accent';
+      b.id = 'btnOpenReview';
+      b.textContent = 'شرح الفصل';
+      b.classList.toggle('hidden', !CHAPTER_REVIEWS[currentChapterId]);
+      b.addEventListener('click', () => openReview(currentChapterId));
+      anchor.parentElement.insertBefore(b, anchor);
+    }
+  });
+})();
 
 document.addEventListener('DOMContentLoaded', init);
 </script>
