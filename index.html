@@ -2064,7 +2064,7 @@ function openReview(chId) {
   document.getElementById('collectionView').classList.add('hidden');
   document.getElementById('chapterView').classList.add('hidden');
   document.getElementById('reviewView').classList.remove('hidden');
-  document.getElementById('btnBackHomeTop').classList.remove('hidden');
+  document.getElementById('btnBackHomeTop').classList.add('hidden');
 
   const ch = CHAPTERS.find(c => c.id === chId);
   document.getElementById('rvNumBadge').textContent = ch.num;
